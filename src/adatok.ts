@@ -17,3 +17,7 @@ export const csomagok = [
   { nev: 'Bővített', leiras: 'Legfeljebb 12 aloldal, egyedi funkciók', ar: '349 000 Ft-tól' },
   { nev: 'Webshop', leiras: 'WooCommerce, magyar fizetés és szállítás', ar: '449 000 Ft-tól' },
 ];
+
+// Ügyfélvélemények. Amíg üres, a szekció nem jelenik meg az oldalon.
+// Minta: { szoveg: '1–2 mondat az ügyféltől.', nev: 'Kovács Anna', ceg: 'Példa Kft.' },
+export const velemenyek: { szoveg: string; nev: string; ceg?: string }[] = [];

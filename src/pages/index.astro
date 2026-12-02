@@ -2,7 +2,7 @@
 import Alap from '../layouts/Alap.astro';
 import MunkaKep from '../components/MunkaKep.astro';
 import Kapcsolat from '../components/Kapcsolat.astro';
-import { adatok, csomagok } from '../adatok';
+import { adatok, csomagok, velemenyek } from '../adatok';
 import { munkak, allapotSzoveg } from '../munkak';
 
 const lepesek = [
@@ -136,6 +136,23 @@ const gyik = [
     </div>
   </section>
 
+  {velemenyek.length > 0 && (
+    <section class="szekcio" id="velemenyek">
+      <div class="kontener">
+        <span class="cimke">// vélemények</span>
+        <h2>Akikkel dolgoztam</h2>
+        <div class="velemeny-racs">
+          {velemenyek.map((v) => (
+            <figure class="kartya velemeny">
+              <blockquote>„{v.szoveg}”</blockquote>
+              <figcaption><strong>{v.nev}</strong>{v.ceg && <span class="halvany"> · {v.ceg}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="szekcio" id="gyik">
     <div class="kontener szuk">
       <span class="cimke">// gyakori kérdések</span>
@@ -192,6 +209,10 @@ const gyik = [
     aspect-ratio: 1; border-radius: var(--kerekites); border: 1px solid var(--keret); background: var(--kartya);
     display: grid; place-items: center; font-family: var(--font-cim); font-size: 3rem; color: var(--halvany);
   }
+
+.velemeny-racs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 36px; }
+  .velemeny { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+  .velemeny blockquote { margin: 0; font-size: 1.05rem; }
 
   .szuk { max-width: 780px; }
   details { border-bottom: 1px solid var(--keret); padding: 18px 0; }
