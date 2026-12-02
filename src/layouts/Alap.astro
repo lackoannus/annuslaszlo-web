@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import Fejlec from '../components/Fejlec.astro';
+import Lablec from '../components/Lablec.astro';
+
+interface Props {
+  cim: string;
+  leiras: string;
+  noindex?: boolean;
+}
+const { cim, leiras, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// A teszt oldalt a keresők ne indexeljék. Élesítéskor: ELES=1 a buildnél.
+const tesztKornyezet = import.meta.env.ELES !== '1';
+---
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{cim}</title>
+    <meta name="description" content={leiras} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || tesztKornyezet) && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={cim} />
+    <meta property="og:description" content={leiras} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="hu_HU" />
+    <meta name="theme-color" content="#0b0f14" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
+    <Fejlec />
+    <main id="tartalom">
+      <slot />
+    </main>
+    <Lablec />
+  </body>
+</html>
+
+<style>
+  .ugras { position: absolute; left: -9999px; }
+  .ugras:focus { left: 16px; top: 16px; z-index: 100; background: var(--kartya); padding: 8px 12px; border-radius: 8px; }
+</style>

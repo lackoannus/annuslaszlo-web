@@ -1,0 +1,42 @@
+name: Feltöltés
+
+on:
+  push:
+    branches: [main]        # main → teszt aldomain (keresők elől rejtve)
+  workflow_dispatch:
+    inputs:
+      cel:
+        description: 'Hova töltsük fel?'
+        type: choice
+        options: [teszt, eles]
+        default: teszt
+
+concurrency:
+  group: feltoltes-${{ github.event.inputs.cel || 'teszt' }}
+  cancel-in-progress: false
+
+jobs:
+  feltoltes:
+    runs-on: ubuntu-latest
+    # Az "eles" környezethez GitHubon jóváhagyó állítható be (Settings → Environments).
+    environment: ${{ github.event.inputs.cel == 'eles' && 'eles' || 'teszt' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          ELES: ${{ github.event.inputs.cel == 'eles' && '1' || '0' }}
+      - name: Feltöltés FTP-n
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ github.event.inputs.cel == 'eles' && secrets.ELES_MAPPA || secrets.TESZT_MAPPA }}

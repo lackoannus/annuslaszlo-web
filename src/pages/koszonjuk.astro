@@ -1,0 +1,8 @@
+---
+import Szoveg from '../layouts/Szoveg.astro';
+import { adatok } from '../adatok';
+---
+<Szoveg cim="Köszönöm az üzenetét!" leiras="Az üzenet megérkezett." noindex>
+  <p>Megkaptam, és {adatok.valaszido} válaszolok.</p>
+  <p><a class="gomb gomb-masod" href="/">Vissza a főoldalra</a></p>
+</Szoveg>

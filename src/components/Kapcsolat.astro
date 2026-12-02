@@ -1,0 +1,50 @@
+---
+import { adatok } from '../adatok';
+---
+<section class="szekcio" id="kapcsolat">
+  <div class="kontener racs">
+    <div>
+      <span class="cimke">// kapcsolat</span>
+      <h2>Beszéljünk a weboldaláról.</h2>
+      <p class="halvany">Írja meg röviden, mire van szüksége. {adatok.valaszido} válaszolok, és az első egyeztetés ingyenes.</p>
+      <ul class="elerhetoseg">
+        <li><span>Email</span><a href={`mailto:${adatok.email}`}>{adatok.email}</a></li>
+        {adatok.telefon && <li><span>Telefon</span><a href={`tel:${adatok.telefon.replace(/\s/g, '')}`}>{adatok.telefon}</a></li>}
+      </ul>
+    </div>
+
+    <form class="kartya urlap" action="/kapcsolat.php" method="post">
+      <label>Név<input name="nev" required maxlength="100" autocomplete="name" /></label>
+      <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email" /></label>
+      <label>Telefon <small>(nem kötelező)</small><input name="telefon" type="tel" maxlength="30" autocomplete="tel" /></label>
+      <label>Mire van szüksége?<textarea name="uzenet" required rows="5" maxlength="3000"></textarea></label>
+      <label class="rejtett" aria-hidden="true">Weboldal<input name="weboldal" tabindex="-1" autocomplete="off" /></label>
+      <label class="jelolo">
+        <input type="checkbox" name="adatkezeles" value="1" required />
+        <span>Elolvastam és elfogadom az <a href="/adatkezeles" target="_blank">adatkezelési tájékoztatót</a>.</span>
+      </label>
+      <button class="gomb gomb-fo" type="submit">Elküldöm</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .racs { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+  .halvany { color: var(--halvany); }
+  .elerhetoseg { list-style: none; padding: 0; margin: 28px 0 0; }
+  .elerhetoseg li { display: flex; flex-direction: column; margin-bottom: 14px; }
+  .elerhetoseg span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--halvany); }
+  .urlap { display: flex; flex-direction: column; gap: 16px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; font-weight: 500; }
+  small { color: var(--halvany); font-weight: 400; }
+  input:not([type='checkbox']), textarea {
+    background: var(--hatter); border: 1px solid var(--keret); border-radius: 8px;
+    color: var(--szoveg); padding: 11px 13px; font: inherit; font-weight: 400;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--kiemelo); }
+  .jelolo { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--halvany); }
+  .jelolo input { margin-top: 5px; accent-color: var(--kiemelo); }
+  .rejtett { position: absolute; left: -9999px; }
+  button { align-self: flex-start; }
+  @media (max-width: 860px) { .racs { grid-template-columns: 1fr; gap: 32px; } }
+</style>

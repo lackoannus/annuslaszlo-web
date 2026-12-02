@@ -1,0 +1,22 @@
+---
+import Alap from './Alap.astro';
+interface Props { cim: string; leiras: string; noindex?: boolean; }
+const { cim, leiras, noindex } = Astro.props;
+---
+<Alap cim={`${cim} | Annus László`} leiras={leiras} noindex={noindex}>
+  <section class="szekcio">
+    <div class="kontener szoveg">
+      <h1>{cim}</h1>
+      <slot />
+    </div>
+  </section>
+</Alap>
+
+<style>
+  .szoveg { max-width: 780px; }
+  .szoveg :global(h2) { font-size: 1.35rem; margin-top: 2em; }
+  .szoveg :global(p), .szoveg :global(li) { color: var(--halvany); }
+  .szoveg :global(table) { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  .szoveg :global(td) { border: 1px solid var(--keret); padding: 8px 12px; color: var(--halvany); vertical-align: top; }
+  .szoveg :global(td:first-child) { color: var(--szoveg); width: 40%; }
+</style>

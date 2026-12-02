@@ -1,0 +1,19 @@
+---
+import Szoveg from '../layouts/Szoveg.astro';
+import { adatok } from '../adatok';
+---
+<Szoveg cim="Impresszum" leiras="Az annuslaszlo-web.hu üzemeltetőjének adatai.">
+  <h2>Az oldal üzemeltetője</h2>
+  <table>
+    <tr><td>Név</td><td>{adatok.nev}</td></tr>
+    <tr><td>Email</td><td><a href={`mailto:${adatok.email}`}>{adatok.email}</a></td></tr>
+    {adatok.telefon && <tr><td>Telefon</td><td>{adatok.telefon}</td></tr>}
+    <!-- KITÖLTENDŐ az egyéni vállalkozás indulása után: székhely, nyilvántartási szám, adószám -->
+  </table>
+  <h2>Tárhelyszolgáltató</h2>
+  <!-- ELLENŐRIZENDŐ: a Nethely pontos cégadatai a nethely.hu impresszumából -->
+  <table>
+    <tr><td>Név</td><td>Nethely Kft.</td></tr>
+    <tr><td>Weboldal</td><td><a href="https://www.nethely.hu" rel="noopener">nethely.hu</a></td></tr>
+  </table>
+</Szoveg>

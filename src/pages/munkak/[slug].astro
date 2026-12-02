@@ -1,0 +1,55 @@
+---
+import Alap from '../../layouts/Alap.astro';
+import MunkaKep from '../../components/MunkaKep.astro';
+import { munkak, allapotSzoveg, type Munka } from '../../munkak';
+
+export function getStaticPaths() {
+  return munkak.map((m) => ({ params: { slug: m.slug }, props: { munka: m } }));
+}
+
+const { munka } = Astro.props as { munka: Munka };
+const f = munka.frontmatter;
+const { Content } = munka;
+---
+<Alap cim={`${f.cim} – esettanulmány | Annus László`} leiras={f.rovid}>
+  <article class="szekcio">
+    <div class="kontener szuk">
+      <a class="vissza" href="/#munkaim">← Vissza a munkákhoz</a>
+      <div class="fej">
+        <span class="cimke">// {f.iparag.toLowerCase()}{f.varos ? ` · ${f.varos.toLowerCase()}` : ''}</span>
+        <span class={`allapot allapot-${f.allapot}`}>{allapotSzoveg[f.allapot]}</span>
+      </div>
+      <h1>{f.cim}</h1>
+      <p class="bevezeto">{f.rovid}</p>
+      {f.allapot === 'elott' && (
+        <p class="megjegyzes">Az oldal a részemről elkészült. Az ügyfél a végleges tartalom után indítja, ezért most képernyőképen mutatom be.</p>
+      )}
+
+      <div class="kep"><MunkaKep cim={f.cim} kep={f.kep} /></div>
+
+      <div class="tartalom"><Content /></div>
+
+      <h2>Technika</h2>
+      <ul class="technika">{f.technika.map((t) => <li>{t}</li>)}</ul>
+
+      <div class="gombok">
+        {f.link && <a class="gomb gomb-masod" href={f.link} target="_blank" rel="noopener">Megnézem az élő oldalt ↗</a>}
+        <a class="gomb gomb-fo" href="/#kapcsolat">Hasonlót szeretnék</a>
+      </div>
+    </div>
+  </article>
+</Alap>
+
+<style>
+  .szuk { max-width: 860px; }
+  .vissza { font-family: var(--font-mono); font-size: 0.85rem; color: var(--halvany); }
+  .fej { display: flex; align-items: center; gap: 14px; margin-top: 36px; }
+  .fej .cimke { margin: 0; }
+  h1 { margin-top: 12px; }
+  .megjegyzes { border-left: 2px solid var(--borostyan); padding-left: 14px; color: var(--halvany); font-size: 0.95rem; }
+  .kep { margin: 40px 0; }
+  .tartalom :global(h2), h2 { font-size: 1.5rem; margin-top: 1.6em; }
+  .technika { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .technika li { font-family: var(--font-mono); font-size: 0.85rem; border: 1px solid var(--keret); border-radius: 6px; padding: 4px 10px; }
+  .gombok { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+</style>
