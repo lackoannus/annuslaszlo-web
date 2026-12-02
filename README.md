@@ -1,0 +1,33 @@
+# annuslaszlo-web
+
+Annus László portfólió weboldala. Astro, statikus oldal, Nethely tárhelyen.
+
+## Gyors parancsok
+
+| Parancs | Mit csinál |
+|---|---|
+| `npm install` | Első alkalommal: csomagok telepítése |
+| `npm run dev` | Helyi előnézet: http://localhost:4321 |
+| `npm run build` | Kész oldal a `dist/` mappába |
+
+## Hol mit írok át?
+
+| Mit | Hol |
+|---|---|
+| Email, telefon, válaszidő | `src/adatok.ts` |
+| Árak | `src/adatok.ts` → `csomagok` |
+| Főoldal szövegei | `src/pages/index.astro` |
+| Új referencia | új `.md` fájl a `src/munkak/` mappába (minta: `byd-szolnok.md`) |
+| Képernyőkép | kép a `public/munkak/` mappába, és `kep: /munkak/nev.webp` a referencia fájlba |
+| Színek, betűk | `src/styles/global.css` |
+| Űrlap címzettje | `public/kapcsolat.php` |
+
+`KITÖLTENDŐ` és `ELLENŐRIZENDŐ` megjegyzés jelzi, ahol még adat kell.
+
+## Feltöltés
+
+- **main ágra kerül valami** → GitHub Actions felteszi a **teszt** aldomainre. A teszt oldal `noindex`, a Google nem indexeli.
+- **Élesítés:** Actions → Feltöltés → Run workflow → `eles`. Csak Lacko jóváhagyásával.
+
+Kell hozzá GitHubon (Settings → Secrets and variables → Actions):
+`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `TESZT_MAPPA` (pl. `/teszt.annuslaszlo-web.hu/`), `ELES_MAPPA`.
