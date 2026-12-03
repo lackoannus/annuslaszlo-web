@@ -4,10 +4,8 @@ import TipusKartyak from '../../components/TipusKartyak.astro';
 import SegitekValasztani from '../../components/SegitekValasztani.astro';
 import { morzsaSchema } from '../../seo';
 import Folyamat from '../../components/Folyamat.astro';
-import MunkaRacs from '../../components/MunkaRacs.astro';
 import { u } from '../../url';
 import { kiegeszitok } from '../../tipusok';
-import { munkak } from '../../munkak';
 
 const mindenben = [
   'Mobilbarát kialakítás, gyors betöltés',
@@ -39,8 +37,8 @@ const pluszKoltsegek = [
 >
   <section class="szekcio fej">
     <div class="kontener">
-      <span class="cimke">// weboldalak</span>
-      <h1>Weboldalkészítés</h1>
+      <span class="cimke">Weboldalak</span>
+      <h1>Weboldaltípusok, árak és a munka menete</h1>
       <p class="bevezeto">Négyféle weboldalt készítek. Válassza ki, melyik illik a vállalkozásához: a típusra kattintva részletesen megtalálja, mi van benne és mennyibe kerül. Lejjebb azt is leírom, hogyan dolgozunk együtt, és mitől függ az ár.</p>
       <TipusKartyak />
       <SegitekValasztani />
@@ -50,8 +48,8 @@ const pluszKoltsegek = [
   <section class="szekcio">
     <div class="kontener racs-2 igazit">
       <div>
-        <span class="cimke">// alapból jár</span>
-        <h2>Minden weboldalban benne van</h2>
+        <span class="cimke">Alapból jár</span>
+        <h2>Ami minden weboldalban benne van</h2>
         <p class="halvany">Ezekért nem számolok fel külön díjat.</p>
       </div>
       <ul class="pipak">{mindenben.map((m) => <li>{m}</li>)}</ul>
@@ -60,16 +58,17 @@ const pluszKoltsegek = [
 
   <section class="szekcio">
     <div class="kontener">
-      <span class="cimke">// így dolgozom</span>
-      <h2>Négy lépés, meglepetések nélkül</h2>
+      <span class="cimke">A munka menete</span>
+      <h2>A weboldalkészítés lépései az ajánlatkéréstől az átadásig</h2>
+      <p class="bevezeto">Négy lépés, meglepetések nélkül. Minden lépésnél tudja, hol tartunk és mi következik.</p>
       <Folyamat />
     </div>
   </section>
 
   <section class="szekcio">
     <div class="kontener">
-      <span class="cimke">// árak</span>
-      <h2>Mitől függ az ár?</h2>
+      <span class="cimke">Árak</span>
+      <h2>Mitől függ a weboldal ára?</h2>
       <p class="bevezeto">A kiírt árak kiinduló árak. A pontos összeget az első egyeztetés után írásban, fixen megadom, és az nem változik, hacsak Ön nem kér újabb dolgot.</p>
       <div class="racs-2 tenyezok">
         {arTenyezok.map((t) => (
@@ -79,13 +78,13 @@ const pluszKoltsegek = [
 
       <div class="racs-2 tablak">
         <div>
-          <h3>Gyakori kiegészítők</h3>
+          <h3>Gyakori kiegészítők és áraik</h3>
           <table class="tabla">
             {kiegeszitok.map((k) => <tr><td>{k.nev}</td><td>{k.ar}</td></tr>)}
           </table>
         </div>
         <div>
-          <h3>Amivel még számolni érdemes</h3>
+          <h3>Egyéb költségek: domain, tárhely, karbantartás</h3>
           <table class="tabla">
             {pluszKoltsegek.map((p) => (
               <tr><td>{p.nev}<br /><small class="halvany">{p.megj}</small></td><td>{p.ar}</td></tr>
@@ -98,12 +97,14 @@ const pluszKoltsegek = [
   </section>
 
   <section class="szekcio">
-    <div class="kontener">
-      <span class="cimke">// munkáim</span>
-      <h2>Elkészült weboldalak</h2>
-      <MunkaRacs lista={munkak} />
+    <div class="kontener zaro">
+      <div>
+        <h2>Kérjen ajánlatot a weboldalára</h2>
+        <p class="halvany">Írja meg röviden, mire van szüksége. Az első egyeztetés ingyenes, és írásban, fix áron ajánlok.</p>
+      </div>
       <div class="cta">
-        <a class="gomb gomb-fo" href={u('/#kapcsolat')}>Ajánlatot kérek</a>
+        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Ajánlatot kérek</a>
+        <a class="gomb gomb-masod" href={u('/munkaim')}>Megnézem a munkáimat</a>
       </div>
     </div>
   </section>
@@ -117,5 +118,8 @@ const pluszKoltsegek = [
   .tablak h3 { margin-bottom: 8px; }
   small { font-size: 0.85rem; }
   .megj { margin-top: 24px; font-size: 0.95rem; }
-  .cta { margin-top: 44px; }
+  .zaro { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .zaro h2 { margin-bottom: 8px; }
+  .zaro p { margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 </style>

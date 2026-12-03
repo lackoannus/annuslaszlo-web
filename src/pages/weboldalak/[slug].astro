@@ -28,7 +28,7 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
   <section class="szekcio fej">
     <div class="kontener szuk">
       <a class="vissza" href={u('/weboldalak')}>← Minden weboldaltípus</a>
-      <span class="cimke">// weboldalak</span>
+      <span class="cimke">Weboldaltípus</span>
       <h1>{t.cim}</h1>
       <p class="bevezeto">{t.rovid}</p>
       <p class="mikor">{t.mikor}</p>
@@ -37,18 +37,18 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
 
       <div class="racs-2 blokk">
         <div>
-          <h2>Kinek való?</h2>
+          <h2>Kinek való ez a weboldal?</h2>
           <ul class="pipak">{t.kinek.map((k) => <li>{k}</li>)}</ul>
         </div>
         <div>
-          <h2>Mi van benne?</h2>
+          <h2>Mi van benne alapból?</h2>
           <ul class="pipak">{t.benne.map((b) => <li>{b}</li>)}</ul>
         </div>
       </div>
 
       {peldak.length > 0 && (
         <section class="peldak blokk">
-          <h2>Így néz ki a gyakorlatban</h2>
+          <h2>Így néz ki a gyakorlatban: részletek a munkáimból</h2>
           <p class="halvany">Részletek a saját munkáimból.</p>
           <div class="pelda-racs">
             {peldak.map((p) => (
@@ -61,7 +61,7 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
         </section>
       )}
 
-      <h2 class="blokk">Ár</h2>
+      <h2 class="blokk">Mennyibe kerül? Csomagok és árak</h2>
       <div class="csomagok">
         {t.csomagok.map((c) => (
           <div class="kartya csomag">
@@ -73,7 +73,7 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
       </div>
       <p class="halvany">A pontos árat az egyeztetés után írásban, fixen megadom. <a href={u('/weboldalak')}>Mitől függ az ár?</a></p>
 
-      <h2 class="blokk">Igény szerint bővíthető</h2>
+      <h2 class="blokk">Mivel bővíthető? Igény szerinti funkciók</h2>
       <ul class="cimkek">{t.bovitesek.map((b) => <li>{b}</li>)}</ul>
 
       {t.tudnivalo && <p class="tudnivalo">{t.tudnivalo}</p>}
@@ -84,8 +84,8 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
   {referenciak.length > 0 && (
     <section class="szekcio">
       <div class="kontener">
-        <span class="cimke">// referenciák</span>
-        <h2>Ilyen oldalaim</h2>
+        <span class="cimke">Munkáim</span>
+        <h2>Elkészült munkáim ebben a típusban</h2>
         <MunkaRacs lista={referenciak} />
       </div>
     </section>
@@ -93,20 +93,20 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
 
   <section class="szekcio">
     <div class="kontener szuk gyik">
-      <span class="cimke">// gyakori kérdések</span>
-      <h2>Gyakori kérdések</h2>
+      <span class="cimke">Gyakori kérdések</span>
+      <h2>Gyakori kérdések erről a típusról</h2>
       {t.gyik.map((g) => (
         <details><summary>{g.k}</summary><p class="halvany">{g.v}</p></details>
       ))}
       <div class="cta">
-        <a class="gomb gomb-fo" href={u('/#kapcsolat')}>Ajánlatot kérek</a>
+        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Ajánlatot kérek</a>
       </div>
     </div>
   </section>
 
   <section class="szekcio">
     <div class="kontener">
-      <span class="cimke">// más típusok</span>
+      <span class="cimke">Más weboldaltípusok</span>
       <ul class="masik">
         {masik.map((m) => <li><a href={u(`/weboldalak/${m.slug}`)}>{m.cim} →</a></li>)}
       </ul>

@@ -1,0 +1,12 @@
+---
+import Alap from '../layouts/Alap.astro';
+import Kapcsolat from '../components/Kapcsolat.astro';
+import { morzsaSchema } from '../seo';
+---
+<Alap
+  cim="Kapcsolat és ajánlatkérés weboldalkészítéshez | Annus László"
+  leiras="Kérjen ajánlatot weboldalra. Az első egyeztetés ingyenes, 1 munkanapon belül válaszolok, és írásban, fix áron ajánlok."
+  schema={[morzsaSchema([{ nev: 'Főoldal', url: './' }, { nev: 'Kapcsolat', url: 'kapcsolat/' }])]}
+>
+  <Kapcsolat oldal />
+</Alap>
