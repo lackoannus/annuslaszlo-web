@@ -26,9 +26,9 @@ const menu = [
           </div>
           <ul class="almenu" id="almenu-weboldalak">
             {tipusok.map((t) => (
-              <li><a href={u(`/weboldalak/${t.slug}`)}><strong>{t.cim}</strong><small>{t.csomagok[0].ar}</small></a></li>
+              <li><a href={u(`/weboldalak/${t.slug}`)}>{t.cim}</a></li>
             ))}
-            <li class="mind"><a href={u('/weboldalak')}>Összehasonlítás, árak, folyamat →</a></li>
+            <li class="mind"><a href={u('/weboldalak')}>Minden weboldaltípus →</a></li>
           </ul>
         </li>
         {menu.map((m) => <li><a href={m.href}>{m.cim}</a></li>)}
@@ -79,15 +79,13 @@ const menu = [
   .nyil svg { transition: transform .2s; }
   .nyitva .nyil svg { transform: rotate(180deg); }
   .almenu {
-    display: none; position: absolute; top: calc(100% + 14px); left: -16px; min-width: 360px;
+    display: none; position: absolute; top: calc(100% + 14px); left: -16px; min-width: 260px;
     background: var(--kartya); border: 1px solid var(--keret); border-radius: 12px; padding: 8px;
     box-shadow: 0 20px 50px rgba(0,0,0,.45);
   }
   .nyitva .almenu { display: block; }
-  .almenu a { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 10px 12px; border-radius: 8px; }
+  .almenu a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--szoveg) !important; }
   .almenu a:hover { background: rgba(255,255,255,.04); }
-  .almenu strong { color: var(--szoveg); font-weight: 500; }
-  .almenu small { color: var(--halvany); font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
   .almenu .mind { border-top: 1px solid var(--keret); margin-top: 6px; padding-top: 6px; }
   .almenu .mind a { color: var(--kiemelo) !important; font-size: 0.9rem !important; }
 
