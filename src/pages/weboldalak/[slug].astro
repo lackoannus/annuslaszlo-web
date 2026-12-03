@@ -4,6 +4,8 @@ import MunkaRacs from '../../components/MunkaRacs.astro';
 import { u } from '../../url';
 import { tipusok, type Tipus } from '../../tipusok';
 import { munkakTipus } from '../../munkak';
+import SegitekValasztani from '../../components/SegitekValasztani.astro';
+import { gyikSchema, morzsaSchema, szolgaltatasSchema } from '../../seo';
 
 export function getStaticPaths() {
   return tipusok.map((t) => ({ params: { slug: t.slug }, props: { t } }));
@@ -12,13 +14,22 @@ const { t } = Astro.props as { t: Tipus };
 const referenciak = munkakTipus(t.slug);
 const masik = tipusok.filter((x) => x.slug !== t.slug);
 ---
-<Alap cim={`${t.cim} készítése | Annus László`} leiras={t.rovid}>
+<Alap
+  cim={`${t.seoCim} | Annus László`}
+  leiras={`${t.rovid} Kiinduló ár: ${t.csomagok[0].ar}.`}
+  schema={[
+    szolgaltatasSchema(t.cim, t.rovid, t.csomagok[0].ar),
+    gyikSchema(t.gyik),
+    morzsaSchema([{ nev: 'Főoldal', url: './' }, { nev: 'Weboldalak', url: 'weboldalak/' }, { nev: t.cim, url: `weboldalak/${t.slug}/` }]),
+  ]}
+>
   <section class="szekcio fej">
     <div class="kontener szuk">
       <a class="vissza" href={u('/weboldalak')}>← Minden weboldaltípus</a>
       <span class="cimke">// weboldalak</span>
       <h1>{t.cim}</h1>
       <p class="bevezeto">{t.rovid}</p>
+      <p class="mikor">{t.mikor}</p>
 
       <div class="racs-2 blokk">
         <div>
@@ -47,6 +58,7 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
       <ul class="cimkek">{t.bovitesek.map((b) => <li>{b}</li>)}</ul>
 
       {t.tudnivalo && <p class="tudnivalo">{t.tudnivalo}</p>}
+      <SegitekValasztani />
     </div>
   </section>
 
@@ -88,6 +100,7 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
   .szuk { max-width: 900px; }
   .vissza { display: block; margin-bottom: 28px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--halvany); }
   .blokk { margin-top: 56px; }
+  .mikor { font-weight: 600; }
   h2 { font-size: 1.5rem; }
   .csomagok { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .csomag { display: flex; flex-direction: column; }

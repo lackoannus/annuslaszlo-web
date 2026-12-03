@@ -1,6 +1,8 @@
 ---
 import Alap from '../../layouts/Alap.astro';
 import TipusKartyak from '../../components/TipusKartyak.astro';
+import SegitekValasztani from '../../components/SegitekValasztani.astro';
+import { morzsaSchema } from '../../seo';
 import Folyamat from '../../components/Folyamat.astro';
 import MunkaRacs from '../../components/MunkaRacs.astro';
 import { u } from '../../url';
@@ -31,15 +33,17 @@ const pluszKoltsegek = [
 ];
 ---
 <Alap
-  cim="Weboldalkészítés: típusok, folyamat, árak | Annus László"
+  cim="Weboldal készítés árak, típusok és folyamat | Annus László"
+  schema={[morzsaSchema([{ nev: 'Főoldal', url: './' }, { nev: 'Weboldalak', url: 'weboldalak/' }])]}
   leiras="Bemutatkozó oldal, katalógus, webshop és időpontfoglaló oldal. Mi van benne, mitől függ az ár, és hogyan zajlik a munka."
 >
   <section class="szekcio fej">
     <div class="kontener">
       <span class="cimke">// weboldalak</span>
       <h1>Weboldalkészítés</h1>
-      <p class="bevezeto">Négyféle weboldalt készítek. Itt megtalálja, mi van bennük, mennyibe kerülnek, és hogyan dolgozunk együtt. Ha nem biztos benne, melyik kell, az első egyeztetésen közösen eldöntjük.</p>
+      <p class="bevezeto">Négyféle weboldalt készítek. Válassza ki, melyik illik a vállalkozásához: a típusra kattintva részletesen megtalálja, mi van benne és mennyibe kerül. Lejjebb azt is leírom, hogyan dolgozunk együtt, és mitől függ az ár.</p>
       <TipusKartyak />
+      <SegitekValasztani />
     </div>
   </section>
 

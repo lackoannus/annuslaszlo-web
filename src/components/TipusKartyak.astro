@@ -6,9 +6,9 @@ import { tipusok } from '../tipusok';
   {tipusok.map((t) => (
     <a class="kartya tipus" href={u(`/weboldalak/${t.slug}`)}>
       <h3>{t.cim}</h3>
-      <p class="halvany">{t.rovid}</p>
+      <p class="mikor">{t.mikor}</p>
       <div class="alja">
-        <span class="ar">{t.csomagok[0].ar}</span>
+        <span class="ar"><small>Kiinduló ár</small>{t.csomagok[0].ar}</span>
         <span class="tovabb">Részletek →</span>
       </div>
     </a>
@@ -20,7 +20,9 @@ import { tipusok } from '../tipusok';
   .tipus { display: flex; flex-direction: column; color: var(--szoveg); transition: border-color .2s; }
   .tipus:hover { border-color: var(--kiemelo); color: var(--szoveg); }
   .alja { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .ar { font-family: var(--font-cim); font-weight: 600; font-size: 1.15rem; }
+  .mikor { color: var(--halvany); }
+  .ar { font-family: var(--font-cim); font-weight: 600; font-size: 1.15rem; display: flex; flex-direction: column; }
+  .ar small { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; color: var(--halvany); }
   .tovabb { color: var(--kiemelo); font-size: 0.95rem; }
   @media (max-width: 640px) { .tipus-racs { grid-template-columns: 1fr; } }
 </style>

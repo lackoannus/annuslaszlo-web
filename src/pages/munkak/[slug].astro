@@ -27,6 +27,9 @@ const tipus = tipusBySlug(f.tipus);
       {f.allapot === 'elott' && (
         <p class="megjegyzes">Az oldal a részemről elkészült. Az ügyfél a végleges tartalom után indítja, ezért most képernyőképen mutatom be.</p>
       )}
+      {f.allapot === 'demo' && (
+        <p class="megjegyzes">Bemutató oldal: működő funkciókkal mutatja meg, hogyan néz ki és hogyan működik egy ilyen weboldal.</p>
+      )}
 
       <div class="kep"><MunkaKep cim={f.cim} kep={f.kep} /></div>
 

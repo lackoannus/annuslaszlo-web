@@ -16,6 +16,7 @@ Annus László portfólió weboldala. Astro, statikus oldal, Nethely tárhelyen.
 |---|---|
 | Email, telefon, válaszidő | `src/adatok.ts` |
 | Weboldal típusok, árak, kiegészítők | `src/tipusok.ts` (új típus = új elem, az aloldal magától elkészül) |
+| SEO (strukturált adat, oldaltérkép) | `src/seo.ts`, `src/pages/sitemap.xml.ts` |
 | Ügyfélvélemények | `src/adatok.ts` → `velemenyek` (amíg üres, nem látszik) |
 | Főoldal szövegei | `src/pages/index.astro` |
 | Új referencia | új `.md` fájl a `src/munkak/` mappába (minta: `byd-szolnok.md`); a `tipus:` sor dönti el, melyik típusoldalon jelenik meg |

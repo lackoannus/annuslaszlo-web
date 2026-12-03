@@ -6,7 +6,9 @@ export interface Csomag { nev: string; leiras: string; ar: string }
 export interface Tipus {
   slug: string;
   cim: string;
+  mikor: string;          // egy egyszerű mondat laikusoknak: mikor ez a jó választás
   rovid: string;          // kártyán és a típusoldal tetején
+  seoCim: string;         // a böngésző fülén és a Google találatban
   kinek: string[];        // kinek való
   benne: string[];        // mi van benne alapból
   csomagok: Csomag[];     // legalább egy
@@ -19,6 +21,8 @@ export const tipusok: Tipus[] = [
   {
     slug: 'bemutatkozo',
     cim: 'Bemutatkozó és céges oldal',
+    mikor: 'Ha azt szeretné, hogy megtalálják, megismerjék, és felvegyék Önnel a kapcsolatot.',
+    seoCim: 'Bemutatkozó és céges weboldal készítés',
     rovid: 'Egy vagy több oldalas weboldal, ahol bemutatja a cégét és a szolgáltatásait, és az érdeklődő könnyen kapcsolatba lép Önnel.',
     kinek: ['Kisvállalkozás, szolgáltató, kézműves', 'Építőipari, ipari cég', 'Egy konkrét projekt vagy kampány, pl. lakásértékesítés'],
     benne: [
@@ -43,6 +47,8 @@ export const tipusok: Tipus[] = [
   {
     slug: 'katalogus',
     cim: 'Katalógus oldal',
+    mikor: 'Ha sok terméke, autója vagy ingatlana van, és a látogató szűrni szeretne köztük.',
+    seoCim: 'Katalógus oldal készítés autókereskedésnek, ingatlanirodának',
     rovid: 'Szűrhető kínálat, ahol a látogató gyorsan megtalálja, amit keres: autó, ingatlan, gép vagy más termék, adatlappal és ajánlatkéréssel.',
     kinek: ['Autókereskedés, márkakereskedés', 'Ingatlaniroda', 'Gép- vagy eszközforgalmazó'],
     benne: [
@@ -63,6 +69,8 @@ export const tipusok: Tipus[] = [
   {
     slug: 'webshop',
     cim: 'Webshop',
+    mikor: 'Ha online szeretne eladni, bankkártyás fizetéssel és szállítással.',
+    seoCim: 'Webshop készítés magyar fizetéssel és szállítással',
     rovid: 'Online bolt magyar fizetéssel, szállítással és számlázással, hogy a termékeit a nap bármely szakában meg lehessen vásárolni.',
     kinek: ['Termékeket árusító kisvállalkozás', 'Kézműves, termelő', 'Bolt, amely online is el akar indulni'],
     benne: [
@@ -84,6 +92,8 @@ export const tipusok: Tipus[] = [
   {
     slug: 'idopontfoglalo',
     cim: 'Időpontfoglaló oldal',
+    mikor: 'Ha időpontra dolgozik, és nem szeretne minden foglalást telefonon egyeztetni.',
+    seoCim: 'Időpontfoglaló weboldal készítés szalonoknak, szolgáltatóknak',
     rovid: 'Bemutatkozó oldal online időpontfoglalással: az ügyfél csak a szabad időpontokat látja, és azonnal visszaigazolást kap.',
     kinek: ['Kozmetikus, fodrász, masszőr', 'Edző, oktató', 'Orvosi vagy egészségügyi rendelő'],
     benne: [

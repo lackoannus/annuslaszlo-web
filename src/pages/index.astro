@@ -3,6 +3,8 @@ import Alap from '../layouts/Alap.astro';
 import MunkaRacs from '../components/MunkaRacs.astro';
 import TipusKartyak from '../components/TipusKartyak.astro';
 import Folyamat from '../components/Folyamat.astro';
+import SegitekValasztani from '../components/SegitekValasztani.astro';
+import { gyikSchema } from '../seo';
 import Kapcsolat from '../components/Kapcsolat.astro';
 import { u } from '../url';
 import { adatok, velemenyek } from '../adatok';
@@ -17,8 +19,9 @@ const gyik = [
 ];
 ---
 <Alap
-  cim="Weboldalkészítés vállalkozásoknak | Annus László"
-  leiras="Modern, gyors és mobilbarát weboldalak kis- és középvállalkozásoknak. Fix ár, közvetlen kapcsolat, valós referenciák."
+  cim="Weboldal készítés vállalkozásoknak Szolnokon és online | Annus László"
+  leiras="Bemutatkozó oldal, webshop, katalógus és időpontfoglaló weboldal készítése kis- és középvállalkozásoknak. Fix ár, közvetlen kapcsolat, valós munkák."
+  schema={[gyikSchema(gyik)]}
 >
   <section class="hero">
     <div class="kontener">
@@ -41,8 +44,9 @@ const gyik = [
     <div class="kontener">
       <span class="cimke">// weboldalak</span>
       <h2>Milyen weboldalt készítek?</h2>
-      <p class="bevezeto">Mindegyik mobilbarát, gyors, és benne vannak a jogi oldalak is. Az ár a csomag és a kért funkciók alapján alakul, és az ajánlatban fixen rögzítjük.</p>
+      <p class="bevezeto">Négyféle weboldalt készítek. Válassza ki, melyik illik a vállalkozásához, a részleteknél mindent elmagyarázok.</p>
       <TipusKartyak />
+      <SegitekValasztani />
       <p class="tovabb-link"><a href={u('/weboldalak')}>Minden a weboldalkészítésről: folyamat, kiegészítők, mitől függ az ár →</a></p>
 
       <h3 class="egyeb-cim">Emellett</h3>
@@ -85,6 +89,11 @@ const gyik = [
         <p>Gazdaságinformatikát tanulok, és vállalkozásoknak készítek weboldalt. Nemcsak az oldal felépítését nézem, hanem azt is, hogyan segíti az Ön vállalkozását.</p>
         <p>Modern eszközökkel dolgozom, ezért gyorsan haladok. Minden részletet magam ellenőrzök, mielőtt átadom.</p>
         <p>Velem közvetlenül beszél. Nincs ügynökség és nincs közvetítő: aki az ajánlatot adja, az készíti el az oldalt is.</p>
+        <ul class="elvek">
+          <li><strong>Azt javaslom, amire szüksége van.</strong> Nem azt, ami drágább.</li>
+          <li><strong>Az ár a munkához igazodik.</strong> Gondos, minőségi munka, felesleges tételek nélkül.</li>
+          <li><strong>Minden költséget előre lát.</strong> Írásban, utólagos meglepetés nélkül.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -146,6 +155,9 @@ const gyik = [
   .velemeny blockquote { margin: 0; font-size: 1.05rem; }
 
   .szuk { max-width: 780px; }
+  .elvek { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+  .elvek li { border-left: 2px solid var(--kiemelo); padding-left: 14px; color: var(--halvany); }
+  .elvek strong { color: var(--szoveg); }
   .tovabb-link { margin-top: 24px; }
   .egyeb-cim { margin-top: 56px; color: var(--halvany); font-size: 1rem; font-family: var(--font-mono); font-weight: 400; }
 
