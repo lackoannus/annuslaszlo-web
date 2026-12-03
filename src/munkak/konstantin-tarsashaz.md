@@ -6,6 +6,11 @@ technika: [HTML, CSS, JavaScript]
 rovid: Társasház bemutató és információs oldala.
 sorrend: 4
 tipus: bemutatkozo
+kep: /munkak/konstantin-asztali.webp
+kepMobil: /munkak/konstantin-mobil.webp
+kepek:
+  - src: /munkak/konstantin-lakasok.webp
+    felirat: Lakáslista állapottal (szabad, foglalt, eladva) és érdeklődés gombbal
 ---
 
 ## A feladat

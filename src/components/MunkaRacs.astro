@@ -8,7 +8,7 @@ const { lista } = Astro.props;
 <div class="munka-racs">
   {lista.map((m) => (
     <a class="munka" href={u(`/munkak/${m.slug}`)}>
-      <MunkaKep cim={m.frontmatter.cim} kep={m.frontmatter.kep} />
+      <MunkaKep cim={m.frontmatter.cim} kep={m.frontmatter.kep} kepMobil={m.frontmatter.kepMobil} />
       <div class="munka-fej">
         <h3>{m.frontmatter.cim}</h3>
         <span class={`allapot allapot-${m.frontmatter.allapot}`}>{allapotSzoveg[m.frontmatter.allapot]}</span>

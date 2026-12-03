@@ -1,10 +1,12 @@
 ---
 import { u } from '../url';
 import { tipusok } from '../tipusok';
+import TipusIllusztracio from './TipusIllusztracio.astro';
 ---
 <div class="tipus-racs">
   {tipusok.map((t) => (
     <a class="kartya tipus" href={u(`/weboldalak/${t.slug}`)}>
+      <div class="rajz"><TipusIllusztracio tipus={t.slug} /></div>
       <h3>{t.cim}</h3>
       <p class="mikor">{t.mikor}</p>
       <div class="alja">
@@ -21,6 +23,8 @@ import { tipusok } from '../tipusok';
   .tipus:hover { border-color: var(--kiemelo); color: var(--szoveg); }
   .alja { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .mikor { color: var(--halvany); }
+  .rajz { margin: -8px -8px 20px; opacity: .9; transition: opacity .2s, transform .3s; }
+  .tipus:hover .rajz { opacity: 1; transform: translateY(-2px); }
   .ar { font-family: var(--font-cim); font-weight: 600; font-size: 1.15rem; display: flex; flex-direction: column; }
   .ar small { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; color: var(--halvany); }
   .tovabb { color: var(--kiemelo); font-size: 0.95rem; }

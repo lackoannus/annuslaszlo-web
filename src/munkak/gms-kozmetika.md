@@ -6,6 +6,13 @@ technika: [HTML, CSS, JavaScript]
 rovid: Kozmetikai szalon bemutatkozó oldala a szolgáltatásokkal.
 sorrend: 5
 tipus: bemutatkozo
+kep: /munkak/gms-asztali.webp
+kepMobil: /munkak/gms-mobil.webp
+kepek:
+  - src: /munkak/gms-arlista.webp
+    felirat: Átlátható árlista kategóriákra bontva
+  - src: /munkak/gms-gyik.webp
+    felirat: Gyakori kérdések lenyíló válaszokkal
 ---
 
 ## A feladat

@@ -9,6 +9,9 @@ import Kapcsolat from '../components/Kapcsolat.astro';
 import { u } from '../url';
 import { adatok, velemenyek } from '../adatok';
 import { munkak } from '../munkak';
+import MunkaKep from '../components/MunkaKep.astro';
+// A főoldali kép: a legfotósabb, legteljesebb munka.
+const kiemelt = munkak.find((m) => m.slug === 'konstantin-tarsashaz') ?? munkak.find((m) => m.frontmatter.kep);
 
 const gyik = [
   { k: 'Mennyi idő alatt készül el egy weboldal?', v: 'Egy egyszerű oldal általában 1–2 hét, ha a szövegek és a képek rendelkezésre állnak. Nagyobb munkánál az ajánlatban szerepel a pontos idő.' },
@@ -24,7 +27,8 @@ const gyik = [
   schema={[gyikSchema(gyik)]}
 >
   <section class="hero">
-    <div class="kontener">
+    <div class="kontener hero-racs">
+      <div>
       <span class="cimke">&gt; weboldalkészítés vállalkozásoknak</span>
       <h1>Weboldal, ami<br /><span class="kiemelt">ügyfelet hoz.</span></h1>
       <p class="bevezeto">Modern, gyors és mobilbarát weboldalt készítek kis- és középvállalkozásoknak. Személyesen, egy kézből, előre rögzített áron.</p>
@@ -37,6 +41,13 @@ const gyik = [
         <li><strong>Fix ár</strong> munka előtt rögzítve</li>
         <li><strong>Válasz</strong> {adatok.valaszido}</li>
       </ul>
+      </div>
+      {kiemelt && (
+        <a class="hero-kep" href={u(`/munkak/${kiemelt.slug}`)}>
+          <MunkaKep cim={kiemelt.frontmatter.cim} kep={kiemelt.frontmatter.kep} kepMobil={kiemelt.frontmatter.kepMobil} betolt="eager" />
+          <span class="hero-felirat">Saját munkám: {kiemelt.frontmatter.cim} →</span>
+        </a>
+      )}
     </div>
   </section>
 
@@ -140,6 +151,11 @@ const gyik = [
       linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 40px 40px;
   }
   .kiemelt { color: var(--kiemelo); }
+  .hero-racs { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .hero-kep { display: block; color: var(--halvany); }
+  .hero-felirat { display: block; margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; }
+  .hero-kep:hover .hero-felirat { color: var(--kiemelo); }
+  @media (max-width: 960px) { .hero-racs { grid-template-columns: 1fr; gap: 40px; } }
   .gombok { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 48px; }
   .tenyek { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px 36px; color: var(--halvany); font-size: 0.95rem; }
   .tenyek strong { color: var(--szoveg); font-family: var(--font-cim); }

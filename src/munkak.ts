@@ -11,6 +11,8 @@ export interface MunkaAdat {
   rovid: string;
   sorrend: number;
   kep?: string;
+  kepMobil?: string;
+  kepek?: { src: string; felirat: string }[];
   tipus: string; // a src/tipusok.ts slugja
 }
 
