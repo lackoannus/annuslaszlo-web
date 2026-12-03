@@ -1,0 +1,29 @@
+---
+import Szoveg from '../layouts/Szoveg.astro';
+import { adatok } from '../adatok';
+---
+<!-- ELLENŐRIZENDŐ: alap tájékoztató a kapcsolati űrlaphoz. Élesítés előtt nézesse át, vagy vesse össze egy hivatalos mintával. -->
+<Szoveg cim="Adatkezelési tájékoztató" leiras="Hogyan kezelem a kapcsolati űrlapon megadott adatokat.">
+  <p>Ez a tájékoztató arról szól, hogyan kezelem az oldalon megadott személyes adatokat.</p>
+
+  <h2>Adatkezelő</h2>
+  <p>{adatok.nev}, email: <a href={`mailto:${adatok.email}`}>{adatok.email}</a></p>
+
+  <h2>Milyen adatot kezelek és miért?</h2>
+  <table>
+    <tr><td>Adat</td><td>Név, email cím, telefonszám (ha megadja), üzenet tartalma</td></tr>
+    <tr><td>Cél</td><td>Az ajánlatkérés megválaszolása, kapcsolattartás</td></tr>
+    <tr><td>Jogalap</td><td>Az Ön hozzájárulása (GDPR 6. cikk (1) a)), illetve szerződés előkészítése (GDPR 6. cikk (1) b))</td></tr>
+    <tr><td>Megőrzés</td><td>Az ügy lezárásáig, de legfeljebb 1 évig. Ha szerződés jön létre, a jogszabályban előírt ideig.</td></tr>
+  </table>
+
+  <h2>Kik férnek hozzá?</h2>
+  <p>Az adatokat csak én látom. Az üzenet a tárhelyszolgáltató (Nethely Kft.) szerverén keresztül, emailben érkezik hozzám. Az adatokat nem adom át harmadik félnek, és nem használom hírlevélre.</p>
+
+  <h2>Sütik</h2>
+  <p>Az oldal nem használ követő vagy reklám sütiket, és nem méri a látogatókat külső szolgáltatással.</p>
+
+  <h2>Az Ön jogai</h2>
+  <p>Kérheti az adatai megismerését, helyesbítését, törlését vagy kezelésük korlátozását, és visszavonhatja a hozzájárulását. Ehhez írjon a fenti email címre.</p>
+  <p>Panasz esetén a Nemzeti Adatvédelmi és Információszabadság Hatósághoz fordulhat (<a href="https://naih.hu" rel="noopener">naih.hu</a>).</p>
+</Szoveg>

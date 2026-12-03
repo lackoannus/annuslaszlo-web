@@ -1,0 +1,25 @@
+---
+// Böngészőablak keret a képernyőképhez. Amíg nincs kép, semleges keretet mutat.
+interface Props { cim: string; kep?: string; }
+const { cim, kep } = Astro.props;
+---
+<div class="ablak">
+  <div class="savsor" aria-hidden="true"><i></i><i></i><i></i></div>
+  {kep
+    ? <img src={kep} alt={`${cim} weboldal képernyőképe`} loading="lazy" width="1280" height="800" />
+    : <div class="ures"><span>{cim}</span></div>}
+</div>
+
+<style>
+  .ablak { border: 1px solid var(--keret); border-radius: 10px; overflow: hidden; background: #0e141b; }
+  .savsor { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--keret); }
+  .savsor i { width: 9px; height: 9px; border-radius: 50%; background: var(--keret); }
+  img, .ures { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; object-position: top; }
+  .ures {
+    display: grid; place-items: center;
+    background:
+      linear-gradient(rgba(62,230,181,.05) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(62,230,181,.05) 1px, transparent 1px) 0 0 / 24px 24px;
+    font-family: var(--font-cim); font-size: 1.4rem; color: var(--halvany);
+  }
+</style>

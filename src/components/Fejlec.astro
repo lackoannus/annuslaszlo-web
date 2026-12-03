@@ -1,0 +1,55 @@
+---
+import { adatok } from '../adatok';
+import { u } from '../url';
+const menu = [
+  { cim: 'Szolgáltatások', href: u('/#szolgaltatasok') },
+  { cim: 'Munkáim', href: u('/#munkaim') },
+  { cim: 'Árak', href: u('/#arak') },
+  { cim: 'Rólam', href: u('/#rolam') },
+  { cim: 'Kapcsolat', href: u('/#kapcsolat') },
+];
+---
+<header class="fejlec">
+  <div class="kontener sor">
+    <a class="logo" href={u('/')} aria-label="Főoldal">{adatok.marka}<span>_</span></a>
+    <nav aria-label="Főmenü">
+      <input type="checkbox" id="menu-kapcsolo" class="kapcsolo" />
+      <label for="menu-kapcsolo" class="hamburger" aria-label="Menü">
+        <span></span><span></span><span></span>
+      </label>
+      <ul>
+        {menu.map((m) => <li><a href={m.href}>{m.cim}</a></li>)}
+        <li><a class="gomb gomb-fo kicsi" href={u('/#kapcsolat')}>Ajánlatot kérek</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .fejlec {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 15, 20, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--keret);
+  }
+  .sor { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-family: var(--font-mono); font-weight: 600; color: var(--szoveg); font-size: 1rem; }
+  .logo span { color: var(--kiemelo); animation: villog 1.2s steps(1) infinite; }
+  @keyframes villog { 50% { opacity: 0; } }
+  ul { list-style: none; display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; }
+  ul a:not(.gomb) { color: var(--halvany); font-size: 0.95rem; }
+  ul a:not(.gomb):hover { color: var(--szoveg); }
+  .kicsi { padding: 9px 16px; font-size: 0.9rem; }
+  .kapcsolo, .hamburger { display: none; }
+
+  @media (max-width: 860px) {
+    .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--szoveg); }
+    ul {
+      display: none; position: absolute; top: 68px; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 18px;
+      background: var(--hatter); border-bottom: 1px solid var(--keret); padding: 24px 20px;
+    }
+    .kapcsolo:checked ~ ul { display: flex; }
+  }
+</style>

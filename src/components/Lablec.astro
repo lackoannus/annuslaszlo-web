@@ -1,0 +1,32 @@
+---
+import { adatok } from '../adatok';
+import { u } from '../url';
+---
+<footer class="lablec">
+  <div class="kontener sor">
+    <div>
+      <p class="nev">{adatok.nev}</p>
+      <p class="halvany">Weboldalkészítés vállalkozásoknak · {adatok.varos}</p>
+    </div>
+    <div class="linkek">
+      <a href={`mailto:${adatok.email}`}>{adatok.email}</a>
+      {adatok.telefon && <a href={`tel:${adatok.telefon.replace(/\s/g, '')}`}>{adatok.telefon}</a>}
+    </div>
+    <div class="linkek">
+      <a href={u('/adatkezeles')}>Adatkezelési tájékoztató</a>
+      <a href={u('/impresszum')}>Impresszum</a>
+    </div>
+  </div>
+  <div class="kontener also">© {adatok.ev} {adatok.nev}</div>
+</footer>
+
+<style>
+  .lablec { border-top: 1px solid var(--keret); padding: 48px 0 28px; font-size: 0.95rem; }
+  .sor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
+  .nev { font-family: var(--font-cim); font-weight: 600; margin: 0; }
+  .halvany { color: var(--halvany); margin: 0; }
+  .linkek { display: flex; flex-direction: column; gap: 6px; }
+  .linkek a { color: var(--halvany); }
+  .linkek a:hover { color: var(--szoveg); }
+  .also { margin-top: 36px; color: var(--halvany); font-size: 0.85rem; font-family: var(--font-mono); }
+</style>

@@ -1,0 +1,89 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+:root {
+  --hatter: #0b0f14;
+  --kartya: #121821;
+  --keret: #1f2937;
+  --szoveg: #e6edf3;
+  --halvany: #9aa7b4;
+  --kiemelo: #3ee6b5;
+  --kiemelo-hover: #2bc79a;
+  --borostyan: #f5b544;
+  --font-szoveg: 'Inter Variable', system-ui, sans-serif;
+  --font-cim: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --szelesseg: 1120px;
+  --kerekites: 14px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--hatter);
+  color: var(--szoveg);
+  font-family: var(--font-szoveg);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--kiemelo); text-decoration: none; }
+a:hover { color: var(--kiemelo-hover); }
+h1, h2, h3 { font-family: var(--font-cim); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.6em; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+
+.kontener { width: 100%; max-width: var(--szelesseg); margin: 0 auto; padding: 0 20px; }
+.szekcio { padding: clamp(64px, 10vw, 112px) 0; }
+.szekcio + .szekcio { border-top: 1px solid var(--keret); }
+.cimke {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--kiemelo);
+  letter-spacing: 0.02em;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.bevezeto { color: var(--halvany); font-size: 1.125rem; max-width: 640px; }
+
+.gomb {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s, border-color .2s, color .2s;
+}
+.gomb-fo { background: var(--kiemelo); color: #04130e; box-shadow: 0 0 0 0 rgba(62,230,181,0); }
+.gomb-fo:hover { background: var(--kiemelo-hover); color: #04130e; box-shadow: 0 0 28px rgba(62,230,181,.25); }
+.gomb-masod { border-color: var(--keret); color: var(--szoveg); }
+.gomb-masod:hover { border-color: var(--halvany); color: var(--szoveg); }
+
+.kartya {
+  background: var(--kartya);
+  border: 1px solid var(--keret);
+  border-radius: var(--kerekites);
+  padding: 28px;
+}
+
+.allapot {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.allapot-elo { color: var(--kiemelo); }
+.allapot-elott { color: var(--borostyan); }
+
+:focus-visible { outline: 2px solid var(--kiemelo); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
