@@ -3,6 +3,7 @@ import Alap from '../../layouts/Alap.astro';
 import MunkaKep from '../../components/MunkaKep.astro';
 import { u } from '../../url';
 import { munkak, allapotSzoveg, type Munka } from '../../munkak';
+import { tipusBySlug } from '../../tipusok';
 
 export function getStaticPaths() {
   return munkak.map((m) => ({ params: { slug: m.slug }, props: { munka: m } }));
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 const { munka } = Astro.props as { munka: Munka };
 const f = munka.frontmatter;
 const { Content } = munka;
+const tipus = tipusBySlug(f.tipus);
 ---
 <Alap cim={`${f.cim} – esettanulmány | Annus László`} leiras={f.rovid}>
   <article class="szekcio">
@@ -25,13 +27,29 @@ const { Content } = munka;
       {f.allapot === 'elott' && (
         <p class="megjegyzes">Az oldal a részemről elkészült. Az ügyfél a végleges tartalom után indítja, ezért most képernyőképen mutatom be.</p>
       )}
+      {f.allapot === 'demo' && (
+        <p class="megjegyzes">Bemutató oldal: működő funkciókkal mutatja meg, hogyan néz ki és hogyan működik egy ilyen weboldal.</p>
+      )}
 
-      <div class="kep"><MunkaKep cim={f.cim} kep={f.kep} /></div>
+      <div class="kep"><MunkaKep cim={f.cim} kep={f.kep} kepMobil={f.kepMobil} betolt="eager" /></div>
 
       <div class="tartalom"><Content /></div>
 
+      {f.kepek && f.kepek.length > 0 && (
+        <section class="reszletek">
+          <h2>Részletek az oldalról</h2>
+          {f.kepek.map((k) => (
+            <figure>
+              <img src={u(k.src)} alt={k.felirat} loading="lazy" decoding="async" />
+              <figcaption>{k.felirat}</figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
+
       <h2>Technika</h2>
       <ul class="technika">{f.technika.map((t) => <li>{t}</li>)}</ul>
+      {tipus && <p class="tipus-link">Típus: <a href={u(`/weboldalak/${tipus.slug}`)}>{tipus.cim} →</a></p>}
 
       <div class="gombok">
         {f.link && <a class="gomb gomb-masod" href={f.link} target="_blank" rel="noopener">Megnézem az élő oldalt ↗</a>}
@@ -49,6 +67,9 @@ const { Content } = munka;
   h1 { margin-top: 12px; }
   .megjegyzes { border-left: 2px solid var(--borostyan); padding-left: 14px; color: var(--halvany); font-size: 0.95rem; }
   .kep { margin: 40px 0; }
+  .reszletek figure { margin: 24px 0 36px; }
+  .reszletek img { width: 100%; border: 1px solid var(--keret); border-radius: 10px; }
+  .reszletek figcaption { margin-top: 10px; color: var(--halvany); font-size: 0.95rem; }
   .tartalom :global(h2), h2 { font-size: 1.5rem; margin-top: 1.6em; }
   .technika { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .technika li { font-family: var(--font-mono); font-size: 0.85rem; border: 1px solid var(--keret); border-radius: 6px; padding: 4px 10px; }

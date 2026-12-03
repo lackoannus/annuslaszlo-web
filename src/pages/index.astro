@@ -1,17 +1,17 @@
 ---
 import Alap from '../layouts/Alap.astro';
-import MunkaKep from '../components/MunkaKep.astro';
+import MunkaRacs from '../components/MunkaRacs.astro';
+import TipusKartyak from '../components/TipusKartyak.astro';
+import Folyamat from '../components/Folyamat.astro';
+import SegitekValasztani from '../components/SegitekValasztani.astro';
+import { gyikSchema } from '../seo';
 import Kapcsolat from '../components/Kapcsolat.astro';
 import { u } from '../url';
-import { adatok, csomagok, velemenyek } from '../adatok';
-import { munkak, allapotSzoveg } from '../munkak';
-
-const lepesek = [
-  { cim: 'Egyeztetés', szoveg: 'Ingyenes beszélgetés arról, mire van szüksége, és kinek szól az oldal.' },
-  { cim: 'Terv és fix ár', szoveg: 'Írásos ajánlat szerkezettel és fix árral, mielőtt bármi elkészül.' },
-  { cim: 'Elkészítés', szoveg: 'Tesztcímen követheti a munkát, és közben kérhet módosítást.' },
-  { cim: 'Átadás', szoveg: 'Élesítés, rövid betanítás. Utána igény szerint karbantartás.' },
-];
+import { adatok, velemenyek } from '../adatok';
+import { munkak } from '../munkak';
+import MunkaKep from '../components/MunkaKep.astro';
+// A főoldali kép: a legfotósabb, legteljesebb munka.
+const kiemelt = munkak.find((m) => m.slug === 'konstantin-tarsashaz') ?? munkak.find((m) => m.frontmatter.kep);
 
 const gyik = [
   { k: 'Mennyi idő alatt készül el egy weboldal?', v: 'Egy egyszerű oldal általában 1–2 hét, ha a szövegek és a képek rendelkezésre állnak. Nagyobb munkánál az ajánlatban szerepel a pontos idő.' },
@@ -22,11 +22,13 @@ const gyik = [
 ];
 ---
 <Alap
-  cim="Weboldalkészítés vállalkozásoknak | Annus László"
-  leiras="Modern, gyors és mobilbarát weboldalak kis- és középvállalkozásoknak. Fix ár, közvetlen kapcsolat, valós referenciák."
+  cim="Weboldal készítés vállalkozásoknak Szolnokon és online | Annus László"
+  leiras="Bemutatkozó oldal, webshop, katalógus és időpontfoglaló weboldal készítése kis- és középvállalkozásoknak. Fix ár, közvetlen kapcsolat, valós munkák."
+  schema={[gyikSchema(gyik)]}
 >
   <section class="hero">
-    <div class="kontener">
+    <div class="kontener hero-racs">
+      <div>
       <span class="cimke">&gt; weboldalkészítés vállalkozásoknak</span>
       <h1>Weboldal, ami<br /><span class="kiemelt">ügyfelet hoz.</span></h1>
       <p class="bevezeto">Modern, gyors és mobilbarát weboldalt készítek kis- és középvállalkozásoknak. Személyesen, egy kézből, előre rögzített áron.</p>
@@ -39,24 +41,27 @@ const gyik = [
         <li><strong>Fix ár</strong> munka előtt rögzítve</li>
         <li><strong>Válasz</strong> {adatok.valaszido}</li>
       </ul>
+      </div>
+      {kiemelt && (
+        <a class="hero-kep" href={u(`/munkak/${kiemelt.slug}`)}>
+          <MunkaKep cim={kiemelt.frontmatter.cim} kep={kiemelt.frontmatter.kep} kepMobil={kiemelt.frontmatter.kepMobil} betolt="eager" />
+          <span class="hero-felirat">Saját munkám: {kiemelt.frontmatter.cim} →</span>
+        </a>
+      )}
     </div>
   </section>
 
   <section class="szekcio" id="szolgaltatasok">
     <div class="kontener">
-      <span class="cimke">// szolgáltatások</span>
-      <h2>Miben segítek?</h2>
-      <div class="szolg-racs">
-        <article class="kartya nagy">
-          <h3>Weboldalkészítés</h3>
-          <p class="halvany">Bemutatkozó oldal, céges oldal, webshop vagy katalógus, például szűrhető termék- vagy autókínálat.</p>
-          <ul class="pipak">
-            <li>Mobilon és számítógépen is jól használható</li>
-            <li>Gyors betöltés és alap keresőoptimalizálás</li>
-            <li>Jogi oldalak és sütikezelés</li>
-            <li>Átadás után karbantartás havidíjjal</li>
-          </ul>
-        </article>
+      <span class="cimke">// weboldalak</span>
+      <h2>Milyen weboldalt készítek?</h2>
+      <p class="bevezeto">Négyféle weboldalt készítek. Válassza ki, melyik illik a vállalkozásához, a részleteknél mindent elmagyarázok.</p>
+      <TipusKartyak />
+      <SegitekValasztani />
+      <p class="tovabb-link"><a href={u('/weboldalak')}>Minden a weboldalkészítésről: folyamat, kiegészítők, mitől függ az ár →</a></p>
+
+      <h3 class="egyeb-cim">Emellett</h3>
+      <div class="racs-2">
         <article class="kartya">
           <h3>AI promóciós videó</h3>
           <p class="halvany">Rövid, figyelemfelkeltő videó közösségi médiára vagy a weboldalra, mesterséges intelligencia segítségével.</p>
@@ -74,19 +79,7 @@ const gyik = [
       <span class="cimke">// munkáim</span>
       <h2>Elkészült weboldalak</h2>
       <p class="bevezeto">Minden munkánál jelzem, hogy az oldal már élő, vagy az ügyfél a tartalom véglegesítése után indítja.</p>
-      <div class="munka-racs">
-        {munkak.map((m) => (
-          <a class="munka" href={u(`/munkak/${m.slug}`)}>
-            <MunkaKep cim={m.frontmatter.cim} kep={m.frontmatter.kep} />
-            <div class="munka-fej">
-              <h3>{m.frontmatter.cim}</h3>
-              <span class={`allapot allapot-${m.frontmatter.allapot}`}>{allapotSzoveg[m.frontmatter.allapot]}</span>
-            </div>
-            <p class="halvany">{m.frontmatter.iparag}{m.frontmatter.varos ? ` · ${m.frontmatter.varos}` : ''}</p>
-            <p>{m.frontmatter.rovid}</p>
-          </a>
-        ))}
-      </div>
+      <MunkaRacs lista={munkak} />
     </div>
   </section>
 
@@ -94,33 +87,7 @@ const gyik = [
     <div class="kontener">
       <span class="cimke">// így dolgozom</span>
       <h2>Négy lépés, meglepetések nélkül</h2>
-      <ol class="lepesek">
-        {lepesek.map((l, i) => (
-          <li class="kartya">
-            <span class="szam">0{i + 1}</span>
-            <h3>{l.cim}</h3>
-            <p class="halvany">{l.szoveg}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="szekcio" id="arak">
-    <div class="kontener">
-      <span class="cimke">// árak</span>
-      <h2>Átlátható árak</h2>
-      <p class="bevezeto">Az ajánlatban fix ár szerepel, amit a munka előtt rögzítünk. A pontos összeg a funkcióktól függ.</p>
-      <div class="ar-racs">
-        {csomagok.map((c) => (
-          <div class={`kartya ar${c.kiemelt ? ' kiemelt-kartya' : ''}`}>
-            <h3>{c.nev}</h3>
-            <p class="halvany">{c.leiras}</p>
-            <p class="osszeg">{c.ar}</p>
-          </div>
-        ))}
-      </div>
-      <p class="halvany megjegyzes">Karbantartás 9 900 Ft/hó-tól. Egyedi igényre is kérhet ajánlatot.</p>
+      <Folyamat />
     </div>
   </section>
 
@@ -133,6 +100,11 @@ const gyik = [
         <p>Gazdaságinformatikát tanulok, és vállalkozásoknak készítek weboldalt. Nemcsak az oldal felépítését nézem, hanem azt is, hogyan segíti az Ön vállalkozását.</p>
         <p>Modern eszközökkel dolgozom, ezért gyorsan haladok. Minden részletet magam ellenőrzök, mielőtt átadom.</p>
         <p>Velem közvetlenül beszél. Nincs ügynökség és nincs közvetítő: aki az ajánlatot adja, az készíti el az oldalt is.</p>
+        <ul class="elvek">
+          <li><strong>Azt javaslom, amire szüksége van.</strong> Nem azt, ami drágább.</li>
+          <li><strong>Az ár a munkához igazodik.</strong> Gondos, minőségi munka, felesleges tételek nélkül.</li>
+          <li><strong>Minden költséget előre lát.</strong> Írásban, utólagos meglepetés nélkül.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -155,7 +127,7 @@ const gyik = [
   )}
 
   <section class="szekcio" id="gyik">
-    <div class="kontener szuk">
+    <div class="kontener szuk gyik">
       <span class="cimke">// gyakori kérdések</span>
       <h2>Gyakori kérdések</h2>
       {gyik.map((g) => (
@@ -179,31 +151,14 @@ const gyik = [
       linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 40px 40px;
   }
   .kiemelt { color: var(--kiemelo); }
+  .hero-racs { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .hero-kep { display: block; color: var(--halvany); }
+  .hero-felirat { display: block; margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; }
+  .hero-kep:hover .hero-felirat { color: var(--kiemelo); }
+  @media (max-width: 960px) { .hero-racs { grid-template-columns: 1fr; gap: 40px; } }
   .gombok { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 48px; }
   .tenyek { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px 36px; color: var(--halvany); font-size: 0.95rem; }
   .tenyek strong { color: var(--szoveg); font-family: var(--font-cim); }
-  .halvany { color: var(--halvany); }
-
-  .szolg-racs { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; margin-top: 36px; }
-  .pipak { list-style: none; padding: 0; margin: 0; }
-  .pipak li { padding-left: 26px; position: relative; margin-bottom: 6px; }
-  .pipak li::before { content: '✓'; position: absolute; left: 0; color: var(--kiemelo); }
-
-  .munka-racs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 36px; }
-  .munka { color: var(--szoveg); display: block; padding: 14px; border-radius: var(--kerekites); border: 1px solid transparent; transition: border-color .2s, background .2s; }
-  .munka:hover { color: var(--szoveg); border-color: var(--keret); background: var(--kartya); }
-  .munka-fej { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
-  .munka-fej h3 { margin: 0; }
-  .munka p { margin: 4px 0 0; }
-
-  .lepesek { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .szam { font-family: var(--font-mono); color: var(--kiemelo); font-size: 0.85rem; display: block; margin-bottom: 12px; }
-
-  .ar-racs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
-  .ar { display: flex; flex-direction: column; }
-  .osszeg { margin-top: auto; font-family: var(--font-cim); font-size: 1.35rem; font-weight: 600; }
-  .kiemelt-kartya { border-color: var(--kiemelo); }
-  .megjegyzes { margin-top: 20px; font-size: 0.95rem; }
 
   .rolam { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center; }
   .foto {
@@ -211,26 +166,19 @@ const gyik = [
     display: grid; place-items: center; font-family: var(--font-cim); font-size: 3rem; color: var(--halvany);
   }
 
-.velemeny-racs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 36px; }
+  .velemeny-racs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 36px; }
   .velemeny { margin: 0; display: flex; flex-direction: column; gap: 18px; }
   .velemeny blockquote { margin: 0; font-size: 1.05rem; }
 
   .szuk { max-width: 780px; }
-  details { border-bottom: 1px solid var(--keret); padding: 18px 0; }
-  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::after { content: '+'; color: var(--kiemelo); font-family: var(--font-mono); }
-  details[open] summary::after { content: '−'; }
-  details p { margin: 12px 0 0; }
+  .elvek { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+  .elvek li { border-left: 2px solid var(--kiemelo); padding-left: 14px; color: var(--halvany); }
+  .elvek strong { color: var(--szoveg); }
+  .tovabb-link { margin-top: 24px; }
+  .egyeb-cim { margin-top: 56px; color: var(--halvany); font-size: 1rem; font-family: var(--font-mono); font-weight: 400; }
 
-  @media (max-width: 960px) {
-    .szolg-racs, .ar-racs { grid-template-columns: 1fr 1fr; }
-    .nagy { grid-column: 1 / -1; }
-    .lepesek { grid-template-columns: 1fr 1fr; }
-  }
   @media (max-width: 640px) {
-    .szolg-racs, .ar-racs, .munka-racs, .lepesek { grid-template-columns: 1fr; }
     .rolam { grid-template-columns: 1fr; gap: 28px; }
     .foto { max-width: 180px; }
-    .munka { padding: 0; }
   }
 </style>

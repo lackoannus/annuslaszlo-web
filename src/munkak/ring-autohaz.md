@@ -5,6 +5,14 @@ allapot: elott
 technika: [WordPress, saját PHP téma]
 rovid: Autókereskedés oldala szűrhető gépjárműkínálattal.
 sorrend: 2
+tipus: katalogus
+kep: /munkak/ring-asztali.webp
+kepMobil: /munkak/ring-mobil.webp
+kepek:
+  - src: /munkak/ring-szuro.webp
+    felirat: Szűrhető autókínálat márka, kivitel, üzemanyag, váltó és ár szerint
+  - src: /munkak/ring-adatlap.webp
+    felirat: Autó adatlap galériával, árral, műszaki adatokkal és ajánlatkéréssel
 ---
 
 ## A feladat

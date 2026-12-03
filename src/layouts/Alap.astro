@@ -8,8 +8,11 @@ interface Props {
   cim: string;
   leiras: string;
   noindex?: boolean;
+  schema?: object[];
 }
-const { cim, leiras, noindex = false } = Astro.props;
+const { cim, leiras, noindex = false, schema = [] } = Astro.props;
+import { alapSchema } from '../seo';
+const osszesSchema = [alapSchema(), ...schema];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // A teszt oldalt a keresők ne indexeljék. Élesítéskor: ELES=1 a buildnél.
 const tesztKornyezet = import.meta.env.ELES !== '1';
@@ -30,6 +33,8 @@ const tesztKornyezet = import.meta.env.ELES !== '1';
     <meta property="og:locale" content="hu_HU" />
     <meta name="theme-color" content="#0b0f14" />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={u('/sitemap.xml')} />
+    {osszesSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
     <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>

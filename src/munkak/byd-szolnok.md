@@ -7,6 +7,14 @@ link: https://bydszolnok.hu
 technika: [WordPress, Elementor Pro]
 rovid: Márkakereskedés bemutatkozó oldala modellekkel és kapcsolatfelvétellel.
 sorrend: 1
+tipus: katalogus
+kep: /munkak/byd-asztali.webp
+kepMobil: /munkak/byd-mobil.webp
+kepek:
+  - src: /munkak/byd-modellek.webp
+    felirat: Modellkínálat egy helyen, típus szerint böngészhetően
+  - src: /munkak/byd-modelloldal.webp
+    felirat: Modelloldal a fő adatokkal, képekkel és tesztvezetés-kéréssel
 ---
 
 ## A feladat

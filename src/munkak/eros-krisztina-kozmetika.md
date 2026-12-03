@@ -1,10 +1,18 @@
 ---
-cim: GMS kozmetika
+cim: Erős Krisztina kozmetika
 iparag: Kozmetika
 allapot: elott
 technika: [HTML, CSS, JavaScript]
 rovid: Kozmetikai szalon bemutatkozó oldala a szolgáltatásokkal.
 sorrend: 5
+tipus: bemutatkozo
+kep: /munkak/eros-krisztina-asztali.webp
+kepMobil: /munkak/eros-krisztina-mobil.webp
+kepek:
+  - src: /munkak/eros-krisztina-arlista.webp
+    felirat: Átlátható árlista kategóriákra bontva
+  - src: /munkak/eros-krisztina-gyik.webp
+    felirat: Gyakori kérdések lenyíló válaszokkal
 ---
 
 ## A feladat
