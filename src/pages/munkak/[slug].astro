@@ -1,6 +1,7 @@
 ---
 import Alap from '../../layouts/Alap.astro';
 import MunkaKep from '../../components/MunkaKep.astro';
+import { u } from '../../url';
 import { munkak, allapotSzoveg, type Munka } from '../../munkak';
 
 export function getStaticPaths() {
@@ -14,7 +15,7 @@ const { Content } = munka;
 <Alap cim={`${f.cim} – esettanulmány | Annus László`} leiras={f.rovid}>
   <article class="szekcio">
     <div class="kontener szuk">
-      <a class="vissza" href="/#munkaim">← Vissza a munkákhoz</a>
+      <a class="vissza" href={u('/#munkaim')}>← Vissza a munkákhoz</a>
       <div class="fej">
         <span class="cimke">// {f.iparag.toLowerCase()}{f.varos ? ` · ${f.varos.toLowerCase()}` : ''}</span>
         <span class={`allapot allapot-${f.allapot}`}>{allapotSzoveg[f.allapot]}</span>
@@ -34,7 +35,7 @@ const { Content } = munka;
 
       <div class="gombok">
         {f.link && <a class="gomb gomb-masod" href={f.link} target="_blank" rel="noopener">Megnézem az élő oldalt ↗</a>}
-        <a class="gomb gomb-fo" href="/#kapcsolat">Hasonlót szeretnék</a>
+        <a class="gomb gomb-fo" href={u('/#kapcsolat')}>Hasonlót szeretnék</a>
       </div>
     </div>
   </article>

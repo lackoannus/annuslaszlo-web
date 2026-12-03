@@ -1,8 +1,10 @@
 name: Feltöltés
 
+# Nethely feltöltés. Egyelőre csak kézzel indítható, amíg az FTP adatok nincsenek beállítva.
+# Ha beállítottuk: a push → main sort vissza lehet kapcsolni.
 on:
-  push:
-    branches: [main]        # main → teszt aldomain (keresők elől rejtve)
+  # push:
+  #   branches: [main]
   workflow_dispatch:
     inputs:
       cel:

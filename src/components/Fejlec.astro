@@ -1,16 +1,17 @@
 ---
 import { adatok } from '../adatok';
+import { u } from '../url';
 const menu = [
-  { cim: 'Szolgáltatások', href: '/#szolgaltatasok' },
-  { cim: 'Munkáim', href: '/#munkaim' },
-  { cim: 'Árak', href: '/#arak' },
-  { cim: 'Rólam', href: '/#rolam' },
-  { cim: 'Kapcsolat', href: '/#kapcsolat' },
+  { cim: 'Szolgáltatások', href: u('/#szolgaltatasok') },
+  { cim: 'Munkáim', href: u('/#munkaim') },
+  { cim: 'Árak', href: u('/#arak') },
+  { cim: 'Rólam', href: u('/#rolam') },
+  { cim: 'Kapcsolat', href: u('/#kapcsolat') },
 ];
 ---
 <header class="fejlec">
   <div class="kontener sor">
-    <a class="logo" href="/" aria-label="Főoldal">{adatok.marka}<span>_</span></a>
+    <a class="logo" href={u('/')} aria-label="Főoldal">{adatok.marka}<span>_</span></a>
     <nav aria-label="Főmenü">
       <input type="checkbox" id="menu-kapcsolo" class="kapcsolo" />
       <label for="menu-kapcsolo" class="hamburger" aria-label="Menü">
@@ -18,7 +19,7 @@ const menu = [
       </label>
       <ul>
         {menu.map((m) => <li><a href={m.href}>{m.cim}</a></li>)}
-        <li><a class="gomb gomb-fo kicsi" href="/#kapcsolat">Ajánlatot kérek</a></li>
+        <li><a class="gomb gomb-fo kicsi" href={u('/#kapcsolat')}>Ajánlatot kérek</a></li>
       </ul>
     </nav>
   </div>

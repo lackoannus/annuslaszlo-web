@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Fejlec from '../components/Fejlec.astro';
 import Lablec from '../components/Lablec.astro';
+import { u } from '../url';
 
 interface Props {
   cim: string;
@@ -28,7 +29,7 @@ const tesztKornyezet = import.meta.env.ELES !== '1';
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="hu_HU" />
     <meta name="theme-color" content="#0b0f14" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
     <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>

@@ -27,7 +27,11 @@ Annus László portfólió weboldala. Astro, statikus oldal, Nethely tárhelyen.
 
 ## Feltöltés
 
-- **main ágra kerül valami** → GitHub Actions felteszi a **teszt** aldomainre. A teszt oldal `noindex`, a Google nem indexeli.
+**Most:** main ágra kerül valami → GitHub Pages előnézet: https://lackoannus.github.io/annuslaszlo-web/ (noindex, az űrlap helyett email látszik, mert ott nincs PHP).
+
+**Később (Nethely):**
+
+- Actions → Feltöltés → Run workflow → `teszt`: felteszi a **teszt** aldomainre. A teszt oldal `noindex`, a Google nem indexeli.
 - **Élesítés:** Actions → Feltöltés → Run workflow → `eles`. Csak Lacko jóváhagyásával.
 
 Kell hozzá GitHubon (Settings → Secrets and variables → Actions):

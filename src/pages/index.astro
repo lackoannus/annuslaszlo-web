@@ -2,6 +2,7 @@
 import Alap from '../layouts/Alap.astro';
 import MunkaKep from '../components/MunkaKep.astro';
 import Kapcsolat from '../components/Kapcsolat.astro';
+import { u } from '../url';
 import { adatok, csomagok, velemenyek } from '../adatok';
 import { munkak, allapotSzoveg } from '../munkak';
 
@@ -75,7 +76,7 @@ const gyik = [
       <p class="bevezeto">Minden munkánál jelzem, hogy az oldal már élő, vagy az ügyfél a tartalom véglegesítése után indítja.</p>
       <div class="munka-racs">
         {munkak.map((m) => (
-          <a class="munka" href={`/munkak/${m.slug}`}>
+          <a class="munka" href={u(`/munkak/${m.slug}`)}>
             <MunkaKep cim={m.frontmatter.cim} kep={m.frontmatter.kep} />
             <div class="munka-fej">
               <h3>{m.frontmatter.cim}</h3>

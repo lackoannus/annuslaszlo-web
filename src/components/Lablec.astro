@@ -1,5 +1,6 @@
 ---
 import { adatok } from '../adatok';
+import { u } from '../url';
 ---
 <footer class="lablec">
   <div class="kontener sor">
@@ -12,8 +13,8 @@ import { adatok } from '../adatok';
       {adatok.telefon && <a href={`tel:${adatok.telefon.replace(/\s/g, '')}`}>{adatok.telefon}</a>}
     </div>
     <div class="linkek">
-      <a href="/adatkezeles">Adatkezelési tájékoztató</a>
-      <a href="/impresszum">Impresszum</a>
+      <a href={u('/adatkezeles')}>Adatkezelési tájékoztató</a>
+      <a href={u('/impresszum')}>Impresszum</a>
     </div>
   </div>
   <div class="kontener also">© {adatok.ev} {adatok.nev}</div>

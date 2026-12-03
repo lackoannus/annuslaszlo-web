@@ -1,5 +1,6 @@
 ---
 import { adatok } from '../adatok';
+import { u, pagesElonezet } from '../url';
 ---
 <section class="szekcio" id="kapcsolat">
   <div class="kontener racs">
@@ -13,7 +14,13 @@ import { adatok } from '../adatok';
       </ul>
     </div>
 
-    <form class="kartya urlap" action="/kapcsolat.php" method="post">
+    {pagesElonezet ? (
+      <div class="kartya">
+        <p>Az űrlap a végleges domainen működik. Addig írjon emailt:</p>
+        <a class="gomb gomb-fo" href={`mailto:${adatok.email}`}>{adatok.email}</a>
+      </div>
+    ) : (
+    <form class="kartya urlap" action={u('/kapcsolat.php')} method="post">
       <label>Név<input name="nev" required maxlength="100" autocomplete="name" /></label>
       <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email" /></label>
       <label>Telefon <small>(nem kötelező)</small><input name="telefon" type="tel" maxlength="30" autocomplete="tel" /></label>
@@ -21,10 +28,11 @@ import { adatok } from '../adatok';
       <label class="rejtett" aria-hidden="true">Weboldal<input name="weboldal" tabindex="-1" autocomplete="off" /></label>
       <label class="jelolo">
         <input type="checkbox" name="adatkezeles" value="1" required />
-        <span>Elolvastam és elfogadom az <a href="/adatkezeles" target="_blank">adatkezelési tájékoztatót</a>.</span>
+        <span>Elolvastam és elfogadom az <a href={u('/adatkezeles')} target="_blank">adatkezelési tájékoztatót</a>.</span>
       </label>
       <button class="gomb gomb-fo" type="submit">Elküldöm</button>
     </form>
+    )}
   </div>
 </section>
 
