@@ -1,0 +1,76 @@
+---
+import Alap from '../layouts/Alap.astro';
+import MunkaRacs from '../components/MunkaRacs.astro';
+import TipusIllusztracio from '../components/TipusIllusztracio.astro';
+import { morzsaSchema } from '../seo';
+import { u } from '../url';
+import { tipusok, tipusSzin } from '../tipusok';
+import { munkakTipus } from '../munkak';
+
+// Csak azok a típusok látszanak, amelyekhez már van munka. Új munka = új .md fájl.
+const csoportok = tipusok
+  .map((t) => ({ t, lista: munkakTipus(t.slug) }))
+  .filter((c) => c.lista.length > 0);
+---
+<Alap
+  cim="Munkáim: elkészült weboldalak típusonként | Annus László"
+  leiras="Bemutatkozó, céges és katalógus weboldalak, amelyeket én készítettem. Típusonként, képekkel és rövid leírással."
+  schema={[morzsaSchema([{ nev: 'Főoldal', url: './' }, { nev: 'Munkáim', url: 'munkaim/' }])]}
+>
+  <section class="szekcio fej">
+    <div class="kontener">
+      <span class="cimke">Munkáim</span>
+      <h1>Elkészült weboldalaim típusonként</h1>
+      <p class="bevezeto">Típusonként mutatom meg, milyen oldalakat készítettem. Minden munkánál jelzem, hogy az oldal már élő, vagy az ügyfél a végleges tartalom után indítja.</p>
+      <nav class="ugro" aria-label="Ugrás típusra">
+        {csoportok.map(({ t }) => <a href={`#${t.slug}`} style={`--szin:${tipusSzin(t.slug)}`}>{t.cim}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {csoportok.map(({ t, lista }) => (
+    <section class="szekcio" id={t.slug}>
+      <div class="kontener">
+        <div class="tipus-fej" style={`--szin:${tipusSzin(t.slug)}`}>
+          <div>
+            <span class="cimke tipus-cimke">Weboldaltípus</span>
+            <h2>{t.cim}</h2>
+            <p class="halvany">{t.mikor}</p>
+            <a href={u(`/weboldalak/${t.slug}`)}>Mi van benne, mennyibe kerül? →</a>
+          </div>
+          <div class="rajz"><TipusIllusztracio tipus={t.slug} /></div>
+        </div>
+        <MunkaRacs lista={lista} />
+      </div>
+    </section>
+  ))}
+
+  <section class="szekcio">
+    <div class="kontener zaro">
+      <div>
+        <h2>Hasonló weboldalt szeretne?</h2>
+        <p class="halvany">Írja meg, milyen vállalkozásnak és mire kellene. Az első egyeztetés ingyenes.</p>
+      </div>
+      <div class="cta">
+        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Ajánlatot kérek</a>
+        <a class="gomb gomb-masod" href={u('/weboldalak')}>Minden weboldaltípus</a>
+      </div>
+    </div>
+  </section>
+</Alap>
+
+<style>
+  .fej { padding-top: clamp(56px, 9vw, 96px); }
+  .ugro { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .ugro a { border: 1px solid color-mix(in srgb, var(--szin) 45%, var(--keret)); color: var(--szoveg); border-radius: 999px; padding: 7px 16px; font-size: 0.92rem; }
+  .ugro a:hover { background: color-mix(in srgb, var(--szin) 12%, transparent); }
+  .tipus-fej { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .tipus-cimke { color: var(--szin); }
+  .tipus-fej a { color: var(--szin); }
+  .rajz { max-width: 360px; justify-self: end; width: 100%; }
+  .zaro { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .zaro h2 { margin-bottom: 8px; }
+  .zaro p { margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 760px) { .tipus-fej { grid-template-columns: 1fr; } .rajz { justify-self: start; } }
+</style>

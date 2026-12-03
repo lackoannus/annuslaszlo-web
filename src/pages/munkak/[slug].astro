@@ -17,9 +17,9 @@ const tipus = tipusBySlug(f.tipus);
 <Alap cim={`${f.cim} – esettanulmány | Annus László`} leiras={f.rovid}>
   <article class="szekcio">
     <div class="kontener szuk">
-      <a class="vissza" href={u('/#munkaim')}>← Vissza a munkákhoz</a>
+      <a class="vissza" href={u('/munkaim')}>← Vissza a munkákhoz</a>
       <div class="fej">
-        <span class="cimke">// {f.iparag.toLowerCase()}{f.varos ? ` · ${f.varos.toLowerCase()}` : ''}</span>
+        <span class="cimke">{f.iparag}{f.varos ? ` · ${f.varos}` : ''}</span>
         <span class={`allapot allapot-${f.allapot}`}>{allapotSzoveg[f.allapot]}</span>
       </div>
       <h1>{f.cim}</h1>
@@ -53,7 +53,7 @@ const tipus = tipusBySlug(f.tipus);
 
       <div class="gombok">
         {f.link && <a class="gomb gomb-masod" href={f.link} target="_blank" rel="noopener">Megnézem az élő oldalt ↗</a>}
-        <a class="gomb gomb-fo" href={u('/#kapcsolat')}>Hasonlót szeretnék</a>
+        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Hasonlót szeretnék</a>
       </div>
     </div>
   </article>

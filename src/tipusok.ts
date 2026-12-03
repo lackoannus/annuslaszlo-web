@@ -125,3 +125,12 @@ export const kiegeszitok = [
 ];
 
 export const tipusBySlug = (slug: string) => tipusok.find((t) => t.slug === slug);
+
+// Minden típusnak saját színe van, hogy a kártyák és rajzok ne legyenek egyszínűek.
+const szinek: Record<string, string> = {
+  bemutatkozo: '#3ee6b5',
+  katalogus: '#60a5fa',
+  webshop: '#f5b544',
+  idopontfoglalo: '#a78bfa',
+};
+export const tipusSzin = (slug: string) => szinek[slug] ?? '#3ee6b5';

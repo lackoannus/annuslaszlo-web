@@ -1,10 +1,21 @@
 ---
 // Egyszerű, jelzésszerű rajz a weboldaltípusról, hogy egy laikus is lássa, miben más.
 // Nem képernyőkép: ezt a felirat nélkül is egyértelműen illusztrációként látja.
+import { tipusSzin } from '../tipusok';
 interface Props { tipus: string }
 const { tipus } = Astro.props;
+const szin = tipusSzin(tipus);
+const fotoId = `foto-${tipus}`;
+const foto = `url(#${fotoId})`;
 ---
-<svg class="illusztracio" viewBox="0 0 320 170" role="img" aria-label={`Rajz: ${tipus} felépítése`} xmlns="http://www.w3.org/2000/svg">
+<svg class="illusztracio" viewBox="0 0 320 170" role="img" aria-label={`Rajz: ${tipus} felépítése`} xmlns="http://www.w3.org/2000/svg" style={`--szin:${szin}`}>
+  <defs>
+    <linearGradient id={fotoId} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color={szin} stop-opacity=".55" />
+      <stop offset=".55" stop-color={szin} stop-opacity=".18" />
+      <stop offset="1" stop-color="#18212c" />
+    </linearGradient>
+  </defs>
   <rect x="1" y="1" width="318" height="168" rx="10" class="h" />
   <rect x="1" y="1" width="318" height="18" rx="10" class="s" />
   <circle cx="14" cy="10" r="3" class="p" /><circle cx="24" cy="10" r="3" class="p" /><circle cx="34" cy="10" r="3" class="p" />
@@ -15,8 +26,9 @@ const { tipus } = Astro.props;
       <rect x="16" y="50" width="120" height="6" rx="3" class="s" />
       <rect x="16" y="62" width="135" height="6" rx="3" class="s" />
       <rect x="16" y="78" width="58" height="16" rx="5" class="k" />
-      <rect x="186" y="32" width="118" height="64" rx="6" class="s" />
-      <path d="M200 86 l22 -24 l16 16 l12 -10 l20 18 z" class="p" />
+      <rect x="186" y="32" width="118" height="64" rx="6" fill={foto} />
+      <path d="M200 86 l22 -24 l16 16 l12 -10 l20 18 z" class="hegy" />
+      <circle cx="280" cy="48" r="6" class="nap" />
       <rect x="16" y="110" width="90" height="46" rx="6" class="s" />
       <rect x="115" y="110" width="90" height="46" rx="6" class="s" />
       <rect x="214" y="110" width="90" height="46" rx="6" class="s" />
@@ -32,7 +44,7 @@ const { tipus } = Astro.props;
       {[0, 1, 2, 3].map((i) => (
         <g>
           <rect x={16 + i * 74} y="52" width="66" height="104" rx="6" class="s" />
-          <rect x={22 + i * 74} y="58" width="54" height="40" rx="4" class="p" />
+          <rect x={22 + i * 74} y="58" width="54" height="40" rx="4" fill={foto} />
           <rect x={22 + i * 74} y="106" width="44" height="6" rx="3" class="v" />
           <rect x={22 + i * 74} y="118" width="32" height="5" rx="2" class="p" />
           <rect x={22 + i * 74} y="138" width="36" height="10" rx="3" class="k" />
@@ -46,7 +58,7 @@ const { tipus } = Astro.props;
       {[0, 1, 2].map((i) => (
         <g>
           <rect x={16 + i * 74} y="32" width="66" height="124" rx="6" class="s" />
-          <rect x={22 + i * 74} y="38" width="54" height="54" rx="4" class="p" />
+          <rect x={22 + i * 74} y="38" width="54" height="54" rx="4" fill={foto} />
           <rect x={22 + i * 74} y="100" width="44" height="6" rx="3" class="v" />
           <rect x={22 + i * 74} y="112" width="28" height="6" rx="3" class="p" />
           <rect x={22 + i * 74} y="134" width="54" height="14" rx="4" class="k" />
@@ -64,6 +76,7 @@ const { tipus } = Astro.props;
   {tipus === 'idopontfoglalo' && (
     <g>
       <rect x="16" y="30" width="176" height="126" rx="6" class="s" />
+      <rect x="16" y="30" width="176" height="4" rx="2" class="k" />
       {Array.from({ length: 20 }).map((_, i) => (
         <rect x={24 + (i % 5) * 33} y={40 + Math.floor(i / 5) * 28} width="27" height="22" rx="4" class={i === 8 ? 'k' : [2, 5, 13, 17].includes(i) ? 'p' : 'h'} />
       ))}
@@ -79,10 +92,13 @@ const { tipus } = Astro.props;
 <style>
   .illusztracio { width: 100%; height: auto; display: block; }
   .h { fill: #0e141b; stroke: var(--keret); }
+  .illusztracio > rect.h:first-of-type { stroke: color-mix(in srgb, var(--szin) 30%, var(--keret)); }
   .s { fill: #18212c; }
   .p { fill: #243041; }
   .v { fill: #3a4a5e; }
-  .v-l { fill: #18212c; stroke: rgba(62,230,181,.35); }
-  .k { fill: var(--kiemelo); opacity: .85; }
+  .v-l { fill: #18212c; stroke: var(--szin); stroke-opacity: .45; }
+  .k { fill: var(--szin); opacity: .9; }
+  .hegy { fill: #0e141b; opacity: .55; }
+  .nap { fill: var(--szin); opacity: .8; }
   .vonal { fill: none; stroke: #3a4a5e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 </style>

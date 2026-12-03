@@ -44,12 +44,17 @@ p { margin: 0 0 1em; }
 .szekcio + .szekcio { border-top: 1px solid var(--keret); }
 .cimke {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--kiemelo);
-  letter-spacing: 0.02em;
-  display: inline-block;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 14px;
 }
+.cimke::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: currentColor; }
 .bevezeto { color: var(--halvany); font-size: 1.125rem; max-width: 640px; }
 
 .gomb {

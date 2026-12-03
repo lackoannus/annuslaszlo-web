@@ -7,11 +7,12 @@ import SegitekValasztani from '../components/SegitekValasztani.astro';
 import { gyikSchema } from '../seo';
 import Kapcsolat from '../components/Kapcsolat.astro';
 import { u } from '../url';
-import { adatok, velemenyek } from '../adatok';
-import { munkak } from '../munkak';
-import MunkaKep from '../components/MunkaKep.astro';
-// A főoldali kép: a legfotósabb, legteljesebb munka.
-const kiemelt = munkak.find((m) => m.slug === 'konstantin-tarsashaz') ?? munkak.find((m) => m.frontmatter.kep);
+import { adatok } from '../adatok';
+import { tipusok } from '../tipusok';
+import { munkakTipus } from '../munkak';
+import TipusIllusztracio from '../components/TipusIllusztracio.astro';
+// Főoldali válogatás: típusonként az első munka. Nem a darabszámot mutatjuk, hanem a típusokat.
+const valogatas = tipusok.map((t) => munkakTipus(t.slug)[0]).filter(Boolean);
 
 const gyik = [
   { k: 'Mennyi idő alatt készül el egy weboldal?', v: 'Egy egyszerű oldal általában 1–2 hét, ha a szövegek és a képek rendelkezésre állnak. Nagyobb munkánál az ajánlatban szerepel a pontos idő.' },
@@ -29,39 +30,62 @@ const gyik = [
   <section class="hero">
     <div class="kontener hero-racs">
       <div>
-      <span class="cimke">&gt; weboldalkészítés vállalkozásoknak</span>
-      <h1>Weboldal, ami<br /><span class="kiemelt">ügyfelet hoz.</span></h1>
+      <span class="cimke">Weboldalkészítés vállalkozásoknak</span>
+      <h1>Weboldalkészítés,<br /><span class="kiemelt">ami ügyfelet hoz.</span></h1>
       <p class="bevezeto">Modern, gyors és mobilbarát weboldalt készítek kis- és középvállalkozásoknak. Személyesen, egy kézből, előre rögzített áron.</p>
       <div class="gombok">
-        <a class="gomb gomb-fo" href="#kapcsolat">Ajánlatot kérek</a>
-        <a class="gomb gomb-masod" href="#munkaim">Megnézem a munkáimat</a>
+        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Ajánlatot kérek</a>
+        <a class="gomb gomb-masod" href={u('/weboldalak')}>Milyen weboldal kell nekem?</a>
       </div>
       <ul class="tenyek">
-        <li><strong>{munkak.length}</strong> elkészült weboldal</li>
-        <li><strong>Fix ár</strong> munka előtt rögzítve</li>
+        <li><strong>Fix ár</strong> munka előtt, írásban</li>
+        <li><strong>Egy kézből</strong> a tervtől az átadásig</li>
         <li><strong>Válasz</strong> {adatok.valaszido}</li>
       </ul>
       </div>
-      {kiemelt && (
-        <a class="hero-kep" href={u(`/munkak/${kiemelt.slug}`)}>
-          <MunkaKep cim={kiemelt.frontmatter.cim} kep={kiemelt.frontmatter.kep} kepMobil={kiemelt.frontmatter.kepMobil} betolt="eager" />
-          <span class="hero-felirat">Saját munkám: {kiemelt.frontmatter.cim} →</span>
-        </a>
-      )}
+      <div class="hero-rajz" aria-hidden="true">
+        <div class="lap lap-1"><TipusIllusztracio tipus="bemutatkozo" /></div>
+        <div class="lap lap-2"><TipusIllusztracio tipus="webshop" /></div>
+        <div class="lap lap-3"><TipusIllusztracio tipus="idopontfoglalo" /></div>
+      </div>
     </div>
   </section>
 
-  <section class="szekcio" id="szolgaltatasok">
+  <section class="szekcio" id="weboldalak">
     <div class="kontener">
-      <span class="cimke">// weboldalak</span>
-      <h2>Milyen weboldalt készítek?</h2>
-      <p class="bevezeto">Négyféle weboldalt készítek. Válassza ki, melyik illik a vállalkozásához, a részleteknél mindent elmagyarázok.</p>
+      <span class="cimke">Weboldaltípusok</span>
+      <h2>Milyen weboldalt készítek? Négy típus, kiinduló árakkal</h2>
+      <p class="bevezeto">Válassza ki, melyik illik a vállalkozásához. A típusra kattintva megnézheti, mi van benne és mennyibe kerül.</p>
       <TipusKartyak />
       <SegitekValasztani />
-      <p class="tovabb-link"><a href={u('/weboldalak')}>Minden a weboldalkészítésről: folyamat, kiegészítők, mitől függ az ár →</a></p>
+      <p class="tovabb-link"><a href={u('/weboldalak')}>Összehasonlítás, kiegészítők, mitől függ az ár →</a></p>
+    </div>
+  </section>
 
-      <h3 class="egyeb-cim">Emellett</h3>
-      <div class="racs-2">
+  <section class="szekcio" id="munkaim">
+    <div class="kontener">
+      <span class="cimke">Munkáim</span>
+      <h2>Példák a munkáimból, weboldaltípusonként</h2>
+      <p class="bevezeto">Így néz ki egy-egy típus élesben. A többi munkát típusonként a Munkáim oldalon találja.</p>
+      <MunkaRacs lista={valogatas} tipusCimke />
+      <p class="tovabb-link"><a href={u('/munkaim')}>Minden munkám típusonként →</a></p>
+    </div>
+  </section>
+
+  <section class="szekcio" id="folyamat">
+    <div class="kontener">
+      <span class="cimke">A munka menete</span>
+      <h2>A weboldalkészítés menete az ajánlatkéréstől az átadásig</h2>
+      <p class="bevezeto">Négy lépés, meglepetések nélkül.</p>
+      <Folyamat />
+    </div>
+  </section>
+
+  <section class="szekcio" id="egyeb">
+    <div class="kontener">
+      <span class="cimke">Egyéb szolgáltatások</span>
+      <h2>A weboldalon túl: videó és IT segítség</h2>
+      <div class="racs-2 egyeb">
         <article class="kartya">
           <h3>AI promóciós videó</h3>
           <p class="halvany">Rövid, figyelemfelkeltő videó közösségi médiára vagy a weboldalra, mesterséges intelligencia segítségével.</p>
@@ -74,62 +98,27 @@ const gyik = [
     </div>
   </section>
 
-  <section class="szekcio" id="munkaim">
-    <div class="kontener">
-      <span class="cimke">// munkáim</span>
-      <h2>Elkészült weboldalak</h2>
-      <p class="bevezeto">Minden munkánál jelzem, hogy az oldal már élő, vagy az ügyfél a tartalom véglegesítése után indítja.</p>
-      <MunkaRacs lista={munkak} />
-    </div>
-  </section>
-
-  <section class="szekcio" id="folyamat">
-    <div class="kontener">
-      <span class="cimke">// így dolgozom</span>
-      <h2>Négy lépés, meglepetések nélkül</h2>
-      <Folyamat />
-    </div>
-  </section>
-
   <section class="szekcio" id="rolam">
     <div class="kontener rolam">
       <div class="foto" aria-hidden="true">AL</div>
       <div>
-        <span class="cimke">// rólam</span>
-        <h2>Annus László vagyok</h2>
-        <p>Gazdaságinformatikát tanulok, és vállalkozásoknak készítek weboldalt. Nemcsak az oldal felépítését nézem, hanem azt is, hogyan segíti az Ön vállalkozását.</p>
-        <p>Modern eszközökkel dolgozom, ezért gyorsan haladok. Minden részletet magam ellenőrzök, mielőtt átadom.</p>
-        <p>Velem közvetlenül beszél. Nincs ügynökség és nincs közvetítő: aki az ajánlatot adja, az készíti el az oldalt is.</p>
+        <span class="cimke">Rólam</span>
+        <h2>Ki készíti az Ön weboldalát?</h2>
+        <p>Annus László vagyok. Gazdaságinformatikát tanulok, és vállalkozásoknak készítek weboldalt. Velem közvetlenül beszél: aki az ajánlatot adja, az készíti el az oldalt is.</p>
         <ul class="elvek">
           <li><strong>Azt javaslom, amire szüksége van.</strong> Nem azt, ami drágább.</li>
           <li><strong>Az ár a munkához igazodik.</strong> Gondos, minőségi munka, felesleges tételek nélkül.</li>
           <li><strong>Minden költséget előre lát.</strong> Írásban, utólagos meglepetés nélkül.</li>
         </ul>
+        <p class="tovabb-link"><a href={u('/rolam')}>Bővebben rólam →</a></p>
       </div>
     </div>
   </section>
 
-  {velemenyek.length > 0 && (
-    <section class="szekcio" id="velemenyek">
-      <div class="kontener">
-        <span class="cimke">// vélemények</span>
-        <h2>Akikkel dolgoztam</h2>
-        <div class="velemeny-racs">
-          {velemenyek.map((v) => (
-            <figure class="kartya velemeny">
-              <blockquote>„{v.szoveg}”</blockquote>
-              <figcaption><strong>{v.nev}</strong>{v.ceg && <span class="halvany"> · {v.ceg}</span>}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
   <section class="szekcio" id="gyik">
     <div class="kontener szuk gyik">
-      <span class="cimke">// gyakori kérdések</span>
-      <h2>Gyakori kérdések</h2>
+      <span class="cimke">Gyakori kérdések</span>
+      <h2>Gyakori kérdések a weboldalkészítésről</h2>
       {gyik.map((g) => (
         <details>
           <summary>{g.k}</summary>
@@ -152,9 +141,18 @@ const gyik = [
   }
   .kiemelt { color: var(--kiemelo); }
   .hero-racs { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
-  .hero-kep { display: block; color: var(--halvany); }
-  .hero-felirat { display: block; margin-top: 14px; font-family: var(--font-mono); font-size: 0.8rem; }
-  .hero-kep:hover .hero-felirat { color: var(--kiemelo); }
+  .hero-rajz { position: relative; aspect-ratio: 1.15; }
+  .lap { position: absolute; width: 72%; border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .lap-1 { top: 0; left: 0; z-index: 1; }
+  .lap-2 { top: 26%; right: 0; z-index: 2; }
+  .lap-3 { bottom: 0; left: 10%; width: 58%; z-index: 3; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lap { animation: lebeg 7s ease-in-out infinite; }
+    .lap-2 { animation-delay: -2.3s; }
+    .lap-3 { animation-delay: -4.6s; }
+  }
+  @keyframes lebeg { 50% { transform: translateY(-8px); } }
+  .egyeb { margin-top: 36px; }
   @media (max-width: 960px) { .hero-racs { grid-template-columns: 1fr; gap: 40px; } }
   .gombok { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 48px; }
   .tenyek { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px 36px; color: var(--halvany); font-size: 0.95rem; }
@@ -166,16 +164,12 @@ const gyik = [
     display: grid; place-items: center; font-family: var(--font-cim); font-size: 3rem; color: var(--halvany);
   }
 
-  .velemeny-racs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 36px; }
-  .velemeny { margin: 0; display: flex; flex-direction: column; gap: 18px; }
-  .velemeny blockquote { margin: 0; font-size: 1.05rem; }
 
   .szuk { max-width: 780px; }
   .elvek { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
   .elvek li { border-left: 2px solid var(--kiemelo); padding-left: 14px; color: var(--halvany); }
   .elvek strong { color: var(--szoveg); }
   .tovabb-link { margin-top: 24px; }
-  .egyeb-cim { margin-top: 56px; color: var(--halvany); font-size: 1rem; font-family: var(--font-mono); font-weight: 400; }
 
   @media (max-width: 640px) {
     .rolam { grid-template-columns: 1fr; gap: 28px; }

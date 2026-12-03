@@ -1,0 +1,93 @@
+---
+import Alap from '../layouts/Alap.astro';
+import { morzsaSchema } from '../seo';
+import { u } from '../url';
+import { velemenyek } from '../adatok';
+
+const elvek = [
+  { cim: 'Azt javaslom, amire szüksége van.', szoveg: 'Nem azt, ami drágább. Ha egy egyszerűbb oldal is elég, azt mondom.' },
+  { cim: 'Az ár a munkához igazodik.', szoveg: 'Gondos, minőségi munka, felesleges tételek nélkül.' },
+  { cim: 'Minden költséget előre lát.', szoveg: 'Írásban, fix áron, utólagos meglepetés nélkül.' },
+  { cim: 'Közvetlenül velem beszél.', szoveg: 'Nincs ügynökség és nincs közvetítő: aki az ajánlatot adja, az készíti el az oldalt is.' },
+];
+---
+<Alap
+  cim="Rólam: Annus László, weboldalkészítő | Annus László"
+  leiras="Annus László vagyok, vállalkozásoknak készítek weboldalt. Közvetlen kapcsolat, fix ár, gondos munka."
+  schema={[morzsaSchema([{ nev: 'Főoldal', url: './' }, { nev: 'Rólam', url: 'rolam/' }])]}
+>
+  <section class="szekcio fej">
+    <div class="kontener rolam">
+      <div class="foto" aria-hidden="true">AL</div>
+      <div>
+        <span class="cimke">Rólam</span>
+        <h1>Ki készíti az Ön weboldalát?</h1>
+        <p class="bevezeto">Annus László vagyok. Gazdaságinformatikát tanulok, és vállalkozásoknak készítek weboldalt.</p>
+        <p>Nemcsak az oldal felépítését nézem, hanem azt is, hogyan segíti az Ön vállalkozását. Modern eszközökkel dolgozom, ezért gyorsan haladok. Minden részletet magam ellenőrzök, mielőtt átadom.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="szekcio">
+    <div class="kontener">
+      <span class="cimke">Elvek</span>
+      <h2>Ami alapján dolgozom</h2>
+      <div class="racs-2 elvek">
+        {elvek.map((e) => (
+          <div class="kartya"><h3>{e.cim}</h3><p class="halvany">{e.szoveg}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {velemenyek.length > 0 && (
+    <section class="szekcio">
+      <div class="kontener">
+        <span class="cimke">Vélemények</span>
+        <h2>Mit mondanak az ügyfeleim?</h2>
+        <div class="velemeny-racs">
+          {velemenyek.map((v) => (
+            <figure class="kartya velemeny">
+              <blockquote>„{v.szoveg}”</blockquote>
+              <figcaption><strong>{v.nev}</strong>{v.ceg && <span class="halvany"> · {v.ceg}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="szekcio">
+    <div class="kontener zaro">
+      <div>
+        <h2>Beszéljünk a weboldaláról</h2>
+        <p class="halvany">Az első egyeztetés ingyenes. Utána írásban, fix áron ajánlok.</p>
+      </div>
+      <div class="cta">
+        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Ajánlatot kérek</a>
+        <a class="gomb gomb-masod" href={u('/munkaim')}>Megnézem a munkáimat</a>
+      </div>
+    </div>
+  </section>
+</Alap>
+
+<style>
+  .fej { padding-top: clamp(56px, 9vw, 96px); }
+  .rolam { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center; }
+  .foto {
+    aspect-ratio: 1; border-radius: var(--kerekites); border: 1px solid var(--keret); background: var(--kartya);
+    display: grid; place-items: center; font-family: var(--font-cim); font-size: 3rem; color: var(--halvany);
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+  .elvek { margin-top: 36px; }
+  .elvek h3 { margin-bottom: 8px; }
+  .elvek p { margin: 0; }
+  .velemeny-racs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 36px; }
+  .velemeny { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+  .velemeny blockquote { margin: 0; font-size: 1.05rem; }
+  .zaro { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .zaro h2 { margin-bottom: 8px; }
+  .zaro p { margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 640px) { .rolam { grid-template-columns: 1fr; gap: 28px; } .foto { max-width: 180px; } }
+</style>

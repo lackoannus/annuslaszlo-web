@@ -1,11 +1,11 @@
 ---
 import { adatok } from '../adatok';
 import { u } from '../url';
+import { tipusok } from '../tipusok';
 const menu = [
-  { cim: 'Weboldalak', href: u('/weboldalak') },
-  { cim: 'Munkáim', href: u('/#munkaim') },
-  { cim: 'Rólam', href: u('/#rolam') },
-  { cim: 'Kapcsolat', href: u('/#kapcsolat') },
+  { cim: 'Munkáim', href: u('/munkaim') },
+  { cim: 'Rólam', href: u('/rolam') },
+  { cim: 'Kapcsolat', href: u('/kapcsolat') },
 ];
 ---
 <header class="fejlec">
@@ -16,13 +16,40 @@ const menu = [
       <label for="menu-kapcsolo" class="hamburger" aria-label="Menü">
         <span></span><span></span><span></span>
       </label>
-      <ul>
+      <ul class="fomenu">
+        <li class="lenyilo">
+          <div class="lenyilo-fej">
+            <a href={u('/weboldalak')}>Weboldalak</a>
+            <button type="button" class="nyil" aria-expanded="false" aria-controls="almenu-weboldalak" aria-label="Weboldaltípusok megnyitása">
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
+          <ul class="almenu" id="almenu-weboldalak">
+            {tipusok.map((t) => (
+              <li><a href={u(`/weboldalak/${t.slug}`)}><strong>{t.cim}</strong><small>{t.csomagok[0].ar}</small></a></li>
+            ))}
+            <li class="mind"><a href={u('/weboldalak')}>Összehasonlítás, árak, folyamat →</a></li>
+          </ul>
+        </li>
         {menu.map((m) => <li><a href={m.href}>{m.cim}</a></li>)}
-        <li><a class="gomb gomb-fo kicsi" href={u('/#kapcsolat')}>Ajánlatot kérek</a></li>
+        <li><a class="gomb gomb-fo kicsi" href={u('/kapcsolat')}>Ajánlatot kérek</a></li>
       </ul>
     </nav>
   </div>
 </header>
+
+<script>
+  // A nyíl nyitja-zárja a típusok listáját; a „Weboldalak” felirat a Weboldalak oldalra visz.
+  const lenyilo = document.querySelector<HTMLElement>('.lenyilo');
+  const gomb = lenyilo?.querySelector<HTMLButtonElement>('.nyil');
+  const allit = (nyitva: boolean) => {
+    lenyilo?.classList.toggle('nyitva', nyitva);
+    gomb?.setAttribute('aria-expanded', String(nyitva));
+  };
+  gomb?.addEventListener('click', (e) => { e.stopPropagation(); allit(!lenyilo?.classList.contains('nyitva')); });
+  document.addEventListener('click', (e) => { if (lenyilo && !lenyilo.contains(e.target as Node)) allit(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') allit(false); });
+</script>
 
 <style>
   .fejlec {
@@ -35,20 +62,47 @@ const menu = [
   .logo { font-family: var(--font-mono); font-weight: 600; color: var(--szoveg); font-size: 1rem; }
   .logo span { color: var(--kiemelo); animation: villog 1.2s steps(1) infinite; }
   @keyframes villog { 50% { opacity: 0; } }
-  ul { list-style: none; display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; }
-  ul a:not(.gomb) { color: var(--halvany); font-size: 0.95rem; }
-  ul a:not(.gomb):hover { color: var(--szoveg); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .fomenu { display: flex; align-items: center; gap: 28px; }
+  .fomenu a:not(.gomb) { color: var(--halvany); font-size: 0.95rem; }
+  .fomenu a:not(.gomb):hover { color: var(--szoveg); }
   .kicsi { padding: 9px 16px; font-size: 0.9rem; }
   .kapcsolo, .hamburger { display: none; }
+
+  .lenyilo { position: relative; }
+  .lenyilo-fej { display: flex; align-items: center; gap: 2px; }
+  .nyil {
+    background: none; border: 0; color: var(--halvany); cursor: pointer;
+    padding: 8px 6px; display: grid; place-items: center; border-radius: 6px;
+  }
+  .nyil:hover { color: var(--szoveg); background: rgba(255,255,255,.04); }
+  .nyil svg { transition: transform .2s; }
+  .nyitva .nyil svg { transform: rotate(180deg); }
+  .almenu {
+    display: none; position: absolute; top: calc(100% + 14px); left: -16px; min-width: 360px;
+    background: var(--kartya); border: 1px solid var(--keret); border-radius: 12px; padding: 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  }
+  .nyitva .almenu { display: block; }
+  .almenu a { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 10px 12px; border-radius: 8px; }
+  .almenu a:hover { background: rgba(255,255,255,.04); }
+  .almenu strong { color: var(--szoveg); font-weight: 500; }
+  .almenu small { color: var(--halvany); font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
+  .almenu .mind { border-top: 1px solid var(--keret); margin-top: 6px; padding-top: 6px; }
+  .almenu .mind a { color: var(--kiemelo) !important; font-size: 0.9rem !important; }
 
   @media (max-width: 860px) {
     .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; }
     .hamburger span { width: 22px; height: 2px; background: var(--szoveg); }
-    ul {
+    .fomenu {
       display: none; position: absolute; top: 68px; left: 0; right: 0;
-      flex-direction: column; align-items: flex-start; gap: 18px;
-      background: var(--hatter); border-bottom: 1px solid var(--keret); padding: 24px 20px;
+      flex-direction: column; align-items: stretch; gap: 14px;
+      background: var(--hatter); border-bottom: 1px solid var(--keret); padding: 20px;
+      max-height: calc(100vh - 68px); overflow-y: auto;
     }
-    .kapcsolo:checked ~ ul { display: flex; }
+    .kapcsolo:checked ~ .fomenu { display: flex; }
+    .lenyilo-fej { justify-content: space-between; }
+    .almenu { position: static; min-width: 0; margin-top: 8px; box-shadow: none; }
+    .fomenu > li > .gomb { align-self: flex-start; }
   }
 </style>

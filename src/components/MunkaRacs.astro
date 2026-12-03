@@ -2,12 +2,15 @@
 import MunkaKep from './MunkaKep.astro';
 import { u } from '../url';
 import { allapotSzoveg, type Munka } from '../munkak';
-interface Props { lista: Munka[] }
-const { lista } = Astro.props;
+import { tipusBySlug, tipusSzin } from '../tipusok';
+interface Props { lista: Munka[]; tipusCimke?: boolean }
+// tipusCimke: a kép fölött a weboldaltípus neve is látszik (főoldali válogatásnál).
+const { lista, tipusCimke = false } = Astro.props;
 ---
 <div class="munka-racs">
   {lista.map((m) => (
     <a class="munka" href={u(`/munkak/${m.slug}`)}>
+      {tipusCimke && <span class="tipus" style={`--szin:${tipusSzin(m.frontmatter.tipus)}`}>{tipusBySlug(m.frontmatter.tipus)?.cim}</span>}
       <MunkaKep cim={m.frontmatter.cim} kep={m.frontmatter.kep} kepMobil={m.frontmatter.kepMobil} />
       <div class="munka-fej">
         <h3>{m.frontmatter.cim}</h3>
@@ -23,6 +26,7 @@ const { lista } = Astro.props;
   .munka-racs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 36px; }
   .munka { color: var(--szoveg); display: block; padding: 14px; border-radius: var(--kerekites); border: 1px solid transparent; transition: border-color .2s, background .2s; }
   .munka:hover { color: var(--szoveg); border-color: var(--keret); background: var(--kartya); }
+  .tipus { display: inline-block; margin-bottom: 14px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--szin); }
   .munka-fej { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
   .munka-fej h3 { margin: 0; }
   .munka p { margin: 4px 0 0; }

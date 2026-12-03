@@ -1,12 +1,16 @@
 ---
 import { adatok } from '../adatok';
 import { u, pagesElonezet } from '../url';
+interface Props { oldal?: boolean }
+// oldal = a Kapcsolat aloldalon jelenik meg, ott ez a fő cím (h1).
+const { oldal = false } = Astro.props;
+const Cim = oldal ? 'h1' : 'h2';
 ---
-<section class="szekcio" id="kapcsolat">
+<section class:list={['szekcio', { fej: oldal }]} id="kapcsolat">
   <div class="kontener racs">
     <div>
-      <span class="cimke">// kapcsolat</span>
-      <h2>Beszéljünk a weboldaláról.</h2>
+      <span class="cimke">Kapcsolat</span>
+      <Cim>Ajánlatkérés: beszéljünk a weboldaláról</Cim>
       <p class="halvany">Írja meg röviden, mire van szüksége. {adatok.valaszido} válaszolok, és az első egyeztetés ingyenes.</p>
       <ul class="elerhetoseg">
         <li><span>Email</span><a href={`mailto:${adatok.email}`}>{adatok.email}</a></li>
@@ -37,6 +41,8 @@ import { u, pagesElonezet } from '../url';
 </section>
 
 <style>
+  .fej { padding-top: clamp(56px, 9vw, 96px); }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
   .racs { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
   .halvany { color: var(--halvany); }
   .elerhetoseg { list-style: none; padding: 0; margin: 28px 0 0; }
