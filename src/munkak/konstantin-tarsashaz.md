@@ -5,6 +5,7 @@ allapot: elott
 technika: [HTML, CSS, JavaScript]
 rovid: Társasház bemutató és információs oldala.
 sorrend: 4
+tipus: bemutatkozo
 ---
 
 ## A feladat

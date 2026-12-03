@@ -5,6 +5,7 @@ allapot: elott
 technika: [WordPress, saját PHP téma]
 rovid: Autókereskedés oldala szűrhető gépjárműkínálattal.
 sorrend: 2
+tipus: katalogus
 ---
 
 ## A feladat

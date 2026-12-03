@@ -7,6 +7,7 @@ link: https://bydszolnok.hu
 technika: [WordPress, Elementor Pro]
 rovid: Márkakereskedés bemutatkozó oldala modellekkel és kapcsolatfelvétellel.
 sorrend: 1
+tipus: katalogus
 ---
 
 ## A feladat

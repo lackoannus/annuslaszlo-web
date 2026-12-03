@@ -1,0 +1,117 @@
+---
+import Alap from '../../layouts/Alap.astro';
+import TipusKartyak from '../../components/TipusKartyak.astro';
+import Folyamat from '../../components/Folyamat.astro';
+import MunkaRacs from '../../components/MunkaRacs.astro';
+import { u } from '../../url';
+import { kiegeszitok } from '../../tipusok';
+import { munkak } from '../../munkak';
+
+const mindenben = [
+  'Mobilbarát kialakítás, gyors betöltés',
+  'Impresszum, adatkezelési tájékoztató, sütikezelés',
+  'Kattintható telefonszám, térkép, közösségi linkek',
+  'Alap keresőoptimalizálás: címek, leírások, oldaltérkép',
+  'Biztonságos (https) kapcsolat, látogatottságmérés bekötése',
+  '1–2 javítási kör, 30 perces betanítás átadáskor',
+];
+
+const arTenyezok = [
+  { cim: 'Az oldalak száma', szoveg: 'Egy görgetős oldal kevesebb munka, mint tíz aloldal.' },
+  { cim: 'A funkciók', szoveg: 'Foglalás, szűrhető kínálat vagy webshop több munkát igényel, mint egy kapcsolati űrlap.' },
+  { cim: 'A szövegek és képek', szoveg: 'Ha megvannak, gyorsabban haladunk. Ha nincsenek, segítek elkészíteni őket.' },
+  { cim: 'Az egyedi kérések', szoveg: 'Ami nem fér bele egy csomagba, azt külön, előre megbeszélt áron készítem el.' },
+];
+
+const pluszKoltsegek = [
+  { nev: 'Domain (pl. cegnev.hu)', ar: 'kb. 3 000 Ft/év', megj: 'Mindig az Ön nevére kerül.' },
+  { nev: 'Tárhely', ar: 'kb. 15–25 000 Ft/év', megj: 'Segítek kiválasztani. Az Ön nevére fizetjük.' },
+  { nev: 'Karbantartás', ar: '9 900 Ft/hó-tól', megj: 'Nem kötelező: frissítések, mentés, kisebb módosítások.' },
+  { nev: 'Csomagon kívüli munka', ar: '8 000 Ft/óra', megj: 'Csak előre egyeztetve.' },
+];
+---
+<Alap
+  cim="Weboldalkészítés: típusok, folyamat, árak | Annus László"
+  leiras="Bemutatkozó oldal, katalógus, webshop és időpontfoglaló oldal. Mi van benne, mitől függ az ár, és hogyan zajlik a munka."
+>
+  <section class="szekcio fej">
+    <div class="kontener">
+      <span class="cimke">// weboldalak</span>
+      <h1>Weboldalkészítés</h1>
+      <p class="bevezeto">Négyféle weboldalt készítek. Itt megtalálja, mi van bennük, mennyibe kerülnek, és hogyan dolgozunk együtt. Ha nem biztos benne, melyik kell, az első egyeztetésen közösen eldöntjük.</p>
+      <TipusKartyak />
+    </div>
+  </section>
+
+  <section class="szekcio">
+    <div class="kontener racs-2 igazit">
+      <div>
+        <span class="cimke">// alapból jár</span>
+        <h2>Minden weboldalban benne van</h2>
+        <p class="halvany">Ezekért nem számolok fel külön díjat.</p>
+      </div>
+      <ul class="pipak">{mindenben.map((m) => <li>{m}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="szekcio">
+    <div class="kontener">
+      <span class="cimke">// így dolgozom</span>
+      <h2>Négy lépés, meglepetések nélkül</h2>
+      <Folyamat />
+    </div>
+  </section>
+
+  <section class="szekcio">
+    <div class="kontener">
+      <span class="cimke">// árak</span>
+      <h2>Mitől függ az ár?</h2>
+      <p class="bevezeto">A kiírt árak kiinduló árak. A pontos összeget az első egyeztetés után írásban, fixen megadom, és az nem változik, hacsak Ön nem kér újabb dolgot.</p>
+      <div class="racs-2 tenyezok">
+        {arTenyezok.map((t) => (
+          <div class="kartya"><h3>{t.cim}</h3><p class="halvany">{t.szoveg}</p></div>
+        ))}
+      </div>
+
+      <div class="racs-2 tablak">
+        <div>
+          <h3>Gyakori kiegészítők</h3>
+          <table class="tabla">
+            {kiegeszitok.map((k) => <tr><td>{k.nev}</td><td>{k.ar}</td></tr>)}
+          </table>
+        </div>
+        <div>
+          <h3>Amivel még számolni érdemes</h3>
+          <table class="tabla">
+            {pluszKoltsegek.map((p) => (
+              <tr><td>{p.nev}<br /><small class="halvany">{p.megj}</small></td><td>{p.ar}</td></tr>
+            ))}
+          </table>
+        </div>
+      </div>
+      <p class="halvany megj">Alanyi adómentes egyéni vállalkozóként dolgozom, ezért a kiírt árakra nem jön ÁFA.</p>
+    </div>
+  </section>
+
+  <section class="szekcio">
+    <div class="kontener">
+      <span class="cimke">// munkáim</span>
+      <h2>Elkészült weboldalak</h2>
+      <MunkaRacs lista={munkak} />
+      <div class="cta">
+        <a class="gomb gomb-fo" href={u('/#kapcsolat')}>Ajánlatot kérek</a>
+      </div>
+    </div>
+  </section>
+</Alap>
+
+<style>
+  .fej { padding-top: clamp(56px, 9vw, 96px); }
+  .igazit { align-items: start; gap: 40px; }
+  .tenyezok, .tablak { margin-top: 36px; }
+  .tablak { gap: 48px; }
+  .tablak h3 { margin-bottom: 8px; }
+  small { font-size: 0.85rem; }
+  .megj { margin-top: 24px; font-size: 0.95rem; }
+  .cta { margin-top: 44px; }
+</style>

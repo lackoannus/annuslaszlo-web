@@ -11,13 +11,6 @@ export const adatok = {
   ev: new Date().getFullYear(),
 };
 
-export const csomagok = [
-  { nev: 'Start', leiras: 'Egyoldalas bemutatkozó oldal', ar: '129 000 Ft-tól' },
-  { nev: 'Céges', leiras: 'Legfeljebb 5 aloldal', ar: '229 000 Ft-tól', kiemelt: true },
-  { nev: 'Bővített', leiras: 'Legfeljebb 12 aloldal, egyedi funkciók', ar: '349 000 Ft-tól' },
-  { nev: 'Webshop', leiras: 'WooCommerce, magyar fizetés és szállítás', ar: '449 000 Ft-tól' },
-];
-
 // Ügyfélvélemények. Amíg üres, a szekció nem jelenik meg az oldalon.
 // Minta: { szoveg: '1–2 mondat az ügyféltől.', nev: 'Kovács Anna', ceg: 'Példa Kft.' },
 export const velemenyek: { szoveg: string; nev: string; ceg?: string }[] = [];

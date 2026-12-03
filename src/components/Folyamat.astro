@@ -1,0 +1,24 @@
+---
+const lepesek = [
+  { cim: 'Egyeztetés', szoveg: 'Ingyenes beszélgetés arról, mire van szüksége, és kinek szól az oldal.' },
+  { cim: 'Terv és fix ár', szoveg: 'Írásos ajánlat szerkezettel és fix árral, mielőtt bármi elkészül.' },
+  { cim: 'Elkészítés', szoveg: 'Tesztcímen követheti a munkát, és közben kérhet módosítást.' },
+  { cim: 'Átadás', szoveg: 'Élesítés, rövid betanítás. Utána igény szerint karbantartás.' },
+];
+---
+<ol class="lepesek">
+  {lepesek.map((l, i) => (
+    <li class="kartya">
+      <span class="szam">0{i + 1}</span>
+      <h3>{l.cim}</h3>
+      <p class="halvany">{l.szoveg}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .lepesek { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .szam { font-family: var(--font-mono); color: var(--kiemelo); font-size: 0.85rem; display: block; margin-bottom: 12px; }
+  @media (max-width: 960px) { .lepesek { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .lepesek { grid-template-columns: 1fr; } }
+</style>

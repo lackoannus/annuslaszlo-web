@@ -5,6 +5,7 @@ allapot: elott
 technika: [HTML, CSS, JavaScript]
 rovid: Kozmetikai szalon bemutatkozó oldala a szolgáltatásokkal.
 sorrend: 5
+tipus: bemutatkozo
 ---
 
 ## A feladat

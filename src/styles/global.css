@@ -87,3 +87,19 @@ p { margin: 0 0 1em; }
 
 :focus-visible { outline: 2px solid var(--kiemelo); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Közös elemek több oldalhoz */
+.halvany { color: var(--halvany); }
+.pipak { list-style: none; padding: 0; margin: 0; }
+.pipak li { padding-left: 26px; position: relative; margin-bottom: 6px; }
+.pipak li::before { content: '✓'; position: absolute; left: 0; color: var(--kiemelo); }
+.racs-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla td { border-bottom: 1px solid var(--keret); padding: 12px 0; vertical-align: top; }
+.tabla td:last-child { text-align: right; white-space: nowrap; padding-left: 16px; font-family: var(--font-cim); }
+.gyik details { border-bottom: 1px solid var(--keret); padding: 18px 0; }
+.gyik summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.gyik summary::after { content: '+'; color: var(--kiemelo); font-family: var(--font-mono); }
+.gyik details[open] summary::after { content: '−'; }
+.gyik details p { margin: 12px 0 0; }
+@media (max-width: 640px) { .racs-2 { grid-template-columns: 1fr; } }

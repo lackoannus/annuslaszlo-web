@@ -1,0 +1,100 @@
+---
+import Alap from '../../layouts/Alap.astro';
+import MunkaRacs from '../../components/MunkaRacs.astro';
+import { u } from '../../url';
+import { tipusok, type Tipus } from '../../tipusok';
+import { munkakTipus } from '../../munkak';
+
+export function getStaticPaths() {
+  return tipusok.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Tipus };
+const referenciak = munkakTipus(t.slug);
+const masik = tipusok.filter((x) => x.slug !== t.slug);
+---
+<Alap cim={`${t.cim} készítése | Annus László`} leiras={t.rovid}>
+  <section class="szekcio fej">
+    <div class="kontener szuk">
+      <a class="vissza" href={u('/weboldalak')}>← Minden weboldaltípus</a>
+      <span class="cimke">// weboldalak</span>
+      <h1>{t.cim}</h1>
+      <p class="bevezeto">{t.rovid}</p>
+
+      <div class="racs-2 blokk">
+        <div>
+          <h2>Kinek való?</h2>
+          <ul class="pipak">{t.kinek.map((k) => <li>{k}</li>)}</ul>
+        </div>
+        <div>
+          <h2>Mi van benne?</h2>
+          <ul class="pipak">{t.benne.map((b) => <li>{b}</li>)}</ul>
+        </div>
+      </div>
+
+      <h2 class="blokk">Ár</h2>
+      <div class="csomagok">
+        {t.csomagok.map((c) => (
+          <div class="kartya csomag">
+            <h3>{c.nev}</h3>
+            <p class="halvany">{c.leiras}</p>
+            <p class="osszeg">{c.ar}</p>
+          </div>
+        ))}
+      </div>
+      <p class="halvany">A pontos árat az egyeztetés után írásban, fixen megadom. <a href={u('/weboldalak')}>Mitől függ az ár?</a></p>
+
+      <h2 class="blokk">Igény szerint bővíthető</h2>
+      <ul class="cimkek">{t.bovitesek.map((b) => <li>{b}</li>)}</ul>
+
+      {t.tudnivalo && <p class="tudnivalo">{t.tudnivalo}</p>}
+    </div>
+  </section>
+
+  {referenciak.length > 0 && (
+    <section class="szekcio">
+      <div class="kontener">
+        <span class="cimke">// referenciák</span>
+        <h2>Ilyen oldalaim</h2>
+        <MunkaRacs lista={referenciak} />
+      </div>
+    </section>
+  )}
+
+  <section class="szekcio">
+    <div class="kontener szuk gyik">
+      <span class="cimke">// gyakori kérdések</span>
+      <h2>Gyakori kérdések</h2>
+      {t.gyik.map((g) => (
+        <details><summary>{g.k}</summary><p class="halvany">{g.v}</p></details>
+      ))}
+      <div class="cta">
+        <a class="gomb gomb-fo" href={u('/#kapcsolat')}>Ajánlatot kérek</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="szekcio">
+    <div class="kontener">
+      <span class="cimke">// más típusok</span>
+      <ul class="masik">
+        {masik.map((m) => <li><a href={u(`/weboldalak/${m.slug}`)}>{m.cim} →</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Alap>
+
+<style>
+  .fej { padding-top: clamp(48px, 8vw, 80px); }
+  .szuk { max-width: 900px; }
+  .vissza { display: block; margin-bottom: 28px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--halvany); }
+  .blokk { margin-top: 56px; }
+  h2 { font-size: 1.5rem; }
+  .csomagok { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .csomag { display: flex; flex-direction: column; }
+  .osszeg { margin: auto 0 0; font-family: var(--font-cim); font-size: 1.3rem; font-weight: 600; }
+  .cimkek { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cimkek li { border: 1px solid var(--keret); border-radius: 999px; padding: 5px 14px; font-size: 0.92rem; color: var(--halvany); }
+  .tudnivalo { margin-top: 32px; border-left: 2px solid var(--borostyan); padding-left: 14px; color: var(--halvany); }
+  .cta { margin-top: 40px; }
+  .masik { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; }
+</style>

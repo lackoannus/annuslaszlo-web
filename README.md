@@ -15,10 +15,10 @@ Annus László portfólió weboldala. Astro, statikus oldal, Nethely tárhelyen.
 | Mit | Hol |
 |---|---|
 | Email, telefon, válaszidő | `src/adatok.ts` |
-| Árak | `src/adatok.ts` → `csomagok` |
+| Weboldal típusok, árak, kiegészítők | `src/tipusok.ts` (új típus = új elem, az aloldal magától elkészül) |
 | Ügyfélvélemények | `src/adatok.ts` → `velemenyek` (amíg üres, nem látszik) |
 | Főoldal szövegei | `src/pages/index.astro` |
-| Új referencia | új `.md` fájl a `src/munkak/` mappába (minta: `byd-szolnok.md`) |
+| Új referencia | új `.md` fájl a `src/munkak/` mappába (minta: `byd-szolnok.md`); a `tipus:` sor dönti el, melyik típusoldalon jelenik meg |
 | Képernyőkép | kép a `public/munkak/` mappába, és `kep: /munkak/nev.webp` a referencia fájlba |
 | Színek, betűk | `src/styles/global.css` |
 | Űrlap címzettje | `public/kapcsolat.php` |

@@ -11,6 +11,7 @@ export interface MunkaAdat {
   rovid: string;
   sorrend: number;
   kep?: string;
+  tipus: string; // a src/tipusok.ts slugja
 }
 
 export type Munka = MarkdownInstance<MunkaAdat> & { slug: string };
@@ -22,3 +23,5 @@ export const munkak: Munka[] = Object.entries(fajlok)
   .sort((a, b) => a.frontmatter.sorrend - b.frontmatter.sorrend);
 
 export const allapotSzoveg = { elo: 'Élő', elott: 'Bevezetés előtt' } as const;
+
+export const munkakTipus = (tipus: string) => munkak.filter((m) => m.frontmatter.tipus === tipus);

@@ -3,6 +3,7 @@ import Alap from '../../layouts/Alap.astro';
 import MunkaKep from '../../components/MunkaKep.astro';
 import { u } from '../../url';
 import { munkak, allapotSzoveg, type Munka } from '../../munkak';
+import { tipusBySlug } from '../../tipusok';
 
 export function getStaticPaths() {
   return munkak.map((m) => ({ params: { slug: m.slug }, props: { munka: m } }));
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 const { munka } = Astro.props as { munka: Munka };
 const f = munka.frontmatter;
 const { Content } = munka;
+const tipus = tipusBySlug(f.tipus);
 ---
 <Alap cim={`${f.cim} – esettanulmány | Annus László`} leiras={f.rovid}>
   <article class="szekcio">
@@ -32,6 +34,7 @@ const { Content } = munka;
 
       <h2>Technika</h2>
       <ul class="technika">{f.technika.map((t) => <li>{t}</li>)}</ul>
+      {tipus && <p class="tipus-link">Típus: <a href={u(`/weboldalak/${tipus.slug}`)}>{tipus.cim} →</a></p>}
 
       <div class="gombok">
         {f.link && <a class="gomb gomb-masod" href={f.link} target="_blank" rel="noopener">Megnézem az élő oldalt ↗</a>}
