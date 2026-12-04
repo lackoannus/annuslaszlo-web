@@ -24,8 +24,10 @@ const { lista, tipusCimke = false } = Astro.props;
 
 <style>
   .munka-racs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 36px; }
-  .munka { color: var(--szoveg); display: block; padding: 14px; border-radius: var(--kerekites); border: 1px solid transparent; transition: border-color .2s, background .2s; }
-  .munka:hover { color: var(--szoveg); border-color: var(--keret); background: var(--kartya); }
+  .munka { color: var(--szoveg); display: block; padding: 14px; border-radius: var(--kerekites); border: 1px solid transparent; transition: border-color .2s, background .2s, transform .25s; }
+  .munka:hover { color: var(--szoveg); border-color: var(--keret); background: var(--kartya); transform: translateY(-4px); }
+  .munka :global(.telefon) { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .munka:hover :global(.telefon) { transform: translate(-6px, -10px) rotate(-2deg); }
   .tipus { display: inline-block; margin-bottom: 14px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--szin); }
   .munka-fej { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
   .munka-fej h3 { margin: 0; }

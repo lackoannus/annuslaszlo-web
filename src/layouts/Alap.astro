@@ -9,8 +9,10 @@ interface Props {
   leiras: string;
   noindex?: boolean;
   schema?: object[];
+  szin?: string; // típusoldalon a típus színe lesz a kiemelőszín (gombok, címkék, pipák)
 }
-const { cim, leiras, noindex = false, schema = [] } = Astro.props;
+const { cim, leiras, noindex = false, schema = [], szin } = Astro.props;
+const szinStilus = szin ? `--kiemelo:${szin};--kiemelo-hover:color-mix(in srgb, ${szin} 82%, #000)` : undefined;
 import { alapSchema } from '../seo';
 const osszesSchema = [alapSchema(), ...schema];
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -36,13 +38,39 @@ const tesztKornyezet = import.meta.env.ELES !== '1';
     <link rel="sitemap" href={u('/sitemap.xml')} />
     {osszesSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
-  <body>
+  <body style={szinStilus}>
     <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
     <Fejlec />
     <main id="tartalom">
       <slot />
     </main>
     <Lablec />
+    <script>
+      // Beúszás görgetéskor. Ha a látogató kikapcsolta a mozgást, minden azonnal látszik.
+      const mozoghat = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      if (mozoghat && 'IntersectionObserver' in window) {
+        const elemek = document.querySelectorAll<HTMLElement>('main .szekcio .kontener > *, .racs-2 > *, .tipus-racs > *, .munka-racs > *, .lepesek > *');
+        const figyelo = new IntersectionObserver((bejegyzesek) => {
+          bejegyzesek.forEach((b) => {
+            if (!b.isIntersecting) return;
+            const el = b.target as HTMLElement;
+            el.classList.add('lathato');
+            figyelo.unobserve(el);
+            // A beúszás után levesszük, hogy az egérre reagáló mozgás ne késsen.
+            setTimeout(() => el.classList.remove('beuszik', 'lathato'), 1100);
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        const racsok = '.tipus-racs, .munka-racs, .lepesek, .racs-2';
+        elemek.forEach((el) => {
+          if (el.matches(racsok)) return; // a rácsoknál az elemeik úsznak be egyenként
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // ami már látszik, az marad
+          const testverek = el.parentElement ? Array.from(el.parentElement.children) : [];
+          el.style.setProperty('--kesleltetes', `${Math.min(testverek.indexOf(el), 5) * 70}ms`);
+          el.classList.add('beuszik');
+          figyelo.observe(el);
+        });
+      }
+    </script>
   </body>
 </html>
 

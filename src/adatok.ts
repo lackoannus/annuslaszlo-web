@@ -7,6 +7,8 @@ export const adatok = {
   // KITÖLTENDŐ: telefonszám, pl. '+36 30 123 4567'. Üresen nem jelenik meg.
   telefon: '',
   varos: 'Szolnok',
+  // KITÖLTENDŐ: laza profilfotó, pl. '/foto.webp' (a public mappába). Üresen a monogram látszik.
+  foto: '',
   valaszido: '1 munkanapon belül',
   ev: new Date().getFullYear(),
 };
