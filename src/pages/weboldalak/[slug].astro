@@ -2,7 +2,7 @@
 import Alap from '../../layouts/Alap.astro';
 import MunkaRacs from '../../components/MunkaRacs.astro';
 import { u } from '../../url';
-import { tipusok, type Tipus } from '../../tipusok';
+import { tipusok, tipusSzin, type Tipus } from '../../tipusok';
 import { munkakTipus } from '../../munkak';
 import SegitekValasztani from '../../components/SegitekValasztani.astro';
 import TipusIllusztracio from '../../components/TipusIllusztracio.astro';
@@ -18,6 +18,7 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
 ---
 <Alap
   cim={`${t.seoCim} | Annus László`}
+  szin={tipusSzin(t.slug)}
   leiras={`${t.rovid} Kiinduló ár: ${t.csomagok[0].ar}.`}
   schema={[
     szolgaltatasSchema(t.cim, t.rovid, t.csomagok[0].ar),
@@ -115,7 +116,11 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
 </Alap>
 
 <style>
-  .fej { padding-top: clamp(48px, 8vw, 80px); }
+  .fej {
+    padding-top: clamp(48px, 8vw, 80px);
+    background: radial-gradient(ellipse 70% 420px at 75% 0%, color-mix(in srgb, var(--kiemelo) 14%, transparent), transparent 70%);
+  }
+  .fej h1 { color: var(--kiemelo); }
   .szuk { max-width: 900px; }
   .vissza { display: block; margin-bottom: 28px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--halvany); }
   .blokk { margin-top: 56px; }
@@ -123,7 +128,8 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
   .pelda-racs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
   .pelda { color: var(--halvany); font-size: 0.92rem; }
   .pelda img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--keret); border-radius: 10px; margin-bottom: 10px; transition: border-color .2s; }
-  .pelda:hover img { border-color: var(--kiemelo); }
+  .pelda img { transition: border-color .2s, transform .25s; }
+  .pelda:hover img { border-color: var(--kiemelo); transform: translateY(-3px); }
   .pelda strong { color: var(--szoveg); }
   @media (max-width: 640px) { .pelda-racs { grid-template-columns: 1fr; } }
   .mikor { font-weight: 600; }

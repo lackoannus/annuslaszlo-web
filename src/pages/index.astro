@@ -11,6 +11,7 @@ import { adatok } from '../adatok';
 import { tipusok } from '../tipusok';
 import { munkakTipus } from '../munkak';
 import TipusIllusztracio from '../components/TipusIllusztracio.astro';
+import Profilkep from '../components/Profilkep.astro';
 // Főoldali válogatás: típusonként az első munka. Nem a darabszámot mutatjuk, hanem a típusokat.
 const valogatas = tipusok.map((t) => munkakTipus(t.slug)[0]).filter(Boolean);
 
@@ -31,7 +32,7 @@ const gyik = [
     <div class="kontener hero-racs">
       <div>
       <span class="cimke">Weboldalkészítés vállalkozásoknak</span>
-      <h1>Weboldalkészítés,<br /><span class="kiemelt">ami ügyfelet hoz.</span></h1>
+      <h1>Weboldalkészítés,<br /><span class="szivarvany-szoveg">ami ügyfelet hoz.</span></h1>
       <p class="bevezeto">Modern, gyors és mobilbarát weboldalt készítek kis- és középvállalkozásoknak. Személyesen, egy kézből, előre rögzített áron.</p>
       <div class="gombok">
         <a class="gomb gomb-fo" href={u('/kapcsolat')}>Ajánlatot kérek</a>
@@ -86,11 +87,11 @@ const gyik = [
       <span class="cimke">Egyéb szolgáltatások</span>
       <h2>A weboldalon túl: videó és IT segítség</h2>
       <div class="racs-2 egyeb">
-        <article class="kartya">
+        <article class="kartya" style="--szin: var(--szin-3)">
           <h3>AI promóciós videó</h3>
           <p class="halvany">Rövid, figyelemfelkeltő videó közösségi médiára vagy a weboldalra, mesterséges intelligencia segítségével.</p>
         </article>
-        <article class="kartya">
+        <article class="kartya" style="--szin: var(--szin-4)">
           <h3>AI és IT segítség</h3>
           <p class="halvany">AI eszközök bevezetése, egyszerű automatizálás és kisebb informatikai feladatok.</p>
         </article>
@@ -100,11 +101,11 @@ const gyik = [
 
   <section class="szekcio" id="rolam">
     <div class="kontener rolam">
-      <div class="foto" aria-hidden="true">AL</div>
+      <Profilkep meret="kicsi" />
       <div>
         <span class="cimke">Rólam</span>
         <h2>Ki készíti az Ön weboldalát?</h2>
-        <p>Annus László vagyok. Gazdaságinformatikát tanulok, és vállalkozásoknak készítek weboldalt. Velem közvetlenül beszél: aki az ajánlatot adja, az készíti el az oldalt is.</p>
+        <p>Annus László vagyok, Szolnokon élek. Gazdaságinformatikát tanulok, sportolok, és vállalkozásoknak készítek weboldalt. Velem közvetlenül beszél: aki az ajánlatot adja, az készíti el az oldalt is.</p>
         <ul class="elvek">
           <li><strong>Azt javaslom, amire szüksége van.</strong> Nem azt, ami drágább.</li>
           <li><strong>Az ár a munkához igazodik.</strong> Gondos, minőségi munka, felesleges tételek nélkül.</li>
@@ -135,7 +136,10 @@ const gyik = [
   .hero {
     padding: clamp(80px, 14vw, 150px) 0 clamp(64px, 10vw, 110px);
     background:
-      radial-gradient(ellipse 60% 50% at 70% 0%, rgba(62,230,181,.10), transparent 70%),
+      radial-gradient(ellipse 40% 45% at 62% 10%, rgba(62,230,181,.10), transparent 70%),
+      radial-gradient(ellipse 35% 40% at 92% 40%, rgba(96,165,250,.09), transparent 70%),
+      radial-gradient(ellipse 35% 40% at 70% 95%, rgba(167,139,250,.08), transparent 70%),
+      radial-gradient(ellipse 30% 35% at 100% 100%, rgba(245,181,68,.06), transparent 70%),
       linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 40px 40px,
       linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 40px 40px;
   }
@@ -153,16 +157,14 @@ const gyik = [
   }
   @keyframes lebeg { 50% { transform: translateY(-8px); } }
   .egyeb { margin-top: 36px; }
+  .egyeb .kartya { border-top: 2px solid var(--szin); transition: transform .25s, box-shadow .25s; }
+  .egyeb .kartya:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
   @media (max-width: 960px) { .hero-racs { grid-template-columns: 1fr; gap: 40px; } }
   .gombok { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 48px; }
   .tenyek { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px 36px; color: var(--halvany); font-size: 0.95rem; }
   .tenyek strong { color: var(--szoveg); font-family: var(--font-cim); }
 
   .rolam { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center; }
-  .foto {
-    aspect-ratio: 1; border-radius: var(--kerekites); border: 1px solid var(--keret); background: var(--kartya);
-    display: grid; place-items: center; font-family: var(--font-cim); font-size: 3rem; color: var(--halvany);
-  }
 
 
   .szuk { max-width: 780px; }
@@ -173,6 +175,6 @@ const gyik = [
 
   @media (max-width: 640px) {
     .rolam { grid-template-columns: 1fr; gap: 28px; }
-    .foto { max-width: 180px; }
+   
   }
 </style>

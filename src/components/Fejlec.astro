@@ -36,6 +36,7 @@ const menu = [
       </ul>
     </nav>
   </div>
+  <div class="csik szivarvany" aria-hidden="true"></div>
 </header>
 
 <script>
@@ -60,8 +61,11 @@ const menu = [
   }
   .sor { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .logo { font-family: var(--font-mono); font-weight: 600; color: var(--szoveg); font-size: 1rem; }
-  .logo span { color: var(--kiemelo); animation: villog 1.2s steps(1) infinite; }
+  .logo span { color: var(--kiemelo); animation: villog 1.2s steps(1) infinite, kurzor-szin 4.8s steps(1) infinite; }
   @keyframes villog { 50% { opacity: 0; } }
+  /* A villogó kurzor minden villanásnál a következő típusszínt veszi fel. */
+  @keyframes kurzor-szin { 0% { color: var(--szin-1); } 25% { color: var(--szin-2); } 50% { color: var(--szin-3); } 75% { color: var(--szin-4); } }
+  .csik { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; opacity: .55; }
   ul { list-style: none; margin: 0; padding: 0; }
   .fomenu { display: flex; align-items: center; gap: 28px; }
   .fomenu a:not(.gomb) { color: var(--halvany); font-size: 0.95rem; }

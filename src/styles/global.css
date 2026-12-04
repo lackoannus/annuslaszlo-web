@@ -65,10 +65,10 @@ p { margin: 0 0 1em; }
   font-size: 1rem;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background .2s, box-shadow .2s, border-color .2s, color .2s;
+  transition: background .2s, box-shadow .2s, border-color .2s, color .2s, transform .2s;
 }
-.gomb-fo { background: var(--kiemelo); color: #04130e; box-shadow: 0 0 0 0 rgba(62,230,181,0); }
-.gomb-fo:hover { background: var(--kiemelo-hover); color: #04130e; box-shadow: 0 0 28px rgba(62,230,181,.25); }
+.gomb-fo { background: var(--kiemelo); color: #0b0f14; box-shadow: 0 0 0 0 transparent; }
+.gomb-fo:hover { background: var(--kiemelo-hover); color: #0b0f14; box-shadow: 0 8px 28px color-mix(in srgb, var(--kiemelo) 35%, transparent); transform: translateY(-1px); }
 .gomb-masod { border-color: var(--keret); color: var(--szoveg); }
 .gomb-masod:hover { border-color: var(--halvany); color: var(--szoveg); }
 
@@ -92,7 +92,19 @@ p { margin: 0 0 1em; }
 .allapot-demo { color: var(--halvany); }
 
 :focus-visible { outline: 2px solid var(--kiemelo); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Típusszínek: a 4 weboldaltípus saját színe (src/tipusok.ts) */
+:root { --szin-1: #3ee6b5; --szin-2: #60a5fa; --szin-3: #f5b544; --szin-4: #a78bfa; }
+.szivarvany { background: linear-gradient(90deg, var(--szin-1), var(--szin-2), var(--szin-3), var(--szin-4)); }
+.szivarvany-szoveg {
+  background: linear-gradient(90deg, var(--szin-1), var(--szin-2) 45%, var(--szin-4) 80%, var(--szin-3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Beúszás görgetéskor (a script csak akkor teszi rá, ha a mozgás engedélyezett) */
+.beuszik { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--kesleltetes, 0ms); }
+.beuszik.lathato { opacity: 1; transform: none; }
 
 /* Közös elemek több oldalhoz */
 .halvany { color: var(--halvany); }
