@@ -8,7 +8,7 @@ sorrend: 5
 tipus: bemutatkozo
 kep: /munkak/eros-krisztina-asztali.webp
 kepMobil: /munkak/eros-krisztina-mobil.webp
-link: https://lackoannus.github.io/gmskozmetika/
+link: https://lackoannus.github.io/eros-krisztina-kozmetika/
 kepek:
   - src: /munkak/eros-krisztina-arlista.webp
     felirat: Átlátható árlista kategóriákra bontva
