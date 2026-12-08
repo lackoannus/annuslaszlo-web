@@ -1,7 +1,7 @@
 ---
 import MunkaKep from './MunkaKep.astro';
 import { u } from '../url';
-import { allapotSzoveg, type Munka } from '../munkak';
+import { allapotSzoveg, elonezetSzoveg, type Munka } from '../munkak';
 import { tipusBySlug, tipusSzin } from '../tipusok';
 interface Props { lista: Munka[]; tipusCimke?: boolean }
 // tipusCimke: a kép fölött a weboldaltípus neve is látszik (főoldali válogatásnál).
@@ -9,7 +9,8 @@ const { lista, tipusCimke = false } = Astro.props;
 ---
 <div class="munka-racs">
   {lista.map((m) => (
-    <a class="munka" href={u(`/munkak/${m.slug}`)}>
+    <article class="munka">
+      <a class="fo" href={u(`/munkak/${m.slug}`)}>
       {tipusCimke && <span class="tipus" style={`--szin:${tipusSzin(m.frontmatter.tipus)}`}>{tipusBySlug(m.frontmatter.tipus)?.cim}</span>}
       <MunkaKep cim={m.frontmatter.cim} kep={m.frontmatter.kep} kepMobil={m.frontmatter.kepMobil} />
       <div class="munka-fej">
@@ -18,13 +19,23 @@ const { lista, tipusCimke = false } = Astro.props;
       </div>
       <p class="halvany">{m.frontmatter.iparag}{m.frontmatter.varos ? ` · ${m.frontmatter.varos}` : ''}</p>
       <p>{m.frontmatter.rovid}</p>
-    </a>
+      </a>
+      <div class="linkek">
+        <a href={u(`/munkak/${m.slug}`)}>Részletek →</a>
+        {m.frontmatter.link && <a class="elo" href={m.frontmatter.link} target="_blank" rel="noopener">{elonezetSzoveg(m.frontmatter.allapot)} ↗</a>}
+      </div>
+    </article>
   ))}
 </div>
 
 <style>
   .munka-racs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 36px; }
-  .munka { color: var(--szoveg); display: block; padding: 14px; border-radius: var(--kerekites); border: 1px solid transparent; transition: border-color .2s, background .2s, transform .25s; }
+  .fo { color: var(--szoveg); display: block; }
+  .fo:hover { color: var(--szoveg); }
+  .linkek { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: 0.95rem; }
+  .elo { color: var(--szoveg); border-bottom: 1px solid var(--kiemelo); }
+  .elo:hover { color: var(--kiemelo); }
+  .munka { display: block; padding: 14px; border-radius: var(--kerekites); border: 1px solid transparent; transition: border-color .2s, background .2s, transform .25s; }
   .munka:hover { color: var(--szoveg); border-color: var(--keret); background: var(--kartya); transform: translateY(-4px); }
   .munka :global(.telefon) { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
   .munka:hover :global(.telefon) { transform: translate(-6px, -10px) rotate(-2deg); }

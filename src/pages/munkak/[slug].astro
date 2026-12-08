@@ -2,7 +2,7 @@
 import Alap from '../../layouts/Alap.astro';
 import MunkaKep from '../../components/MunkaKep.astro';
 import { u } from '../../url';
-import { munkak, allapotSzoveg, type Munka } from '../../munkak';
+import { munkak, allapotSzoveg, elonezetSzoveg, type Munka } from '../../munkak';
 import { tipusBySlug, tipusSzin } from '../../tipusok';
 
 export function getStaticPaths() {
@@ -25,11 +25,13 @@ const tipus = tipusBySlug(f.tipus);
       <h1>{f.cim}</h1>
       <p class="bevezeto">{f.rovid}</p>
       {f.allapot === 'elott' && (
-        <p class="megjegyzes">Az oldal a részemről elkészült. Az ügyfél a végleges tartalom után indítja, ezért most képernyőképen mutatom be.</p>
+        <p class="megjegyzes">Az oldal a részemről elkészült. Az ügyfél a végleges tartalom után indítja.{f.link ? ' Addig a tesztoldalon nézheti meg.' : ' Addig képernyőképen mutatom be.'}</p>
       )}
       {f.allapot === 'demo' && (
         <p class="megjegyzes">Bemutató oldal: működő funkciókkal mutatja meg, hogyan néz ki és hogyan működik egy ilyen weboldal.</p>
       )}
+
+      {f.link && <p class="elo-link"><a href={f.link} target="_blank" rel="noopener">{elonezetSzoveg(f.allapot)}: {f.link.replace(/^https?:\/\//, '')} ↗</a></p>}
 
       <div class="kep"><MunkaKep cim={f.cim} kep={f.kep} kepMobil={f.kepMobil} betolt="eager" /></div>
 
@@ -52,7 +54,7 @@ const tipus = tipusBySlug(f.tipus);
       {tipus && <p class="tipus-link">Típus: <a href={u(`/weboldalak/${tipus.slug}`)}>{tipus.cim} →</a></p>}
 
       <div class="gombok">
-        {f.link && <a class="gomb gomb-masod" href={f.link} target="_blank" rel="noopener">Megnézem az élő oldalt ↗</a>}
+        {f.link && <a class="gomb gomb-masod" href={f.link} target="_blank" rel="noopener">{elonezetSzoveg(f.allapot)} ↗</a>}
         <a class="gomb gomb-fo" href={u('/kapcsolat')}>Hasonlót szeretnék</a>
       </div>
     </div>
@@ -67,6 +69,7 @@ const tipus = tipusBySlug(f.tipus);
   h1 { margin-top: 12px; }
   .megjegyzes { border-left: 2px solid var(--borostyan); padding-left: 14px; color: var(--halvany); font-size: 0.95rem; }
   .kep { margin: 40px 0; }
+  .elo-link { margin: 20px 0 0; font-size: 0.95rem; }
   .reszletek figure { margin: 24px 0 36px; }
   .reszletek img { width: 100%; border: 1px solid var(--keret); border-radius: 10px; }
   .reszletek figcaption { margin-top: 10px; color: var(--halvany); font-size: 0.95rem; }

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "kepek": "node scripts/elo-kepek.mjs"
   },
   "repository": {
     "type": "git",
@@ -22,5 +23,9 @@
     "astro": "^7.4.14"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "sharp": "0.35.6"
+  }
 }
