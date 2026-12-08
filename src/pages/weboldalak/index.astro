@@ -6,6 +6,8 @@ import { morzsaSchema } from '../../seo';
 import Folyamat from '../../components/Folyamat.astro';
 import { u } from '../../url';
 import { kiegeszitok } from '../../tipusok';
+import MunkaRacs from '../../components/MunkaRacs.astro';
+import { munkak } from '../../munkak';
 
 const mindenben = [
   'Mobilbarát kialakítás, gyors betöltés',
@@ -96,6 +98,16 @@ const pluszKoltsegek = [
     </div>
   </section>
 
+  <section class="szekcio" id="munkaim">
+    <div class="kontener">
+      <span class="cimke">Munkáim</span>
+      <h2>Elkészült weboldalaim: minden munka egy helyen</h2>
+      <p class="bevezeto">Minden munkánál látja, melyik weboldaltípusba tartozik. Ahol az oldal elérhető, élőben is kipróbálhatja.</p>
+      <MunkaRacs lista={munkak} tipusCimke />
+      <p class="tovabb-link"><a href={u('/munkaim')}>Munkáim típusonként csoportosítva →</a></p>
+    </div>
+  </section>
+
   <section class="szekcio">
     <div class="kontener zaro">
       <div>
@@ -121,5 +133,6 @@ const pluszKoltsegek = [
   .zaro { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
   .zaro h2 { margin-bottom: 8px; }
   .zaro p { margin: 0; }
+  .tovabb-link { margin-top: 24px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 </style>
