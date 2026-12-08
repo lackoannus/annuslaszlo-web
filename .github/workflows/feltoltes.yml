@@ -29,6 +29,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Friss képernyőkép az élő oldalakról
+        # Ha egy oldal nem érhető el, a régi kép marad, és az oldal ettől még felkerül.
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium
+          npm run kepek
       - name: Build
         run: npm run build
         env:

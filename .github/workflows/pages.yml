@@ -3,6 +3,9 @@ name: GitHub Pages előnézet
 on:
   push:
     branches: [main]
+  # Hetente újraépül, hogy a munkák képei az élő oldalak aktuális állapotát mutassák.
+  schedule:
+    - cron: '0 5 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +27,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Friss képernyőkép az élő oldalakról
+        # Ha egy oldal nem érhető el, a régi kép marad, és az oldal ettől még felkerül.
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium
+          npm run kepek
       - run: npm run build
         env:
           PAGES: '1'

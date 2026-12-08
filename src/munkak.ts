@@ -6,7 +6,8 @@ export interface MunkaAdat {
   iparag: string;
   varos?: string;
   allapot: 'elo' | 'elott' | 'demo';
-  link?: string;
+  link?: string; // nyilvános élő vagy tesztoldal: link a munkánál, és erről készül a friss képernyőkép
+  elokep?: 'nem'; // ha 'nem', a képet nem frissítjük automatikusan az élő oldalról
   technika: string[];
   rovid: string;
   sorrend: number;
@@ -23,6 +24,10 @@ const fajlok = import.meta.glob<MarkdownInstance<MunkaAdat>>('./munkak/*.md', { 
 export const munkak: Munka[] = Object.entries(fajlok)
   .map(([utvonal, m]) => ({ ...m, slug: utvonal.split('/').pop()!.replace(/\.md$/, '') }))
   .sort((a, b) => a.frontmatter.sorrend - b.frontmatter.sorrend);
+
+// A link felirata: élő oldalnál élő oldal, bevezetés előttinél tesztoldal.
+export const elonezetSzoveg = (allapot: MunkaAdat['allapot']) =>
+  allapot === 'elo' ? 'Megnézem élőben' : allapot === 'demo' ? 'Kipróbálom' : 'Megnézem a tesztoldalon';
 
 export const allapotSzoveg = { elo: 'Élő', elott: 'Bevezetés előtt', demo: 'Bemutató oldal' } as const;
 
