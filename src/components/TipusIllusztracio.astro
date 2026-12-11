@@ -87,6 +87,28 @@ const foto = `url(#${fotoId})`;
       <rect x="214" y="134" width="80" height="12" rx="3" class="v" />
     </g>
   )}
+  {tipus === 'elofizeteses' && (
+    <g>
+      <rect x="16" y="30" width="104" height="126" rx="6" class="v-l" />
+      <circle cx="68" cy="56" r="12" class="p" />
+      <rect x="28" y="80" width="80" height="12" rx="3" class="h" />
+      <rect x="28" y="98" width="80" height="12" rx="3" class="h" />
+      <rect x="28" y="120" width="80" height="16" rx="4" class="k" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g>
+          <rect x={132 + (i % 3) * 58} y={30 + Math.floor(i / 3) * 66} width="50" height="58" rx="5" class="s" />
+          <rect x={137 + (i % 3) * 58} y={35 + Math.floor(i / 3) * 66} width="40" height="26" rx="3" fill={i === 0 ? foto : '#243041'} />
+          <rect x={137 + (i % 3) * 58} y={68 + Math.floor(i / 3) * 66} width="30" height="5" rx="2" class="v" />
+          {i === 0
+            ? <path d={`M${170 + (i % 3) * 58} ${80 + Math.floor(i / 3) * 66} l4 4 l7 -8`} class="pipa" />
+            : <g>
+                <rect x={168 + (i % 3) * 58} y={78 + Math.floor(i / 3) * 66} width="10" height="7" rx="1.5" class="v" />
+                <path d={`M${170 + (i % 3) * 58} ${78 + Math.floor(i / 3) * 66} v-2.5 a3 3 0 0 1 6 0 v2.5`} class="vonal-v" />
+              </g>}
+        </g>
+      ))}
+    </g>
+  )}
 </svg>
 
 <style>
@@ -100,5 +122,7 @@ const foto = `url(#${fotoId})`;
   .k { fill: var(--szin); opacity: .9; }
   .hegy { fill: #0e141b; opacity: .55; }
   .nap { fill: var(--szin); opacity: .8; }
+  .pipa { fill: none; stroke: var(--szin); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .vonal-v { fill: none; stroke: #3a4a5e; stroke-width: 1.6; }
   .vonal { fill: none; stroke: #3a4a5e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 </style>

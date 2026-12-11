@@ -34,5 +34,10 @@ import TipusIllusztracio from './TipusIllusztracio.astro';
   .ar { font-family: var(--font-cim); font-weight: 600; font-size: 1.15rem; display: flex; flex-direction: column; }
   .ar small { font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; color: var(--halvany); }
   .tovabb { color: var(--szin); font-size: 0.95rem; }
+  /* Páratlan számú típusnál az utolsó kártya széles, a rajz balra kerül. */
+  @media (min-width: 641px) {
+    .tipus:last-child:nth-child(odd) { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: center; }
+    .tipus:last-child:nth-child(odd) .rajz { grid-row: span 4; margin-bottom: -8px; }
+  }
   @media (max-width: 640px) { .tipus-racs { grid-template-columns: 1fr; } }
 </style>
