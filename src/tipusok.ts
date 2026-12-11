@@ -164,6 +164,42 @@ export const tipusok: Tipus[] = [
       { k: 'Mi van, ha már használok foglalórendszert?', v: 'Ha bevált, megtartjuk, és beépítem az új oldalba. Nem kell váltania.' },
     ],
   },
+  {
+    slug: 'elofizeteses',
+    cim: 'Előfizetéses oldal',
+    mikor: 'Ha a tartalmát (edzésterv, videó, tananyag) havi vagy éves díjért szeretné elérhetővé tenni.',
+    seoCim: 'Előfizetéses és tagsági weboldal készítés edzőknek, oktatóknak',
+    rovid: 'Weboldal zárt, csak előfizetőknek látható résszel. A tag e-mail címmel belép, a díjat havonta vagy évente automatikusan fizeti, és amíg az előfizetése él, eléri a tartalmat.',
+    kinek: ['Edző, személyi edző, jógaoktató', 'Oktató, tanácsadó, online tanfolyam tartója', 'Szakmai közösség, egyesület tagdíjjal'],
+    benne: [
+      'Bemutatkozó rész, legfeljebb 5 aloldallal',
+      'Regisztráció és belépés e-mail címmel',
+      '1–3 előfizetési csomag, havi és éves díjjal',
+      'Bankkártyás fizetés, havonta automatikus levonással',
+      'Automatikus számla minden fizetésről',
+      'Legfeljebb 20 védett tartalom feltöltve (videó, PDF, cikk)',
+      'A tag maga mondhatja le az előfizetését',
+      'Automatikus e-mailek: üdvözlés, sikertelen fizetés, lejárat',
+      'ÁSZF az előfizetés feltételeivel, adatkezelési tájékoztató',
+      'Kezelőfelület, ahol Ön látja és kezeli a tagokat',
+    ],
+    csomagok: [{ nev: 'Előfizetéses oldal', leiras: 'Bemutatkozó rész + zárt tagi rész ismétlődő fizetéssel', ar: '449 000 Ft-tól' }],
+    felarak: [
+      { nev: 'Online kurzus', mire: 'Leckékre bontott tananyag, a tag látja, hol tart.', ar: '80 000 Ft-tól' },
+      { nev: 'Hetente nyíló tartalom', mire: 'Az új tag nem kap meg mindent egyszerre: például hetente nyílik a következő edzésterv.', ar: '20 000 Ft-tól' },
+      { nev: 'Kvíz, teszt', mire: 'A tag ellenőrizheti, mit tanult.', ar: '20 000 Ft-tól' },
+      { nev: 'Próbaidőszak és kupon', mire: 'Például az első hét ingyenes, vagy kedvezményes első hónap kuponkóddal.', ar: '10 000 Ft-tól' },
+      { nev: 'Zárt közösség vagy fórum', mire: 'A tagok kérdezhetnek és beszélgethetnek egymással.', ar: '40 000 Ft-tól' },
+      { nev: 'Plusz 20 tartalom feltöltése', mire: 'Ha 20-nál több videót, PDF-et vagy cikket töltök fel.', ar: '15 000 Ft-tól' },
+      { nev: 'Időpontfoglalás tagoknak', mire: 'A tagok online foglalhatnak személyes vagy online alkalmat.', ar: '40 000 Ft-tól' },
+    ],
+    tudnivalo: 'Ennél a típusnál három külön díj is lehet, ezeket közvetlenül Ön fizeti: a tagsági bővítmény éves díja, a fizetési szolgáltató díja minden fizetés után, és a számlázó havidíja. Az ajánlatban mindegyiket előre leírom. A havi automatikus levonáshoz a fizetési szolgáltató (pl. Barion) előbb ellenőrzi a vállalkozását. Ebben segítek, de néhány lépés az Ön dolga.',
+    gyik: [
+      { k: 'Mi történik, ha a tag nem fizet?', v: 'Ha a levonás nem sikerül, a rendszer e-mailben szól neki. Ha nem rendezi, az előfizetése lejár, és a zárt részt már nem éri el.' },
+      { k: 'Én is fel tudok tölteni új tartalmat?', v: 'Igen. Átadáskor megmutatom, és egy új videó vagy cikk feltöltése néhány perc.' },
+      { k: 'Mi a különbség egy webshophoz képest?', v: 'A webshopban egyszer vásárolnak. Itt a tag rendszeresen fizet, és cserébe folyamatosan eléri a tartalmat. Ezért itt a belépésnek és a havi levonásnak minden hónapban megbízhatóan kell működnie.' },
+    ],
+  },
 ];
 
 export const kiegeszitok = [
@@ -186,5 +222,6 @@ const szinek: Record<string, string> = {
   katalogus: '#60a5fa',
   webshop: '#f5b544',
   idopontfoglalo: '#a78bfa',
+  elofizeteses: '#f472b6',
 };
 export const tipusSzin = (slug: string) => szinek[slug] ?? '#3ee6b5';

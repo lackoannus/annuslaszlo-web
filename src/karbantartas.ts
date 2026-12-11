@@ -39,15 +39,15 @@ export const karbCsomagok: KarbCsomag[] = [
     kiemelt: true,
   },
   {
-    nev: 'Webshop',
+    nev: 'Webshop és előfizetés',
     ar: '29 900 Ft/hó',
-    kinek: 'Webshopnak, ahol a rendelésnek és a fizetésnek mindig működnie kell.',
+    kinek: 'Webshopnak vagy előfizetéses oldalnak, ahol a fizetésnek mindig működnie kell.',
     frissites: 'Hetente',
     mentes: 'Hetente',
     modositas: '2 óra',
     valasz: '1 munkanapon belül',
     leallas: 'Munkanapon még aznap nekiállok',
-    extra: 'Havonta végigpróbálok egy teljes rendelést és a fizetést.',
+    extra: 'Havonta végigpróbálom a fizetést: webshopnál egy teljes rendelést, előfizetéses oldalnál a belépést és a levonást is.',
   },
 ];
 
