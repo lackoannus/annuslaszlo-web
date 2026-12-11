@@ -7,10 +7,13 @@ technika: [HTML, CSS, JavaScript]
 rovid: Építőipari cég bemutatkozó oldala szűrhető referencialistával.
 sorrend: 3
 tipus: bemutatkozo
+forras: karolyhaz-web
 kep: /munkak/karolyhaz-asztali.webp
 kepMobil: /munkak/karolyhaz-mobil.webp
 kepek:
   - src: /munkak/karolyhaz-referenciak.webp
+    oldal: /munkaink.html
+    hely: .munkak-szekcio
     felirat: Szűrhető referencialista típus, év és település szerint
 ---
 

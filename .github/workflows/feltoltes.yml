@@ -29,11 +29,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Friss képernyőkép az élő oldalakról
+      - name: Minden referenciakép frissítése
         # Ha egy oldal nem érhető el, a régi kép marad, és az oldal ettől még felkerül.
         continue-on-error: true
         run: |
           npx playwright install --with-deps chromium
+          # A link nélküli munkák (statikus HTML) forrása: a repójuk, a portfólió mellé klónozva.
+          for r in karolyhaz-web tarsashaz-web eros-krisztina-kozmetika; do
+            git clone --depth 1 "https://github.com/lackoannus/$r.git" "../$r" || echo "! $r nem klónozható"
+          done
           npm run kepek
       - name: Build
         run: npm run build
