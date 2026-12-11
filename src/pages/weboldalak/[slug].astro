@@ -5,6 +5,8 @@ import { u } from '../../url';
 import { tipusok, tipusSzin, type Tipus } from '../../tipusok';
 import { munkakTipus } from '../../munkak';
 import SegitekValasztani from '../../components/SegitekValasztani.astro';
+import Latvanyterv from '../../components/Latvanyterv.astro';
+import { karbKiinduloAr } from '../../karbantartas';
 import TipusIllusztracio from '../../components/TipusIllusztracio.astro';
 import { gyikSchema, morzsaSchema, szolgaltatasSchema } from '../../seo';
 
@@ -36,15 +38,9 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
 
       <div class="rajz"><TipusIllusztracio tipus={t.slug} /></div>
 
-      <div class="racs-2 blokk">
-        <div>
-          <h2>Kinek való ez a weboldal?</h2>
-          <ul class="pipak">{t.kinek.map((k) => <li>{k}</li>)}</ul>
-        </div>
-        <div>
-          <h2>Mi van benne alapból?</h2>
-          <ul class="pipak">{t.benne.map((b) => <li>{b}</li>)}</ul>
-        </div>
+      <div class="blokk">
+        <h2>Kinek való ez a weboldal?</h2>
+        <ul class="pipak">{t.kinek.map((k) => <li>{k}</li>)}</ul>
       </div>
 
       {peldak.length > 0 && (
@@ -62,7 +58,8 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
         </section>
       )}
 
-      <h2 class="blokk">Mennyibe kerül? Csomagok és árak</h2>
+      <h2 class="blokk" id="arak">Mennyibe kerül? Árlista</h2>
+      <p class="halvany">Az alapárban minden benne van, ami az alábbi listában szerepel. Ha ezen felül szeretne valamit, a felárakat lejjebb pontosan látja.</p>
       <div class="csomagok">
         {t.csomagok.map((c) => (
           <div class="kartya csomag">
@@ -72,10 +69,25 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
           </div>
         ))}
       </div>
-      <p class="halvany">A pontos árat az egyeztetés után írásban, fixen megadom. <a href={u('/weboldalak')}>Mitől függ az ár?</a></p>
 
-      <h2 class="blokk">Mivel bővíthető? Igény szerinti funkciók</h2>
-      <ul class="cimkek">{t.bovitesek.map((b) => <li>{b}</li>)}</ul>
+      <div class="kartya alapar">
+        <h3>Az alapár tartalmazza</h3>
+        <ul class="pipak">{t.benne.map((b) => <li>{b}</li>)}</ul>
+      </div>
+
+      <h3 class="alcim">Felárak: ha ezt is szeretné</h3>
+      <p class="halvany">Ezeket csak akkor számolom fel, ha kéri. Az ár = alapár + a kért felárak.</p>
+      <table class="tabla felarak">
+        <thead><tr><th scope="col">Funkció</th><th scope="col">Ár</th></tr></thead>
+        <tbody>
+          {t.felarak.map((f) => (
+            <tr><td><strong>{f.nev}</strong><br /><small class="halvany">{f.mire}</small></td><td>{f.ar}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="halvany megj">Ahol „-tól” áll, ott a pontos ár a funkció méretétől függ (például hány termék vagy hány munkatárs). A végösszeget az egyeztetés után írásban, fixen megadom. Átadás után kérhet karbantartást {karbKiinduloAr} (<a href={u('/karbantartas')}>karbantartási csomagok</a>). Alanyi adómentes vagyok, az árakra nem jön ÁFA. <a href={u('/weboldalak')}>Mitől függ az ár?</a></p>
+
+      <Latvanyterv />
 
       {t.tudnivalo && <p class="tudnivalo">{t.tudnivalo}</p>}
       <SegitekValasztani />
@@ -137,8 +149,15 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
   .csomagok { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .csomag { display: flex; flex-direction: column; }
   .osszeg { margin: auto 0 0; font-family: var(--font-cim); font-size: 1.3rem; font-weight: 600; }
-  .cimkek { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .cimkek li { border: 1px solid var(--keret); border-radius: 999px; padding: 5px 14px; font-size: 0.92rem; color: var(--halvany); }
+  .alapar { margin-top: 8px; }
+  .alapar h3, .alcim { margin-bottom: 14px; }
+  .alcim { margin-top: 40px; margin-bottom: 6px; }
+  .felarak { margin-top: 12px; }
+  .felarak th { text-align: left; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; color: var(--halvany); text-transform: uppercase; letter-spacing: .1em; padding-bottom: 8px; border-bottom: 1px solid var(--keret); }
+  .felarak th:last-child { text-align: right; }
+  .felarak small { font-size: 0.88rem; }
+  @media (max-width: 560px) { .felarak td:last-child { white-space: normal; width: 34%; font-size: 0.92rem; } }
+  .megj { margin-top: 16px; font-size: 0.95rem; }
   .tudnivalo { margin-top: 32px; border-left: 2px solid var(--borostyan); padding-left: 14px; color: var(--halvany); }
   .cta { margin-top: 40px; }
   .masik { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; }

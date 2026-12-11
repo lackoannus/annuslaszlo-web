@@ -1,0 +1,121 @@
+---
+import Alap from '../layouts/Alap.astro';
+import { u } from '../url';
+import { morzsaSchema, gyikSchema } from '../seo';
+import { karbCsomagok, oradij } from '../karbantartas';
+
+const sorok: { cim: string; kulcs: 'frissites' | 'mentes' | 'modositas' | 'valasz' | 'leallas'; magyarazat: string }[] = [
+  { cim: 'Frissítések és ellenőrzés', kulcs: 'frissites', magyarazat: 'A rendszer és a bővítmények frissítése, utána megnézem, hogy minden működik-e.' },
+  { cim: 'Külön mentés', kulcs: 'mentes', magyarazat: 'Saját mentés a tárhelytől függetlenül, hogy baj esetén vissza lehessen állítani az oldalt.' },
+  { cim: 'Módosítás havonta', kulcs: 'modositas', magyarazat: 'Ennyi munkaidő benne van: új kép, árváltozás, új nyitvatartás, egy új bekezdés.' },
+  { cim: 'Válaszidő', kulcs: 'valasz', magyarazat: 'Munkanapokon (hétfőtől péntekig) ennyi időn belül válaszolok, és megbeszéljük a teendőt.' },
+  { cim: 'Ha nem elérhető az oldal', kulcs: 'leallas', magyarazat: 'Ha az oldal nem jön be vagy nem működik, ennyi időn belül nekiállok a javításnak.' },
+];
+
+const gyik = [
+  { k: 'Kötelező karbantartást kérni?', v: 'Nem. Átadás után az oldal az Öné. Ha nem kér karbantartást, alkalmanként, óradíjban is fordulhat hozzám.' },
+  { k: 'Mennyi időre kell vállalnom?', v: 'Nincs hűségidő. A csomag havonta felmondható, a felmondás a hónap végén érvényes.' },
+  { k: 'Mi van, ha egy hónapban több munka kell?', v: `A csomagban lévő időn felüli munkát ${oradij} áron végzem, és előre megmondom, mennyi idő lesz.` },
+  { k: 'Átvihető a fel nem használt idő?', v: 'Nem, a havi idő a hónap végén lejár. Cserébe a havidíj így alacsony marad.' },
+  { k: 'Mi nem tartozik a karbantartásba?', v: 'Új funkció, új aloldal vagy nagyobb átalakítás. Ezekre külön, fix árajánlatot adok.' },
+];
+---
+<Alap
+  cim="Weboldal karbantartás havidíjjal, hűségidő nélkül | Annus László"
+  leiras={`Weboldal karbantartás ${karbCsomagok[0].ar}-tól: frissítés, mentés, módosítás és pontos válaszidő. Havonta felmondható.`}
+  schema={[
+    gyikSchema(gyik),
+    morzsaSchema([{ nev: 'Főoldal', url: './' }, { nev: 'Weboldalak', url: 'weboldalak/' }, { nev: 'Karbantartás', url: 'karbantartas/' }]),
+  ]}
+>
+  <section class="szekcio fej">
+    <div class="kontener">
+      <a class="vissza" href={u('/weboldalak')}>← Weboldalak</a>
+      <span class="cimke">Karbantartás</span>
+      <h1>Weboldal karbantartás: frissítés, mentés és gyors segítség</h1>
+      <p class="bevezeto">Egy weboldalt, mint egy autót, időnként karban kell tartani. Frissíteni kell, menteni kell, és néha módosítani valamit. Három csomag közül választhat. Mindegyiknél előre tudja, mit kap, mennyiért, és mennyi időn belül válaszolok.</p>
+
+      <div class="csomagok">
+        {karbCsomagok.map((c) => (
+          <article class:list={['kartya', 'csomag', { kiemelt: c.kiemelt }]}>
+            <h2>{c.nev}</h2>
+            <p class="ar">{c.ar}</p>
+            <p class="halvany">{c.kinek}</p>
+            <ul class="pipak">
+              <li>Frissítés: {c.frissites.toLowerCase()}</li>
+              <li>Külön mentés: {c.mentes.toLowerCase()}</li>
+              <li>{c.modositas} módosítás havonta</li>
+              <li>Válasz {c.valasz}</li>
+              <li>Leállásnál: {c.leallas.charAt(0).toLowerCase() + c.leallas.slice(1)}</li>
+              {c.extra && <li>{c.extra}</li>}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p class="halvany megj">Mindegyik csomag havonta felmondható, hűségidő nélkül. A csomagon felüli munka {oradij}. Alanyi adómentes vagyok, ezért az árakra nem jön ÁFA.</p>
+    </div>
+  </section>
+
+  <section class="szekcio">
+    <div class="kontener">
+      <span class="cimke">Összehasonlítás</span>
+      <h2>Mit jelentenek a csomagok pontosan?</h2>
+      <div class="gorgeto">
+        <table class="osszehas">
+          <thead>
+            <tr><th scope="col">Szolgáltatás</th>{karbCsomagok.map((c) => <th scope="col">{c.nev}<br /><span>{c.ar}</span></th>)}</tr>
+          </thead>
+          <tbody>
+            {sorok.map((s) => (
+              <tr>
+                <th scope="row">{s.cim}<small>{s.magyarazat}</small></th>
+                {karbCsomagok.map((c) => <td>{c[s.kulcs]}</td>)}
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">Rendelés és fizetés próbája<small>Egy teljes vásárlást végigpróbálok, hogy biztosan működjön.</small></th>
+              {karbCsomagok.map((c) => <td>{c.extra ? 'Havonta' : '–'}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="halvany megj">A legtöbb tárhely ezen felül magától is készít mentést. A válaszidő munkanapokra érvényes, hétvégén és ünnepnapon a következő munkanaptól számít.</p>
+    </div>
+  </section>
+
+  <section class="szekcio">
+    <div class="kontener szuk gyik">
+      <span class="cimke">Gyakori kérdések</span>
+      <h2>Gyakori kérdések a karbantartásról</h2>
+      {gyik.map((g) => (
+        <details><summary>{g.k}</summary><p class="halvany">{g.v}</p></details>
+      ))}
+      <div class="cta">
+        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Karbantartást kérek</a>
+        <a class="gomb gomb-masod" href={u('/weboldalak')}>Weboldaltípusok és árak</a>
+      </div>
+    </div>
+  </section>
+</Alap>
+
+<style>
+  .fej { padding-top: clamp(48px, 8vw, 80px); }
+  .vissza { display: block; margin-bottom: 28px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--halvany); }
+  .csomagok { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .csomag { position: relative; display: flex; flex-direction: column; }
+  .csomag h2 { font-size: 1.4rem; margin-bottom: 4px; }
+  .csomag.kiemelt { border-color: color-mix(in srgb, var(--kiemelo) 55%, var(--keret)); }
+  .ar { font-family: var(--font-cim); font-size: 1.6rem; font-weight: 600; margin-bottom: 8px; }
+  .csomag .pipak li { font-size: 0.95rem; }
+  .megj { margin-top: 20px; font-size: 0.95rem; }
+  .gorgeto { overflow-x: auto; margin-top: 28px; }
+  .osszehas { width: 100%; min-width: 620px; border-collapse: collapse; }
+  .osszehas th, .osszehas td { border-bottom: 1px solid var(--keret); padding: 14px 12px; text-align: left; vertical-align: top; }
+  .osszehas thead th { font-family: var(--font-cim); }
+  .osszehas thead span { font-weight: 400; color: var(--halvany); font-size: 0.9rem; }
+  .osszehas tbody th { font-weight: 600; width: 38%; }
+  .osszehas small { display: block; font-weight: 400; color: var(--halvany); font-size: 0.85rem; margin-top: 4px; }
+  .szuk { max-width: 780px; }
+  .cta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 900px) { .csomagok { grid-template-columns: 1fr; } }
+</style>

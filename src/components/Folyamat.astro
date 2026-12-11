@@ -1,26 +1,77 @@
 ---
+// A munka menete. reszletes = a Weboldalak oldalon: az ügyfél teendője is látszik.
+import { u } from '../url';
+interface Props { reszletes?: boolean }
+const { reszletes = false } = Astro.props;
+
 const lepesek = [
-  { cim: 'Egyeztetés', szoveg: 'Ingyenes beszélgetés arról, mire van szüksége, és kinek szól az oldal.' },
-  { cim: 'Terv és fix ár', szoveg: 'Írásos ajánlat szerkezettel és fix árral, mielőtt bármi elkészül.' },
-  { cim: 'Elkészítés', szoveg: 'Tesztcímen követheti a munkát, és közben kérhet módosítást.' },
-  { cim: 'Átadás', szoveg: 'Élesítés, rövid betanítás. Utána igény szerint karbantartás.' },
+  {
+    cim: 'Ingyenes beszélgetés',
+    szoveg: 'Telefonon, online vagy személyesen átbeszéljük, mivel foglalkozik, és mit várna a weboldaltól.',
+    onDolga: 'Elmondja, mire van szüksége. Készülni nem kell.',
+    ido: 'kb. 30 perc',
+  },
+  {
+    cim: 'Ingyenes látványterv',
+    szoveg: 'Elkészítem a főoldala látványtervét, hogy lássa, hogyan nézne ki. Ez nem kötelez semmire.',
+    onDolga: 'Kitölt egy rövid kérdőívet, és ha van, megmutat 2–3 oldalt, ami tetszik.',
+    ido: 'általában egy héten belül',
+  },
+  {
+    cim: 'Ajánlat fix áron',
+    szoveg: 'Írásban megkapja, mi készül el, mennyiért és mikorra. Az ár utólag nem változik, hacsak Ön nem kér újabb dolgot.',
+    onDolga: 'Ha megfelel, elfogadja, és kifizeti az 50% előleget.',
+    ido: '1–2 munkanap',
+  },
+  {
+    cim: 'Elkészítés',
+    szoveg: 'Egy tesztcímen folyamatosan követheti, hogyan halad az oldal, és közben is kérhet módosítást.',
+    onDolga: 'Elküldi a szövegeket, a képeket és a logót. Ha nincsenek, segítek elkészíteni őket.',
+    // Egyszerű oldalnál; nagyobb munkánál az ajánlat rögzíti (lásd a megjegyzést alatta).
+    ido: 'általában 1–2 hét',
+  },
+  {
+    cim: 'Javítás és átadás',
+    szoveg: 'Az 1–2 javítási kör után az oldal felkerül a saját címére. Egy rövid betanításon megmutatom, hogyan kezelje.',
+    onDolga: 'Átnézi az oldalt, jelzi, mit javítsak, és kifizeti a fennmaradó részt.',
+    ido: 'néhány nap',
+  },
+  {
+    cim: 'Utána is számíthat rám',
+    szoveg: 'Kérhet havidíjas karbantartást, vagy alkalmanként, óradíjban is fordulhat hozzám.',
+    onDolga: 'Semmi kötelező. Ha szeretné, választ egy karbantartási csomagot.',
+    ido: 'amíg szüksége van rá',
+    link: { szoveg: 'Karbantartási csomagok →', href: u('/karbantartas') },
+  },
 ];
 ---
-<ol class="lepesek">
+<ol class:list={['lepesek', { reszletes }]}>
   {lepesek.map((l, i) => (
-    <li class="kartya" style={`--szin: var(--szin-${i + 1})`}>
-      <span class="szam">0{i + 1}</span>
+    <li class="kartya" style={`--szin: var(--szin-${(i % 4) + 1})`}>
+      <div class="fej">
+        <span class="szam">0{i + 1}</span>
+        <span class="ido">{l.ido}</span>
+      </div>
       <h3>{l.cim}</h3>
       <p class="halvany">{l.szoveg}</p>
+      {reszletes && <p class="on"><strong>Az Ön dolga:</strong> {l.onDolga}</p>}
+      {l.link && <a class="link" href={l.link.href}>{l.link.szoveg}</a>}
     </li>
   ))}
 </ol>
+{reszletes && <p class="halvany megj">Webshopnál a fizetés három részletben történik (40%, 30%, 30%), ezek idejét az ajánlatban rögzítjük. Az időtartamok egy egyszerű oldalra vonatkoznak, tájékoztató jellegűek. Webshopnál és katalógusnál hosszabb, a pontos határidőt az ajánlatban rögzítjük.</p>}
 
 <style>
-  .lepesek { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .lepesek li { border-top: 2px solid var(--szin); transition: transform .25s, box-shadow .25s; }
+  .lepesek { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .lepesek li { border-top: 2px solid var(--szin); transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column; }
   .lepesek li:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-  .szam { font-family: var(--font-mono); color: var(--szin); font-size: 0.85rem; display: block; margin-bottom: 12px; }
+  .fej { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .szam { font-family: var(--font-mono); color: var(--szin); font-size: 0.85rem; }
+  .ido { font-family: var(--font-mono); font-size: 0.75rem; color: var(--halvany); border: 1px solid var(--keret); border-radius: 999px; padding: 2px 10px; text-align: right; }
+  .lepesek p { margin-bottom: 0.8em; }
+  .on { font-size: 0.95rem; border-left: 2px solid var(--szin); padding-left: 12px; margin-top: auto; }
+  .link { margin-top: 4px; font-size: 0.95rem; }
+  .megj { margin-top: 20px; font-size: 0.95rem; }
   @media (max-width: 960px) { .lepesek { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .lepesek { grid-template-columns: 1fr; } }
 </style>
