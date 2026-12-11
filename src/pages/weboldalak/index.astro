@@ -7,6 +7,9 @@ import Folyamat from '../../components/Folyamat.astro';
 import { u } from '../../url';
 import { kiegeszitok } from '../../tipusok';
 import MunkaRacs from '../../components/MunkaRacs.astro';
+import MitKap from '../../components/MitKap.astro';
+import Latvanyterv from '../../components/Latvanyterv.astro';
+import { karbKiinduloAr, oradij } from '../../karbantartas';
 import { munkak } from '../../munkak';
 
 const mindenben = [
@@ -28,8 +31,8 @@ const arTenyezok = [
 const pluszKoltsegek = [
   { nev: 'Domain (pl. cegnev.hu)', ar: 'kb. 3 000 Ft/év', megj: 'Mindig az Ön nevére kerül.' },
   { nev: 'Tárhely', ar: 'kb. 15–25 000 Ft/év', megj: 'Segítek kiválasztani. Az Ön nevére fizetjük.' },
-  { nev: 'Karbantartás', ar: '9 900 Ft/hó-tól', megj: 'Nem kötelező: frissítések, mentés, kisebb módosítások.' },
-  { nev: 'Csomagon kívüli munka', ar: '8 000 Ft/óra', megj: 'Csak előre egyeztetve.' },
+  { nev: 'Karbantartás', ar: karbKiinduloAr, megj: 'Nem kötelező: frissítés, mentés, kisebb módosítások, pontos válaszidővel.', link: true },
+  { nev: 'Csomagon kívüli munka', ar: oradij, megj: 'Csak előre egyeztetve.' },
 ];
 ---
 <Alap
@@ -58,12 +61,22 @@ const pluszKoltsegek = [
     </div>
   </section>
 
-  <section class="szekcio">
+  <section class="szekcio" id="mit-kap">
+    <div class="kontener">
+      <span class="cimke">Mit kap a pénzéért?</span>
+      <h2>A weboldal mellé ezt is megkapja</h2>
+      <p class="bevezeto">Nem csak egy weboldalt kap. Saját címet, céges e-mailt, és egy helyet, ahol a Google-ben és a térképen is megtalálják. Csak azt írom le, amit valóban vállalni tudok.</p>
+      <MitKap />
+    </div>
+  </section>
+
+  <section class="szekcio" id="folyamat">
     <div class="kontener">
       <span class="cimke">A munka menete</span>
-      <h2>A weboldalkészítés lépései az ajánlatkéréstől az átadásig</h2>
-      <p class="bevezeto">Négy lépés, meglepetések nélkül. Minden lépésnél tudja, hol tartunk és mi következik.</p>
-      <Folyamat />
+      <h2>A weboldalkészítés lépései az első beszélgetéstől az átadásig</h2>
+      <p class="bevezeto">Hat lépés, meglepetések nélkül. Minden lépésnél látja, mit csinálok én, mi az Ön dolga, és nagyjából mennyi ideig tart.</p>
+      <Folyamat reszletes />
+      <Latvanyterv />
     </div>
   </section>
 
@@ -89,7 +102,7 @@ const pluszKoltsegek = [
           <h3>Egyéb költségek: domain, tárhely, karbantartás</h3>
           <table class="tabla">
             {pluszKoltsegek.map((p) => (
-              <tr><td>{p.nev}<br /><small class="halvany">{p.megj}</small></td><td>{p.ar}</td></tr>
+              <tr><td>{p.link ? <a href={u('/karbantartas')}>{p.nev}</a> : p.nev}<br /><small class="halvany">{p.megj}</small></td><td>{p.ar}</td></tr>
             ))}
           </table>
         </div>

@@ -2,6 +2,8 @@
 // Új típus = új elem ebben a listában; az aloldal magától elkészül.
 
 export interface Csomag { nev: string; leiras: string; ar: string }
+// Felár: amit csak kérésre készítek el. Az ár a funkció-árlistából (a sáv alsó értéke, „-tól”).
+export interface Felar { nev: string; mire: string; ar: string }
 
 export interface Tipus {
   slug: string;
@@ -12,7 +14,7 @@ export interface Tipus {
   kinek: string[];        // kinek való
   benne: string[];        // mi van benne alapból
   csomagok: Csomag[];     // legalább egy
-  bovitesek: string[];    // gyakori kérésre bővíthető (ár nélkül, az ajánlatban kerül be)
+  felarak: Felar[];       // kérésre, pontos (kiinduló) árral
   tudnivalo?: string;     // őszinte megjegyzés (plusz díjak, mire figyeljen)
   gyik: { k: string; v: string }[];
 }
@@ -31,6 +33,7 @@ export const tipusok: Tipus[] = [
       'Mobilbarát kialakítás, gyors betöltés',
       'Alap keresőoptimalizálás (címek, leírások, oldaltérkép)',
       'Impresszum, adatkezelési tájékoztató, sütikezelés',
+      'Google Cégprofil beállítása, hogy megjelenjen a Google Térképen',
       '1–2 javítási kör és 30 perces betanítás átadáskor',
     ],
     csomagok: [
@@ -38,7 +41,23 @@ export const tipusok: Tipus[] = [
       { nev: 'Céges', leiras: 'Legfeljebb 5 aloldal', ar: '229 000 Ft-tól' },
       { nev: 'Bővített', leiras: 'Kb. 12 aloldal, több szolgáltatás külön oldalon', ar: '349 000 Ft-tól' },
     ],
-    bovitesek: ['Galéria nagyító nézettel', 'GYIK', 'Árlista', 'Szűrhető referencialista', 'Hírek rovat', 'Letölthető dokumentumok', 'Plusz nyelv'],
+    felarak: [
+      { nev: 'Plusz aloldal', mire: 'Például minden szolgáltatásnak külön oldal, így mindegyik külön is megtalálható a Google-ben.', ar: '15 000 Ft/db' },
+      { nev: 'Plusz szekció az egyoldalas oldalon', mire: 'Például csapat, árlista vagy GYIK egy görgetős oldalon belül.', ar: '10 000 Ft-tól/db' },
+      { nev: 'Árlista táblázat', mire: 'Az árai áttekinthetően, kategóriákba rendezve.', ar: '10 000 Ft-tól' },
+      { nev: 'GYIK lenyíló kérdésekkel', mire: 'A gyakori kérdésekre előre válaszol, kevesebb telefon.', ar: '10 000 Ft' },
+      { nev: 'Galéria nagyító nézettel', mire: 'A munkái fotói nagyban is lapozhatók, mobilon is.', ar: '10 000 Ft-tól' },
+      { nev: 'Vélemények blokk', mire: 'Elégedett ügyfelei néhány mondata, névvel.', ar: '5 000 Ft-tól' },
+      { nev: 'Szűrhető referencialista', mire: 'Sok munkánál: kategória, év vagy település szerint szűrhető.', ar: '40 000 Ft-tól' },
+      { nev: 'Hírek / Aktuális rovat', mire: 'Ön tesz közzé híreket, akciókat, eseményeket.', ar: '20 000 Ft-tól' },
+      { nev: 'Időpontkérő űrlap', mire: 'Az ügyfél időpontot kér, Ön visszaigazolja (nem valós idejű naptár).', ar: '15 000 Ft-tól' },
+      { nev: 'Karrier oldal jelentkezéssel', mire: 'Állásajánlatok és jelentkezés önéletrajz-feltöltéssel.', ar: '20 000 Ft-tól' },
+      { nev: 'Letölthető dokumentumok', mire: 'Árlista, tájékoztató vagy pályázati dokumentum PDF-ben.', ar: '5 000 Ft-tól' },
+      { nev: 'Hírlevél-feliratkozás', mire: 'Az érdeklődők feliratkoznak, Ön később levelet küldhet nekik.', ar: '15 000 Ft-tól' },
+      { nev: 'Hirdetések mérése', mire: 'Ha Facebookon vagy Google-ben hirdet: látja, hány érdeklődőt hozott a hirdetés.', ar: '15 000 Ft-tól' },
+      { nev: 'Szövegírás', mire: 'Ha nincs kész szövege, megírom, Ön átnézi és jóváhagyja.', ar: '5 000 Ft-tól/aloldal' },
+      { nev: 'Plusz nyelv', mire: 'Például angol változat külföldi ügyfeleknek.', ar: 'az alapár 30–40%-a' },
+    ],
     gyik: [
       { k: 'Melyik csomag kell nekem?', v: 'Ha egy szolgáltatást vagy projektet mutat be, általában elég az egyoldalas. Ha több szolgáltatása van, és mindegyikről érdemes külön írni, a céges vagy a bővített a jobb. Az első egyeztetésen közösen eldöntjük.' },
       { k: 'Később bővíthető?', v: 'Igen. Új aloldal vagy funkció bármikor hozzáadható, az árat előre megbeszéljük.' },
@@ -60,7 +79,20 @@ export const tipusok: Tipus[] = [
       'Minden, ami a bemutatkozó oldalban benne van',
     ],
     csomagok: [{ nev: 'Katalógus', leiras: 'Legfeljebb 100 tétel, 10+ aloldal', ar: '549 000 Ft-tól' }],
-    bovitesek: ['Automatikus import külső rendszerből (XML/CSV)', 'Hitel- vagy részletkalkulátor', 'Szöveges kereső', 'Összehasonlítás', 'Akciós ár áthúzott eredeti árral', 'Bontás telephely vagy márka szerint'],
+    felarak: [
+      { nev: 'Automatikus import', mire: 'A tételek maguktól frissülnek egy külső rendszerből (pl. Használtautó.hu, ingatlan.com).', ar: '80 000 Ft-tól' },
+      { nev: 'Plusz 100 tétel felvitele', mire: 'Ha 100-nál több tételt viszek fel kézzel.', ar: '30 000 Ft-tól' },
+      { nev: 'Modelloldal', mire: 'Egy modell vagy termék saját oldala hosszabb leírással, galériával, videóval.', ar: '15 000 Ft-tól/db' },
+      { nev: 'Akciós ár', mire: 'Áthúzott eredeti ár az akciós mellett.', ar: '10 000 Ft' },
+      { nev: 'Tesztvezetés- vagy megtekintéskérő űrlap', mire: 'Az érdeklődő egy kattintással időpontot kér a tételre.', ar: '10 000 Ft-tól' },
+      { nev: 'Hitel- vagy részletkalkulátor', mire: 'A látogató kiszámolja a havi részletet.', ar: '30 000 Ft-tól' },
+      { nev: 'Szöveges kereső', mire: 'Név vagy típus beírásával keres a tételek között.', ar: '20 000 Ft-tól' },
+      { nev: 'Telephely vagy márka szerinti bontás', mire: 'Több telephely vagy márka külön elérhetőséggel.', ar: '30 000 Ft-tól' },
+      { nev: 'Összehasonlítás', mire: '2–3 tétel adatai egymás mellett.', ar: '40 000 Ft-tól' },
+      { nev: 'Kedvencek', mire: 'A látogató elmenti, ami tetszik neki.', ar: '30 000 Ft-tól' },
+      { nev: 'PDF adatlap', mire: 'Minden tételhez letölthető, nyomtatható adatlap.', ar: '30 000 Ft-tól' },
+      { nev: 'Google Cégprofil beállítása', mire: 'Ettől jelenik meg a cége a Google Térképen (a katalógus csomagban nincs benne).', ar: '15 000 Ft-tól' },
+    ],
     gyik: [
       { k: 'Mi történik, ha több mint 100 tételem van?', v: 'Ez sem gond, csak a felvitel több munka. Ha a tételek egy másik rendszerben már megvannak, automatikus importtal is megoldható.' },
       { k: 'Én is fel tudok vinni új tételt?', v: 'Igen. Átadáskor megmutatom, és egy új tétel felvitele néhány perc.' },
@@ -82,7 +114,19 @@ export const tipusok: Tipus[] = [
       'ÁSZF, elállási és szállítási tájékoztató, adatkezelés',
     ],
     csomagok: [{ nev: 'Webshop', leiras: 'WooCommerce, legfeljebb 30 termék', ar: '449 000 Ft-tól' }],
-    bovitesek: ['Csomagpont-választó (Foxpost, GLS, MPL, Packeta)', 'Termékváltozatok külön készlettel (méret, szín)', 'Kuponok, akciók, ingyenes szállítás egy összeg felett', 'Szűrő a termékek között', 'Árukereső / Google Shopping feed', 'Vásárlói fiók'],
+    felarak: [
+      { nev: 'Csomagpont-választó', mire: 'Foxpost, GLS, MPL vagy Packeta automata választása térképen.', ar: '20 000 Ft-tól/futár' },
+      { nev: 'Termékváltozatok', mire: 'Méret, szín vagy kiszerelés, mindegyik külön készlettel.', ar: '20 000 Ft-tól' },
+      { nev: 'Kuponok és akciók', mire: 'Kuponkód, akciós ár, ingyenes szállítás egy összeg felett.', ar: '10 000 Ft-tól' },
+      { nev: 'Szűrő a termékek között', mire: 'Ár, méret, kategória szerint szűrhető lista.', ar: '30 000 Ft-tól' },
+      { nev: 'Árukereső / Google Shopping', mire: 'A termékei megjelenhetnek az árösszehasonlító oldalakon.', ar: '30 000 Ft-tól' },
+      { nev: 'Kosárelhagyó e-mail', mire: 'Emlékeztető annak, aki a kosárban hagyta a terméket.', ar: '20 000 Ft-tól' },
+      { nev: 'Vásárlói fiók', mire: 'A vevő belép, és látja a korábbi rendeléseit.', ar: '10 000 Ft-tól' },
+      { nev: 'Plusz 30 termék feltöltése', mire: 'Ha 30-nál több terméket töltök fel.', ar: '15 000 Ft-tól' },
+      { nev: 'Termékimport Excelből', mire: 'Sok termék feltöltése egy táblázatból, vagy készlet-szinkron.', ar: '50 000 Ft-tól' },
+      { nev: 'Nagykereskedelmi (B2B) árak', mire: 'Viszonteladók belépés után más árat látnak.', ar: '60 000 Ft-tól' },
+      { nev: 'Google Cégprofil beállítása', mire: 'Ha van üzlete vagy átvételi pontja: így megjelenik a Google Térképen.', ar: '15 000 Ft-tól' },
+    ],
     tudnivalo: 'A fizetési szolgáltató és a számlázó saját díjat számol fel, ezt közvetlenül Ön fizeti nekik. Az ajánlatban ezt külön leírom, hogy előre lássa.',
     gyik: [
       { k: 'Én tudom kezelni a rendeléseket?', v: 'Igen. A rendelések egy kezelőfelületen jelennek meg, és emailt is kap róluk. Átadáskor megmutatom a napi teendőket.' },
@@ -102,9 +146,19 @@ export const tipusok: Tipus[] = [
       'Szolgáltatások időtartammal és árral',
       'Automatikus visszaigazoló email',
       'Naptár, ahol Ön látja és kezeli a foglalásokat',
+      'Google Cégprofil beállítása, hogy megjelenjen a Google Térképen',
     ],
     csomagok: [{ nev: 'Időpontfoglaló', leiras: 'Bemutatkozó oldal + online foglalás', ar: '279 000 Ft-tól' }],
-    bovitesek: ['Több munkatárs saját naptárral', 'SMS- vagy email emlékeztető', 'Google Naptár szinkron', 'Előleg fizetése foglaláskor', 'Bérlet, ajándékutalvány'],
+    felarak: [
+      { nev: 'Több munkatárs', mire: 'Minden munkatársnak saját naptár, az ügyfél választ közülük.', ar: '20 000 Ft-tól' },
+      { nev: 'Emlékeztető a foglalás előtt', mire: 'E-mail vagy SMS az időpont előtt, kevesebb elmaradt vendég. Az SMS-nek külön díja van.', ar: '15 000 Ft-tól' },
+      { nev: 'Google Naptár szinkron', mire: 'A foglalások a saját telefonos naptárában is megjelennek.', ar: '10 000 Ft-tól' },
+      { nev: 'Előleg fizetése foglaláskor', mire: 'Az ügyfél bankkártyával előleget fizet, így ritkábban mondja le.', ar: '40 000 Ft-tól' },
+      { nev: 'Bérlet, ajándékutalvány', mire: 'Bérletek és online megvásárolható utalványok.', ar: '30 000 Ft-tól' },
+      { nev: 'Plusz aloldal', mire: 'Ha 5-nél több aloldal kell.', ar: '15 000 Ft/db' },
+      { nev: 'Galéria nagyító nézettel', mire: 'A munkái fotói nagyban is lapozhatók.', ar: '10 000 Ft-tól' },
+      { nev: 'GYIK lenyíló kérdésekkel', mire: 'A gyakori kérdésekre előre válaszol.', ar: '10 000 Ft' },
+    ],
     tudnivalo: 'A foglalórendszernek lehet éves díja. Ezt közvetlenül Ön fizeti a szolgáltatónak, és az ajánlatban előre jelzem.',
     gyik: [
       { k: 'Mi van, ha már használok foglalórendszert?', v: 'Ha bevált, megtartjuk, és beépítem az új oldalba. Nem kell váltania.' },
@@ -119,7 +173,7 @@ export const kiegeszitok = [
   { nev: 'Árlista táblázat', ar: '10 000 Ft-tól' },
   { nev: 'Hírek / Aktuális rovat', ar: '20 000 Ft-tól' },
   { nev: 'Időpontkérő űrlap (nem valós idejű)', ar: '15 000 Ft-tól' },
-  { nev: 'Google Cégprofil beállítása', ar: '15 000 Ft-tól' },
+  { nev: 'Google Cégprofil beállítása (bemutatkozó és időpontfoglaló oldalnál benne van)', ar: '15 000 Ft-tól' },
   { nev: 'Hírlevél-feliratkozás', ar: '15 000 Ft-tól' },
   { nev: 'Plusz nyelv', ar: 'az alapár 30–40%-a' },
 ];

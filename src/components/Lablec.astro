@@ -13,6 +13,10 @@ import { u } from '../url';
       {adatok.telefon && <a href={`tel:${adatok.telefon.replace(/\s/g, '')}`}>{adatok.telefon}</a>}
     </div>
     <div class="linkek">
+      <a href={u('/weboldalak')}>Weboldaltípusok és árak</a>
+      <a href={u('/karbantartas')}>Karbantartás</a>
+    </div>
+    <div class="linkek">
       <a href={u('/adatkezeles')}>Adatkezelési tájékoztató</a>
       <a href={u('/impresszum')}>Impresszum</a>
     </div>

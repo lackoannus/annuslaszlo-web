@@ -12,6 +12,9 @@ import { tipusok } from '../tipusok';
 import { munkakTipus } from '../munkak';
 import TipusIllusztracio from '../components/TipusIllusztracio.astro';
 import Profilkep from '../components/Profilkep.astro';
+import MitKap from '../components/MitKap.astro';
+import Latvanyterv from '../components/Latvanyterv.astro';
+import { karbKiinduloAr } from '../karbantartas';
 // Főoldali válogatás: típusonként az első munka. Nem a darabszámot mutatjuk, hanem a típusokat.
 const valogatas = tipusok.map((t) => munkakTipus(t.slug)[0]).filter(Boolean);
 
@@ -19,7 +22,8 @@ const gyik = [
   { k: 'Mennyi idő alatt készül el egy weboldal?', v: 'Egy egyszerű oldal általában 1–2 hét, ha a szövegek és a képek rendelkezésre állnak. Nagyobb munkánál az ajánlatban szerepel a pontos idő.' },
   { k: 'Ki írja a szövegeket?', v: 'Ön adja az alapot, én segítek formába önteni, hogy érthető és jól olvasható legyen.' },
   { k: 'Kell domain és tárhely?', v: 'Igen. Segítek kiválasztani. A domain mindig az Ön nevére kerül, így az oldal az Öné marad.' },
-  { k: 'Mi történik átadás után?', v: 'Kérhet havidíjas karbantartást, vagy alkalmanként, óradíjban is fordulhat hozzám.' },
+  { k: 'Láthatom előre, hogyan fog kinézni?', v: 'Igen. Egy rövid kérdőív alapján ingyen elkészítem a főoldala látványtervét. Ez nem kötelez semmire, csak utána dönt.' },
+  { k: 'Mi történik átadás után?', v: `Kérhet havidíjas karbantartást ${karbKiinduloAr}, hűségidő nélkül, vagy alkalmanként, óradíjban is fordulhat hozzám.` },
   { k: 'Hogyan fizetek?', v: '50% előleg a munka elején, 50% átadáskor. Webshopnál három részletben.' },
 ];
 ---
@@ -59,6 +63,7 @@ const gyik = [
       <p class="bevezeto">Válassza ki, melyik illik a vállalkozásához. A típusra kattintva megnézheti, mi van benne és mennyibe kerül.</p>
       <TipusKartyak />
       <SegitekValasztani />
+      <Latvanyterv />
       <p class="tovabb-link"><a href={u('/weboldalak')}>Összehasonlítás, kiegészítők, mitől függ az ár →</a></p>
     </div>
   </section>
@@ -77,8 +82,18 @@ const gyik = [
     <div class="kontener">
       <span class="cimke">A munka menete</span>
       <h2>A weboldalkészítés menete az ajánlatkéréstől az átadásig</h2>
-      <p class="bevezeto">Négy lépés, meglepetések nélkül.</p>
+      <p class="bevezeto">Hat lépés, meglepetések nélkül. <a href={u('/weboldalak#folyamat')}>Részletesen: mi az Ön dolga az egyes lépéseknél →</a></p>
       <Folyamat />
+    </div>
+  </section>
+
+  <section class="szekcio" id="mit-kap">
+    <div class="kontener">
+      <span class="cimke">Mit kap a pénzéért?</span>
+      <h2>A weboldal mellé ezt is megkapja</h2>
+      <p class="bevezeto">Saját címet, céges e-mailt, és egy helyet, ahol a Google-ben és a térképen is megtalálják.</p>
+      <MitKap rovid />
+      <p class="tovabb-link"><a href={u('/weboldalak#mit-kap')}>Részletesen, őszintén: mit vállalok és mit nem →</a></p>
     </div>
   </section>
 
