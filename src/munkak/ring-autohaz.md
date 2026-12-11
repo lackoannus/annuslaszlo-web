@@ -11,8 +11,12 @@ kepMobil: /munkak/ring-mobil.webp
 link: https://test.ringautohaz.hu
 kepek:
   - src: /munkak/ring-szuro.webp
+    oldal: /uj-autok/
+    hely: .uj-szuro
     felirat: Szűrhető autókínálat márka, kivitel, üzemanyag, váltó és ár szerint
   - src: /munkak/ring-adatlap.webp
+    oldal: /uj-autok/
+    kovet: a.uj-kartya-kep
     felirat: Autó adatlap galériával, árral, műszaki adatokkal és ajánlatkéréssel
 ---
 

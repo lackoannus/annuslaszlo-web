@@ -13,7 +13,9 @@ export interface MunkaAdat {
   sorrend: number;
   kep?: string;
   kepMobil?: string;
-  kepek?: { src: string; felirat: string }[];
+  // Részletképek. oldal / hely / kovet: honnan készül a friss kép (scripts/elo-kepek.mjs).
+  kepek?: { src: string; felirat: string; oldal?: string; hely?: string; kovet?: string }[];
+  forras?: string; // a weboldal GitHub-repója (statikus HTML): innen fotózunk, ha nincs vagy nem érhető el a link
   tipus: string; // a src/tipusok.ts slugja
 }
 
