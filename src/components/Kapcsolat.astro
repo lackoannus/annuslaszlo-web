@@ -1,5 +1,5 @@
 ---
-import { adatok } from '../adatok';
+import { adatok, telefonLink } from '../adatok';
 import { u, pagesElonezet } from '../url';
 interface Props { oldal?: boolean }
 // oldal = a Kapcsolat aloldalon jelenik meg, ott ez a fő cím (h1).
@@ -14,7 +14,7 @@ const Cim = oldal ? 'h1' : 'h2';
       <p class="halvany">Írja meg röviden, mire van szüksége. {adatok.valaszido} válaszolok, és az első egyeztetés ingyenes. Ha ingyenes látványtervet kér, írja bele, és küldöm a rövid kérdőívet.</p>
       <ul class="elerhetoseg">
         <li><span>Email</span><a href={`mailto:${adatok.email}`}>{adatok.email}</a></li>
-        {adatok.telefon && <li><span>Telefon</span><a href={`tel:${adatok.telefon.replace(/\s/g, '')}`}>{adatok.telefon}</a></li>}
+        {adatok.telefon && <li><span>Telefon</span><a href={telefonLink()}>{adatok.telefon}</a></li>}
       </ul>
     </div>
 
