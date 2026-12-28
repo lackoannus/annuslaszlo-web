@@ -107,5 +107,7 @@ export const peldaSzoveg: Record<string, string> = {
   segitseg: 'Például: van egy kis cégem, szeretnék weboldalt, de nem tudom, mire lenne szükségem.',
 };
 
-export const hataridok = ['Még csak tájékozódom', 'Nem sürgős', '1–3 hónapon belül', '1 hónapon belül'];
-export const megvan = ['Logó', 'Szövegek', 'Saját fotók', 'Domain (webcím)'];
+export const hataridok = ['Még csak tájékozódom', 'Nem sürgős', '1–3 hónapon belül', '1 hónapon belül', 'Minél hamarabb, sürgős'];
+// Ha ezt bejelöli, szövegdoboz nyílik az elképzelés leírásához.
+export const teljesElkepzeles = 'Teljes elképzelés';
+export const megvan = ['Logó', 'Szövegek', 'Saját fotók', 'Domain (webcím)', teljesElkepzeles];

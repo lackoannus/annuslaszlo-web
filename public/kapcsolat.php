@@ -52,10 +52,12 @@ if ($ajanlat) {
     $torzs .= "\n--- Összeállítás ---\nTípus: {$tipus}\nMéret: " . ($egysoros('csomag', 120) ?: '-')
         . "\nFunkciók:\n" . ($funkciok ? '- ' . implode("\n- ", $funkciok) : '- nincs külön kérés')
         . "\nKiinduló ár (az oldal számolta): " . ($egysoros('osszeg', 40) ?: '-')
-        . "\n\nMostani oldal: " . ($egysoros('mostani', 200) ?: '-')
+        . "\n\nHol található meg most: " . ($egysoros('mostani', 500) ?: '-')
         . "\nMegvan: " . (implode(', ', $lista('megvan', 10)) ?: '-')
+        . "\nElképzelése az oldalról: " . ($tisztit('elkepzeles', 3000) ?: '-')
         . "\nMikorra: " . ($egysoros('hatarido', 60) ?: '-')
         . "\nIngyenes látványterv: " . (isset($_POST['latvanyterv']) ? 'kéri' : 'nem kéri')
+        . "\nElképzelése a kinézetről: " . ($tisztit('latvany_leiras', 3000) ?: '-')
         . "\nKarbantartás: " . (isset($_POST['karbantartas']) ? 'érdekli' : 'nem jelölte') . "\n";
 }
 $fejlecek = implode("\r\n", [
