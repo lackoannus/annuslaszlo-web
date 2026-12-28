@@ -55,7 +55,7 @@ const tipus = tipusBySlug(f.tipus);
 
       <div class="gombok">
         {f.link && <a class="gomb gomb-masod" href={f.link} target="_blank" rel="noopener">{elonezetSzoveg(f.allapot)} ↗</a>}
-        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Hasonlót szeretnék</a>
+        <a class="gomb gomb-fo" href={u(`/ajanlatkeres/?tipus=${f.tipus}`)}>Hasonlót szeretnék</a>
       </div>
     </div>
   </article>

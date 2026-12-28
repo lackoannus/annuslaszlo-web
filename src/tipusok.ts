@@ -20,7 +20,7 @@ export interface Tipus {
 }
 
 // Amit az ügyfél maga kezel, fejlesztő nélkül. A bemutatkozó és a katalógus típusnál is kérhető.
-const onalloanKezelheto: Felar[] = [
+export const onalloanKezelheto: Felar[] = [
   { nev: 'Ünnepi nyitvatartás', mire: 'Előre beírja az ünnepnapokat, az értesítő sáv pedig magától megjelenik és eltűnik.', ar: '25 000 Ft-tól' },
   { nev: 'Cserélhető nyitóképek', mire: 'A főoldal nagy képeit Ön cseréli, bővíti és rendezi sorba, például akciókhoz.', ar: '20 000 Ft-tól' },
   { nev: 'Munkatárskártyák', mire: 'Fotó, beosztás, telefonszám. Ha változik a csapat, Ön is át tudja írni.', ar: '20 000 Ft-tól' },

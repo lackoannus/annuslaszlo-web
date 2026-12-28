@@ -1,0 +1,444 @@
+---
+import Alap from '../layouts/Alap.astro';
+import TipusIllusztracio from '../components/TipusIllusztracio.astro';
+import { adatok } from '../adatok';
+import { tipusok, tipusSzin } from '../tipusok';
+import { alapFunkciok, csomagAr, csomagKedvezmeny, forint, funkcioCsoportok, hataridok, megvan, peldaSzoveg, teljesElkepzeles } from '../ajanlat';
+import { karbKiinduloAr } from '../karbantartas';
+import { morzsaSchema } from '../seo';
+import { u, pagesElonezet } from '../url';
+
+const penz = (n: number) => `${n.toLocaleString('hu-HU').replace(/\s/g, ' ')} Ft`;
+---
+<Alap
+  cim="Ajánlatkérés: állítsa össze a weboldalát | Annus László"
+  leiras="Válassza ki, milyen weboldalt szeretne és milyen funkciókkal. Rögtön látja a kiinduló árat, és 1 munkanapon belül válaszolok."
+  schema={[morzsaSchema([{ nev: 'Főoldal', url: './' }, { nev: 'Ajánlatkérés', url: 'ajanlatkeres/' }])]}
+>
+  <section class="szekcio fej">
+    <div class="kontener">
+      <span class="cimke">Ajánlatkérés</span>
+      <h1>Állítsa össze a weboldalát</h1>
+      <p class="bevezeto">Válassza ki, mire van szüksége, és közben látja a kiinduló árat. Az ajánlatkérés ingyenes, és nem kötelez semmire.</p>
+      <p class="halvany">Inkább csak írna pár sort? <a href={u('/kapcsolat')}>Írjon üzenetet</a>.</p>
+      <p class="hiba" id="hiba" role="alert" hidden>Az üzenetet nem sikerült elküldeni. Kérem, próbálja újra, vagy írjon ide: <a href={`mailto:${adatok.email}`}>{adatok.email}</a></p>
+      <noscript><p class="hiba">Az összeállításhoz JavaScript kell. Enélkül kérem, <a href={u('/kapcsolat')}>írjon üzenetet</a>.</p></noscript>
+
+      <form class="ajanlat" id="ajanlat" action={u('/kapcsolat.php')} method="post" data-elonezet={pagesElonezet ? adatok.email : undefined} data-kedvezmeny={csomagKedvezmeny}>
+        <div class="lepesek-oszlop">
+
+          <fieldset class="lepes">
+            <legend><span class="szam">1</span>Milyen weboldalt szeretne?</legend>
+            <div class="tipusok">
+              {tipusok.map((t) => (
+                <label class="kartya tipus" style={`--szin:${tipusSzin(t.slug)}`}>
+                  <input type="radio" name="tipus" value={t.cim} data-slug={t.slug} required />
+                  <span class="rajz" aria-hidden="true"><TipusIllusztracio tipus={t.slug} /></span>
+                  <strong>{t.cim}</strong>
+                  <span class="halvany leiras">{t.mikor}</span>
+                  <span class="ar">{t.csomagok[0].ar}</span>
+                </label>
+              ))}
+              <label class="kartya tipus segitseg" style="--szin:var(--szoveg)">
+                <input type="radio" name="tipus" value="Még nem tudja, segítséget kér" data-slug="segitseg" required />
+                <strong>Még nem tudom, segítsen</strong>
+                <span class="halvany leiras">Írja le pár mondatban, mivel foglalkozik, és javaslok egy megoldást. Ha egy egyszerűbb is elég, azt is megmondom.</span>
+                <span class="ar">Ingyenes egyeztetés</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="lepes" id="funkciok-lepes" hidden>
+            <legend><span class="szam">2</span>Mit tudjon az oldal?</legend>
+            <p class="halvany">A szürke tételek az árban benne vannak. A többiből csak azt jelölje be, amire szüksége van. Az <span class="i-minta" aria-hidden="true">i</span> gomb elmondja, mit jelent.</p>
+
+            {tipusok.map((t) => (
+              <div class="tipus-funkciok" data-tipus={t.slug} hidden>
+                {t.csomagok.length > 1 ? (
+                  <div class="meretek" role="radiogroup" aria-label="Az oldal mérete">
+                    {t.csomagok.map((c, i) => (
+                      <label class="meret">
+                        <input type="radio" name="csomag" value={`${c.nev} (${c.leiras})`} data-alap={forint(c.ar)} checked={i === 0} disabled />
+                        <strong>{c.nev}</strong><small class="halvany">{c.leiras}</small><span>{c.ar}</span>
+                      </label>
+                    ))}
+                  </div>
+                ) : <input type="radio" class="rejtett" tabindex="-1" aria-hidden="true" name="csomag" value={`${t.csomagok[0].nev} (${t.csomagok[0].leiras})`} data-alap={forint(t.csomagok[0].ar)} checked disabled />}
+
+                <h2>Az árban benne van</h2>
+                <ul class="sorok">
+                  {alapFunkciok(t.slug).map((f, i) => (
+                    <li class="sor alap">
+                      <label><input type="checkbox" checked disabled /><span class="nev">{f.nev}</span></label>
+                      <button type="button" class="i" aria-expanded="false" aria-controls={`m-${t.slug}-a${i}`} aria-label={`Mit jelent: ${f.nev}`}>i</button>
+                      <span class="ar">benne van</span>
+                      <p class="mire" id={`m-${t.slug}-a${i}`} hidden>{f.mire}</p>
+                    </li>
+                  ))}
+                </ul>
+
+                {funkcioCsoportok(t).map((cs, ci) => (
+                  <>
+                    <h2>{cs.cim}</h2>
+                    {cs.funkciok.some((f) => f.csomagTag) && <p class="tipp">Az első három együtt <strong>{penz(csomagAr)}-tól</strong>, külön {penz(csomagAr + csomagKedvezmeny)} lenne. Ha mindhármat bejelöli, az oldal a különbséget automatikusan levonja az árból.</p>}
+                    <ul class="sorok">
+                      {cs.funkciok.map((f, i) => (
+                        <li class="sor" data-egyoldalas={f.csakEgyoldalas ? '' : undefined}>
+                          <label>
+                            <input type="checkbox" name="funkciok[]" value={`${f.nev} (${f.ar})`} data-ar={f.forint} data-szazalek={f.szazalek} data-csomagtag={f.csomagTag ? '' : undefined} disabled />
+                            <span class="nev">{f.nev}</span>
+                          </label>
+                          <button type="button" class="i" aria-expanded="false" aria-controls={`m-${t.slug}-${ci}-${i}`} aria-label={`Mit jelent: ${f.nev}`}>i</button>
+                          <span class="ar">{f.ar}</span>
+                          {f.egyseg && <label class="darab" hidden>Hány {f.egyseg}? <input type="number" min="1" max="50" value="1" inputmode="numeric" /></label>}
+                          <p class="mire" id={`m-${t.slug}-${ci}-${i}`} hidden>{f.mire}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ))}
+                {t.tudnivalo && <p class="tudnivalo">{t.tudnivalo}</p>}
+              </div>
+            ))}
+          </fieldset>
+
+          <fieldset class="lepes">
+            <legend><span class="szam" data-szam="3">3</span>Pár szó a vállalkozásáról</legend>
+            <div class="mezok">
+              <label>Mivel foglalkozik, és mit várna a weboldaltól?
+                <textarea name="uzenet" id="uzenet" required rows="4" maxlength="3000" placeholder={peldaSzoveg.segitseg}></textarea>
+              </label>
+              <label><span>Hol találják meg most az interneten? <small>(nem kötelező)</small></span>
+                <span class="sugo">Bármilyen felület jó, ahol hirdeti magát: weboldal, Facebook, Instagram, TikTok, Google Térkép, Wolt, Jófogás vagy más.</span>
+                <textarea name="mostani" rows="2" maxlength="500" placeholder="Írja be a nevét vagy a linkjét, többet is megadhat"></textarea>
+              </label>
+              <div>
+                <span class="mezo-cim" id="megvan-cim">Mi van már meg? <small>(nem kötelező)</small></span>
+                <div class="cimkek" role="group" aria-labelledby="megvan-cim">
+                  {megvan.map((m) => <label class="valaszto"><input type="checkbox" name="megvan[]" value={m} data-nyit={m === teljesElkepzeles ? 'elkepzeles-doboz' : undefined} aria-controls={m === teljesElkepzeles ? 'elkepzeles-doboz' : undefined} /><span>{m}</span></label>)}
+                </div>
+                <label class="lenyilo" id="elkepzeles-doboz" hidden><span>Milyen oldalra gondolt? <small>(nem kötelező)</small></span>
+                  <span class="sugo">Írja le a saját szavaival. Linket is bemásolhat olyan oldalról, ami tetszik, és azt is megírhatja, mi tetszik benne.</span>
+                  <textarea name="elkepzeles" rows="4" maxlength="3000" placeholder="Például: a főoldalon nagy képek legyenek a munkáimról, alattuk az árak. Ez az oldal tetszik: www..." disabled></textarea>
+                </label>
+              </div>
+              <div>
+                <span class="mezo-cim" id="mikor-cim">Mikorra szeretné?</span>
+                <div class="cimkek" role="radiogroup" aria-labelledby="mikor-cim">
+                  {hataridok.map((h, i) => <label class="valaszto"><input type="radio" name="hatarido" value={h} checked={i === 0} /><span>{h}</span></label>)}
+                </div>
+              </div>
+              <label class="jelolo"><input type="checkbox" name="karbantartas" value="1" /><span>Érdekel a havi karbantartás is ({karbKiinduloAr}). Ez külön havidíj, a kiinduló árban nincs benne.</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="lepes">
+            <legend><span class="szam" data-szam="4">4</span>Hova küldhetem az ajánlatot?</legend>
+            <div class="mezok">
+              <div class="ketto">
+                <label>Név<input name="nev" required maxlength="100" autocomplete="name" /></label>
+                <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email" /></label>
+              </div>
+              <label><span>Telefon <small>(nem kötelező)</small></span><input name="telefon" type="tel" maxlength="30" autocomplete="tel" /></label>
+              <label class="rejtett" aria-hidden="true">Weboldal<input name="weboldal" tabindex="-1" autocomplete="off" /></label>
+              <input type="hidden" name="osszeg" id="osszeg-mezo" />
+            </div>
+          </fieldset>
+
+          <fieldset class="lepes">
+            <legend><span class="szam" data-szam="5">5</span>Kér ingyenes látványtervet?</legend>
+            <div class="mezok">
+              <div class="kartya latvany">
+                <label class="latvany-fo">
+                  <input type="checkbox" name="latvanyterv" value="1" data-nyit="latvany-doboz" aria-controls="latvany-doboz" />
+                  <span><strong>Kérem az ingyenes látványtervet a főoldalról</strong>
+                  <span class="halvany">Megnézheti, hogyan nézne ki az oldala, mielőtt döntene. Nem kötelez semmire.</span></span>
+                </label>
+                <button type="button" class="i" aria-expanded="false" aria-controls="latvany-mire" aria-label="Mit jelent az ingyenes látványterv, és hogyan működik?">i</button>
+                <div class="latvany-mire" id="latvany-mire" hidden>
+                  <p><strong>Mi ez?</strong> Egy terv arról, hogyan nézne ki a főoldala: színek, elrendezés, képek és szövegek helye. Ez még nem működő weboldal.</p>
+                  <p><strong>Hogyan működik?</strong> Az itt megadott adatok alapján készítem el, és válasz e-mailben küldöm el Önnek.</p>
+                  <p><strong>Mi van, ha kevés az adat?</strong> Akkor választhat: kap egy általánosabb tervet, vagy ír még néhány részletet, és azok alapján készítek egyet kifejezetten Önnek.</p>
+                  <p><strong>Mibe kerül?</strong> A főoldal terve ingyenes. Ha nem tetszik, nem tartozik semmivel. A többi oldal terve a megrendelés után készül el.</p>
+                </div>
+                <label class="lenyilo" id="latvany-doboz" hidden><span>Hogyan nézzen ki az oldal? <small>(nem kötelező)</small></span>
+                  <span class="sugo">Írjon le bármit, ami eszébe jut: színek, hangulat, képek, minta oldal linkje. Minél többet tudok, annál közelebb lesz a terv a végeredményhez. Amit feljebb már leírt, azt nem kell megismételnie.</span>
+                  <textarea name="latvany_leiras" rows="4" maxlength="3000" placeholder="Például: világos, letisztult oldal, zöld és fehér színekkel, felül egy nagy képpel a műhelyről." disabled></textarea>
+                </label>
+              </div>
+              <label class="jelolo">
+                <input type="checkbox" name="adatkezeles" value="1" required />
+                <span>Elolvastam és elfogadom az <a href={u('/adatkezeles')} target="_blank">adatkezelési tájékoztatót</a>.</span>
+              </label>
+              <button class="gomb gomb-fo" type="submit">Elküldöm az ajánlatkérést</button>
+              <p class="halvany apro">{adatok.valaszido} válaszolok.{pagesElonezet && ' Ezen az előnézeti oldalon a gomb a levelezőprogramját nyitja meg, kitöltve.'}</p>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="osszesito kartya" aria-label="Az összeállítás">
+          <div class="ossz-fej">
+            <span class="halvany" id="ossz-cim">Kiinduló ár</span>
+            <strong id="ossz-ar" aria-live="polite">–</strong>
+          </div>
+          <ul id="ossz-lista"><li class="halvany">Válasszon weboldaltípust.</li></ul>
+          <p class="halvany apro">Ez tájékoztató összeg. A pontos, fix árat egyeztetés után írásban kapja meg. Alanyi adómentes vagyok, az árakra nem jön ÁFA.</p>
+        </aside>
+      </form>
+    </div>
+  </section>
+</Alap>
+
+<script>
+  const urlap = document.querySelector<HTMLFormElement>('#ajanlat')!;
+  const $ = <T extends HTMLElement>(s: string) => urlap.querySelector<T>(s)!;
+  const $$ = <T extends HTMLElement>(s: string, hol: ParentNode = urlap) => Array.from(hol.querySelectorAll<T>(s));
+  const penz = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, ' ')} Ft`;
+  const peldak = JSON.parse(document.querySelector('#peldak')!.textContent!) as Record<string, string>;
+  const kedvezmeny = Number(urlap.dataset.kedvezmeny);
+
+  const valasztottTipus = () => $<HTMLInputElement>('input[name="tipus"]:checked') as HTMLInputElement | null;
+  const nevResz = (ertek: string) => ertek.replace(/ \([^()]*\)$/, '');
+
+  // Csak a kiválasztott típus mezői aktívak, így a többi nem kerül bele az üzenetbe.
+  function tipusValtas() {
+    const slug = valasztottTipus()?.dataset.slug;
+    const vanFunkcio = !!slug && slug !== 'segitseg';
+    $('#funkciok-lepes').hidden = !vanFunkcio;
+    $$('[data-szam]').forEach((sz) => { sz.textContent = String(Number(sz.dataset.szam) - (slug === 'segitseg' ? 1 : 0)); });
+    $$('.tipus-funkciok').forEach((blokk) => {
+      const aktiv = blokk.dataset.tipus === slug;
+      blokk.hidden = !aktiv;
+      $$<HTMLInputElement>('input[name]', blokk).forEach((i) => { i.disabled = !aktiv; });
+      // Az összes méret egy rádiócsoport, ezért az aktív típusnál mindig legyen egy kiválasztva.
+      const meretek = $$<HTMLInputElement>('input[name="csomag"]', blokk);
+      if (aktiv && !meretek.some((m) => m.checked)) meretek[0].checked = true;
+    });
+    if (slug) $<HTMLTextAreaElement>('#uzenet').placeholder = peldak[slug];
+    // A gombok és jelölések a választott típus színét kapják.
+    const kartya = valasztottTipus()?.closest<HTMLElement>('.tipus');
+    if (kartya && vanFunkcio) urlap.style.setProperty('--kiemelo', kartya.style.getPropertyValue('--szin'));
+    else urlap.style.removeProperty('--kiemelo');
+    szamol();
+  }
+
+  function szamol() {
+    const tipus = valasztottTipus();
+    const lista = $('#ossz-lista');
+    const ar = $('#ossz-ar');
+    const mezo = $<HTMLInputElement>('#osszeg-mezo');
+    lista.replaceChildren();
+    const sor = (nev: string, osszeg: string) => {
+      const li = document.createElement('li');
+      const n = document.createElement('span'); n.textContent = nev;
+      const o = document.createElement('span'); o.textContent = osszeg;
+      li.append(n, o); lista.append(li);
+    };
+    const latvanySor = () => { if ($<HTMLInputElement>('input[name="latvanyterv"]').checked) sor('Látványterv a főoldalról', 'ingyenes'); };
+    const blokk = tipus && urlap.querySelector<HTMLElement>(`.tipus-funkciok[data-tipus="${tipus.dataset.slug}"]`);
+    if (!tipus || !blokk) {
+      ar.textContent = tipus ? 'Közösen kitaláljuk' : '–';
+      mezo.value = '';
+      sor(tipus ? 'Ingyenes egyeztetés' : 'Válasszon weboldaltípust.', '');
+      latvanySor();
+      return;
+    }
+    const csomag = blokk.querySelector<HTMLInputElement>('input[name="csomag"]:checked')!;
+    const egyoldalas = csomag.value.startsWith('Egyoldalas');
+    $$('[data-egyoldalas]', blokk).forEach((li) => {
+      li.hidden = !egyoldalas;
+      if (!egyoldalas) li.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked = false;
+    });
+    const alap = Number(csomag.dataset.alap);
+    let osszeg = alap;
+    sor(blokk.querySelector('.meretek') ? `${tipus.value}: ${nevResz(csomag.value)}` : tipus.value, penz(alap));
+    let csomagTag = 0;
+    $$<HTMLInputElement>('input[name="funkciok[]"]', blokk).forEach((i) => {
+      const li = i.closest('li')!;
+      const darab = li.querySelector<HTMLElement>('.darab');
+      if (darab) darab.hidden = !i.checked;
+      li.classList.toggle('kivalasztva', i.checked);
+      if (!i.checked) return;
+      const db = darab ? Math.min(50, Math.max(1, Math.floor(Number(darab.querySelector('input')!.value)) || 1)) : 1;
+      const resz = i.dataset.szazalek !== '0' ? Math.round(alap * Number(i.dataset.szazalek) / 100000) * 1000 : Number(i.dataset.ar) * db;
+      if ('csomagtag' in i.dataset) csomagTag++;
+      osszeg += resz;
+      sor(li.querySelector('.nev')!.textContent + (db > 1 ? ` × ${db}` : ''), penz(resz));
+    });
+    if (csomagTag === 3) { osszeg -= kedvezmeny; sor('Együtt olcsóbb', `−${penz(kedvezmeny)}`); }
+    latvanySor();
+    ar.textContent = `${penz(osszeg)}-tól`;
+    mezo.value = `${penz(osszeg)}-tól`;
+  }
+
+  // Lenyíló szövegdobozok: csak akkor mennek el az üzenetben, ha a hozzájuk tartozó jelölés be van pipálva.
+  function lenyilok() {
+    $$<HTMLInputElement>('[data-nyit]').forEach((i) => {
+      const doboz = $(`#${i.dataset.nyit}`);
+      doboz.hidden = !i.checked;
+      doboz.querySelector('textarea')!.disabled = !i.checked;
+    });
+  }
+
+  urlap.addEventListener('change', (e) => {
+    lenyilok();
+    if ((e.target as HTMLInputElement).name === 'tipus') tipusValtas(); else szamol();
+  });
+  urlap.addEventListener('input', (e) => { if ((e.target as HTMLElement).closest('.darab')) szamol(); });
+  urlap.addEventListener('click', (e) => {
+    const gomb = (e.target as HTMLElement).closest<HTMLButtonElement>('button.i');
+    if (!gomb) return;
+    const nyitva = gomb.getAttribute('aria-expanded') === 'true';
+    gomb.setAttribute('aria-expanded', String(!nyitva));
+    document.getElementById(gomb.getAttribute('aria-controls')!)!.hidden = nyitva;
+  });
+
+  urlap.addEventListener('submit', (e) => {
+    // A darabszám a funkció nevével együtt megy el.
+    $$<HTMLInputElement>('input[name="funkciok[]"]:checked').forEach((i) => {
+      const db = i.closest('li')!.querySelector<HTMLInputElement>('.darab input')?.value;
+      i.dataset.eredeti ??= i.value;
+      i.value = i.dataset.eredeti + (Number(db) > 1 ? ` × ${db}` : '');
+    });
+    // GitHub Pages előnézet: nincs PHP, ezért kitöltött e-mail nyílik meg.
+    const cimzett = urlap.dataset.elonezet;
+    if (!cimzett) return;
+    e.preventDefault();
+    const d = new FormData(urlap);
+    const t = (k: string) => String(d.get(k) || '-');
+    const torzs = [
+      `Név: ${t('nev')}`, `Email: ${t('email')}`, `Telefon: ${t('telefon')}`, '',
+      `Típus: ${t('tipus')}`, `Méret: ${t('csomag')}`, 'Funkciók:', ...d.getAll('funkciok[]').map((f) => `- ${f}`),
+      `Kiinduló ár: ${t('osszeg')}`, '',
+      `Hol található meg most: ${t('mostani')}`, `Megvan: ${d.getAll('megvan[]').join(', ') || '-'}`, `Elképzelése az oldalról: ${t('elkepzeles')}`, `Mikorra: ${t('hatarido')}`,
+      `Látványterv: ${d.has('latvanyterv') ? 'igen' : 'nem'}`, `Elképzelése a kinézetről: ${t('latvany_leiras')}`, `Karbantartás: ${d.has('karbantartas') ? 'érdekli' : 'nem'}`, '',
+      t('uzenet'),
+    ].join('\n');
+    location.href = `mailto:${cimzett}?subject=${encodeURIComponent(`Ajánlatkérés: ${t('nev')}`)}&body=${encodeURIComponent(torzs)}`;
+  });
+
+  // A típusoldalról érkezve a típus már ki van választva (?tipus=webshop).
+  const cimParam = new URLSearchParams(location.search);
+  const kert = $$<HTMLInputElement>('input[name="tipus"]').find((i) => i.dataset.slug === cimParam.get('tipus'));
+  if (kert) kert.checked = true;
+  if (cimParam.has('hiba')) document.querySelector<HTMLElement>('#hiba')!.hidden = false;
+  const frissit = () => { lenyilok(); tipusValtas(); };
+  frissit();
+  // A böngésző Vissza gombja visszaállíthatja a mezőket: ilyenkor újraszámolunk.
+  window.addEventListener('pageshow', frissit);
+</script>
+<script type="application/json" id="peldak" is:inline set:html={JSON.stringify(peldaSzoveg)} />
+
+<style>
+  .fej { padding-top: clamp(48px, 8vw, 80px); overflow: clip; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+  [hidden] { display: none !important; }
+  .hiba { border-left: 2px solid var(--borostyan); padding-left: 14px; }
+  .ajanlat { display: grid; gap: 40px; margin-top: 40px; }
+  .ajanlat > * { min-width: 0; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .lepes + .lepes { margin-top: 56px; }
+  legend { font-family: var(--font-cim); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; padding: 0; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .szam { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; background: color-mix(in srgb, var(--kiemelo) 16%, transparent); color: var(--kiemelo); }
+  h2 { font-size: 1.1rem; margin: 32px 0 8px; }
+
+  .tipusok { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .tipus { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .tipus:hover { border-color: color-mix(in srgb, var(--szin) 60%, var(--keret)); }
+  .tipus:has(:checked) { border-color: var(--szin); box-shadow: inset 0 0 0 1px var(--szin); background: color-mix(in srgb, var(--szin) 9%, var(--kartya)); }
+  .tipus:has(:focus-visible), .meret:has(:focus-visible), .valaszto:has(:focus-visible) { outline: 2px solid var(--szoveg); outline-offset: 3px; }
+  .tipus input { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; margin: 0; accent-color: var(--szin); z-index: 1; }
+  .tipus .rajz { display: block; margin: 0 0 6px; }
+  .tipus strong { font-family: var(--font-cim); font-size: 1.15rem; padding-right: 28px; }
+  .leiras { font-size: .92rem; line-height: 1.5; }
+  .tipus .ar { margin-top: auto; padding-top: 6px; font-family: var(--font-cim); font-weight: 600; }
+  .segitseg { justify-content: center; }
+
+  .meretek { display: grid; gap: 10px; margin-top: 18px; }
+  .meret { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; align-items: center; border: 1px solid var(--keret); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+  .meret input { grid-row: span 2; width: 18px; height: 18px; margin: 0; accent-color: var(--kiemelo); }
+  .meret small { grid-column: 2; grid-row: 2; }
+  .meret > span { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; font-family: var(--font-cim); }
+  .meret:has(:checked) { border-color: var(--kiemelo); background: color-mix(in srgb, var(--kiemelo) 7%, transparent); }
+
+  .sorok { list-style: none; margin: 0; padding: 0; }
+  .sor { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; border-bottom: 1px solid var(--keret); }
+  .sor > label:first-child { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 0; cursor: pointer; font-weight: 500; line-height: 1.35; }
+  .sor input[type='checkbox'] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--kiemelo); }
+  .sor > .ar { min-width: 122px; text-align: right; font-family: var(--font-cim); font-size: .97rem; }
+  .sor.kivalasztva .ar { color: var(--kiemelo); }
+  .sor.alap, .sor.alap .ar { color: var(--halvany); }
+  .sor.alap > label { cursor: default; }
+  .sor.alap .ar { font-size: .88rem; }
+  .i, .i-minta { display: inline-grid; place-items: center; font-family: var(--font-mono); font-size: .8rem; font-weight: 600; color: var(--halvany); }
+  .i { width: 44px; height: 44px; margin: 0 -8px; padding: 0; background: none; border: 0; cursor: pointer; position: relative; }
+  .i::before { content: ''; position: absolute; width: 22px; height: 22px; border: 1px solid currentColor; border-radius: 50%; }
+  .i:hover, .i[aria-expanded='true'] { color: var(--kiemelo); }
+  .i-minta { width: 20px; height: 20px; border: 1px solid currentColor; border-radius: 50%; }
+  .mire { grid-column: 1 / -1; margin: 0; padding: 0 0 14px 32px; color: var(--halvany); font-size: .93rem; line-height: 1.5; }
+  .darab { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 0 12px 32px; font-size: .93rem; color: var(--halvany); }
+  .darab input { width: 76px; }
+  /* Szembetűnőbb a „nem kötelező” jelölésnél, de visszafogottabb a funkciók soránál. */
+  .tipp { font-size: .97rem; line-height: 1.5; margin: 4px 0 8px; padding: 2px 0 2px 14px; border-left: 2px solid var(--kiemelo); }
+  .tipp strong { white-space: nowrap; }
+  .tudnivalo { margin: 24px 0 0; border-left: 2px solid var(--borostyan); padding-left: 14px; color: var(--halvany); font-size: .95rem; }
+
+  .mezok { display: flex; flex-direction: column; gap: 20px; }
+  .mezok > label, .ketto label { display: flex; flex-direction: column; gap: 6px; font-size: .97rem; font-weight: 500; }
+  .mezo-cim { display: block; font-size: .97rem; font-weight: 500; margin-bottom: 8px; }
+  small { color: var(--halvany); font-weight: 400; }
+  .mezok small { white-space: nowrap; }
+  .ketto { display: grid; gap: 20px; }
+  .ajanlat input:not([type='checkbox'], [type='radio']), textarea { width: 100%; background: var(--hatter); border: 1px solid var(--keret); border-radius: 8px; color: var(--szoveg); padding: 11px 13px; font: inherit; font-weight: 400; }
+  .ajanlat .darab input { width: 76px; padding: 7px 10px; }
+  .ajanlat input:focus-visible, textarea:focus-visible { border-color: var(--kiemelo); }
+  ::placeholder { color: var(--halvany); opacity: .75; }
+  .cimkek { display: flex; flex-wrap: wrap; gap: 10px; }
+  .valaszto { position: relative; cursor: pointer; }
+  .valaszto input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .valaszto { border-radius: 999px; }
+  .valaszto span { display: block; border: 1px solid var(--keret); border-radius: 999px; padding: 9px 16px; font-size: .95rem; }
+  .valaszto input:checked + span { border-color: var(--kiemelo); background: color-mix(in srgb, var(--kiemelo) 12%, transparent); }
+  .mezok > .jelolo { flex-direction: row; align-items: flex-start; gap: 12px; font-weight: 400; color: var(--halvany); }
+  .jelolo input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--kiemelo); }
+  .sugo { color: var(--halvany); font-size: .93rem; font-weight: 400; line-height: 1.5; }
+  .lenyilo { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; font-size: .97rem; font-weight: 500; }
+  .latvany { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: start; border-color: color-mix(in srgb, var(--kiemelo) 45%, var(--keret)); background: color-mix(in srgb, var(--kiemelo) 6%, var(--kartya)); }
+  .latvany:has(> .latvany-fo :checked) { border-color: var(--kiemelo); box-shadow: inset 0 0 0 1px var(--kiemelo); }
+  .latvany-fo { display: flex; align-items: flex-start; gap: 14px; cursor: pointer; line-height: 1.5; }
+  .latvany-fo input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--kiemelo); }
+  .latvany-fo strong { display: block; font-family: var(--font-cim); font-size: 1.2rem; line-height: 1.3; margin-bottom: 4px; }
+  .latvany .i { margin-top: -8px; }
+  .latvany-mire, .latvany .lenyilo { grid-column: 1 / -1; }
+  .latvany-mire { margin-top: 14px; color: var(--halvany); font-size: .95rem; line-height: 1.55; }
+  .latvany-mire p { margin: 0 0 8px; }
+  .latvany-mire strong { color: var(--szoveg); }
+  .mezok .gomb { align-self: flex-start; }
+  .apro { font-size: .88rem; margin: 0; }
+  .ajanlat .rejtett { position: absolute; left: -9999px; }
+
+  .osszesito ul { list-style: none; padding: 0; margin: 16px 0; }
+  .osszesito :global(li) { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--keret); font-size: .93rem; line-height: 1.4; }
+  .osszesito :global(li span:last-child) { white-space: nowrap; }
+  .ossz-fej { display: flex; flex-direction: column; }
+  .ossz-fej strong { font-family: var(--font-cim); font-size: 1.6rem; line-height: 1.2; }
+
+  @media (min-width: 640px) { .ketto { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) {
+    .ajanlat { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+    .osszesito { position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; }
+  }
+  /* Mobilon az összeg végig látszik a képernyő alján. */
+  @media (max-width: 979px) {
+    :global(html) { scroll-padding-bottom: 80px; }
+    .osszesito { display: contents; }
+    .osszesito > ul, .osszesito > p { display: none; }
+    .ossz-fej { position: sticky; bottom: 0; z-index: 20; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; margin: 0 -20px; padding: 12px 20px; background: var(--kartya); border-top: 1px solid var(--keret); }
+    .ossz-fej strong { font-size: 1.2rem; }
+  }
+  @media (max-width: 480px) {
+    .tipusok { grid-template-columns: 1fr; }
+    .tipus .rajz { display: none; }
+    .sor > .ar { min-width: 0; max-width: 108px; font-size: .9rem; }
+  }
+</style>
