@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import Fejlec from '../components/Fejlec.astro';
 import Lablec from '../components/Lablec.astro';
+import Suti from '../components/Suti.astro';
+import { meres, meresBe } from '../adatok';
 import { u } from '../url';
 
 interface Props {
@@ -28,6 +30,7 @@ const tesztKornyezet = import.meta.env.ELES !== '1';
     <meta name="description" content={leiras} />
     <link rel="canonical" href={canonical} />
     {(noindex || tesztKornyezet) && <meta name="robots" content="noindex, nofollow" />}
+    {meres.searchConsole && <meta name="google-site-verification" content={meres.searchConsole} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={cim} />
     <meta property="og:description" content={leiras} />
@@ -40,6 +43,7 @@ const tesztKornyezet = import.meta.env.ELES !== '1';
   </head>
   <body style={szinStilus}>
     <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
+    {meresBe && <Suti ga4={meres.ga4} />}
     <Fejlec />
     <main id="tartalom">
       <slot />
