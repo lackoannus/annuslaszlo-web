@@ -3,7 +3,7 @@ export const adatok = {
   nev: 'Annus László',
   marka: 'annuslaszlo-web',
   // KITÖLTENDŐ: Nethelyen létrehozott postafiók
-  email: 'hello@annuslaszlo-web.hu',
+  email: 'info@annuslaszlo-web.hu',
   // KITÖLTENDŐ: telefonszám, pl. '+36 30 123 4567'. Üresen nem jelenik meg.
   telefon: '',
   varos: 'Szolnok',

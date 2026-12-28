@@ -3,7 +3,7 @@
 // A címzett itt állítható. Feladónak a saját domain címét kell használni, különben a levél spambe kerülhet.
 declare(strict_types=1);
 
-const CIMZETT = 'hello@annuslaszlo-web.hu'; // KITÖLTENDŐ: a valós postafiók
+const CIMZETT = 'info@annuslaszlo-web.hu';
 const FELADO  = 'urlap@annuslaszlo-web.hu';
 
 function vissza(string $hova): never {
