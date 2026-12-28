@@ -19,6 +19,16 @@ export interface Tipus {
   gyik: { k: string; v: string }[];
 }
 
+// Amit az ügyfél maga kezel, fejlesztő nélkül. A bemutatkozó és a katalógus típusnál is kérhető.
+const onalloanKezelheto: Felar[] = [
+  { nev: 'Ünnepi nyitvatartás', mire: 'Előre beírja az ünnepnapokat, az értesítő sáv pedig magától megjelenik és eltűnik.', ar: '25 000 Ft-tól' },
+  { nev: 'Cserélhető nyitóképek', mire: 'A főoldal nagy képeit Ön cseréli, bővíti és rendezi sorba, például akciókhoz.', ar: '20 000 Ft-tól' },
+  { nev: 'Munkatárskártyák', mire: 'Fotó, beosztás, telefonszám. Ha változik a csapat, Ön is át tudja írni.', ar: '20 000 Ft-tól' },
+  { nev: 'Önállóan kezelhető csomag', mire: 'Az előző három együtt: ünnepi nyitvatartás, nyitóképek, munkatárskártyák.', ar: '55 000 Ft-tól' },
+  { nev: 'Google-értékelések automatikusan', mire: 'Az aktuális Google-pontszáma és az értékelések száma magától frissül az oldalon.', ar: '20 000 Ft-tól' },
+  { nev: '„Most nyitva” jelzés', mire: 'A látogató rögtön látja, hogy éppen nyitva van-e.', ar: '10 000 Ft-tól' },
+];
+
 export const tipusok: Tipus[] = [
   {
     slug: 'bemutatkozo',
@@ -57,6 +67,7 @@ export const tipusok: Tipus[] = [
       { nev: 'Hirdetések mérése', mire: 'Ha Facebookon vagy Google-ben hirdet: látja, hány érdeklődőt hozott a hirdetés.', ar: '15 000 Ft-tól' },
       { nev: 'Szövegírás', mire: 'Ha nincs kész szövege, megírom, Ön átnézi és jóváhagyja.', ar: '5 000 Ft-tól/aloldal' },
       { nev: 'Plusz nyelv', mire: 'Például angol változat külföldi ügyfeleknek.', ar: 'az alapár 30–40%-a' },
+      ...onalloanKezelheto,
     ],
     gyik: [
       { k: 'Melyik csomag kell nekem?', v: 'Ha egy szolgáltatást vagy projektet mutat be, általában elég az egyoldalas. Ha több szolgáltatása van, és mindegyikről érdemes külön írni, a céges vagy a bővített a jobb. Az első egyeztetésen közösen eldöntjük.' },
@@ -92,6 +103,7 @@ export const tipusok: Tipus[] = [
       { nev: 'Kedvencek', mire: 'A látogató elmenti, ami tetszik neki.', ar: '30 000 Ft-tól' },
       { nev: 'PDF adatlap', mire: 'Minden tételhez letölthető, nyomtatható adatlap.', ar: '30 000 Ft-tól' },
       { nev: 'Google Cégprofil beállítása', mire: 'Ettől jelenik meg a cége a Google Térképen (a katalógus csomagban nincs benne).', ar: '15 000 Ft-tól' },
+      ...onalloanKezelheto,
     ],
     gyik: [
       { k: 'Mi történik, ha több mint 100 tételem van?', v: 'Ez sem gond, csak a felvitel több munka. Ha a tételek egy másik rendszerben már megvannak, automatikus importtal is megoldható.' },
