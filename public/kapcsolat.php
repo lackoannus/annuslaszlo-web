@@ -1,10 +1,11 @@
 <?php
 // Kapcsolati űrlap feldolgozása a Nethely tárhelyen (PHP mail()).
-// A címzett itt állítható. Feladónak a saját domain címét kell használni, különben a levél spambe kerülhet.
+// A feladónak LÉTEZŐ nethelyes postafióknak vagy aliasnak kell lennie, különben a Nethely eldobja a levelet:
+// https://www.nethely.hu/tudasbazis/php-mail
 declare(strict_types=1);
 
 const CIMZETT = 'info@annuslaszlo-web.hu';
-const FELADO  = 'urlap@annuslaszlo-web.hu';
+const FELADO  = CIMZETT;
 
 function vissza(string $hova): never {
     header('Location: ' . $hova, true, 303);

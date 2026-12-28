@@ -17,11 +17,11 @@ kepek:
   - src: /munkak/byd-modelloldal.webp
     oldal: /modell/byd-seal/
     felirat: Modelloldal a fő adatokkal, képekkel és tesztvezetés-kéréssel
+# KITÖLTENDŐ: 1–2 mondat, mit kért az ügyfél
 ---
 
 ## A feladat
 
-<!-- KITÖLTENDŐ: 1–2 mondat, mit kért az ügyfél -->
 Egy autószalonnak kellett áttekinthető, mobilon is jól használható weboldal, ahol a látogató gyorsan megtalálja a modelleket és az elérhetőséget.
 
 ## A megoldás

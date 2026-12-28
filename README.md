@@ -30,13 +30,12 @@ Annus László portfólió weboldala. Astro, statikus oldal, Nethely tárhelyen.
 
 **Most:** main ágra kerül valami → GitHub Pages előnézet: https://lackoannus.github.io/annuslaszlo-web/ (noindex, az űrlap helyett email látszik, mert ott nincs PHP).
 
-**Később (Nethely):**
+**Élő oldal (Nethely, https://annuslaszlo-web.hu):**
 
-- Actions → Feltöltés → Run workflow → `teszt`: felteszi a **teszt** aldomainre. A teszt oldal `noindex`, a Google nem indexeli.
-- **Élesítés:** Actions → Feltöltés → Run workflow → `eles`. Csak Lacko jóváhagyásával.
-
-Kell hozzá GitHubon (Settings → Secrets and variables → Actions):
-`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `TESZT_MAPPA` (pl. `/teszt.annuslaszlo-web.hu/`), `ELES_MAPPA`.
+- Actions → Feltöltés az élő oldalra → Run workflow. Csak kézzel indul, csak Lacko jóváhagyásával.
+- Titkok (Settings → Secrets and variables → Actions): `FTP_HOST`, `FTP_USER`, `FTP_PASS`.
+- Az FTP felhasználó csak a tárhely `/portfolio` mappáját látja, ezért a webshophoz nem fér hozzá.
+- Az űrlap feladója létező nethelyes postafiók legyen (`info@`), különben a Nethely eldobja a levelet.
 
 ## Munkák képei az élő oldalakról
 
