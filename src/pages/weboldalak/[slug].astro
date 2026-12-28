@@ -112,7 +112,7 @@ const masik = tipusok.filter((x) => x.slug !== t.slug);
         <details><summary>{g.k}</summary><p class="halvany">{g.v}</p></details>
       ))}
       <div class="cta">
-        <a class="gomb gomb-fo" href={u('/kapcsolat')}>Ajánlatot kérek</a>
+        <a class="gomb gomb-fo" href={u(`/ajanlatkeres/?tipus=${t.slug}`)}>Ajánlatot kérek</a>
       </div>
     </div>
   </section>
