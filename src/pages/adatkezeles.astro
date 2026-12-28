@@ -1,13 +1,13 @@
 ---
 import Szoveg from '../layouts/Szoveg.astro';
-import { adatok } from '../adatok';
+import { adatok, telefonLink } from '../adatok';
 ---
 <!-- ELLENŐRIZENDŐ: alap tájékoztató a kapcsolati űrlaphoz. Élesítés előtt nézesse át, vagy vesse össze egy hivatalos mintával. -->
 <Szoveg cim="Adatkezelési tájékoztató" leiras="Hogyan kezelem a kapcsolati űrlapon megadott adatokat.">
   <p>Ez a tájékoztató arról szól, hogyan kezelem az oldalon megadott személyes adatokat.</p>
 
   <h2>Adatkezelő</h2>
-  <p>{adatok.nev}, email: <a href={`mailto:${adatok.email}`}>{adatok.email}</a></p>
+  <p>{adatok.nev}, email: <a href={`mailto:${adatok.email}`}>{adatok.email}</a>{adatok.telefon && <>, telefon: <a href={telefonLink()}>{adatok.telefon}</a></>}</p>
 
   <h2>Milyen adatot kezelek és miért?</h2>
   <table>

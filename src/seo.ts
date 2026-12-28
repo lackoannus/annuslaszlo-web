@@ -10,7 +10,7 @@ export const alapSchema = () => ({
   name: `${adatok.nev} – weboldalkészítés`,
   url: site(),
   email: adatok.email,
-  ...(adatok.telefon ? { telephone: adatok.telefon } : {}),
+  ...(adatok.telefon ? { telephone: adatok.telefonNemzetkozi } : {}),
   founder: { '@type': 'Person', name: adatok.nev },
   areaServed: [{ '@type': 'City', name: adatok.varos }, { '@type': 'Country', name: 'Magyarország' }],
   knowsLanguage: 'hu',
