@@ -2,7 +2,7 @@
 export const adatok = {
   nev: 'Annus László',
   marka: 'annuslaszlo-web',
-  // KITÖLTENDŐ: Nethelyen létrehozott postafiók
+  // Nethelyen létrehozott postafiók. Az űrlap címzettje és feladója: public/kapcsolat.php
   email: 'info@annuslaszlo-web.hu',
   // KITÖLTENDŐ: telefonszám, pl. '+36 30 123 4567'. Üresen nem jelenik meg.
   telefon: '',

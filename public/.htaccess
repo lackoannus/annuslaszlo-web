@@ -2,11 +2,21 @@
 ErrorDocument 404 /404.html
 Options -Indexes
 
+# A feltöltő saját listája ne legyen nyilvános.
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
+
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
-  <FilesMatch "\.(css|js|woff2|svg|png|jpg|webp|avif)$">
+  # A képek neve frissítéskor nem változik, ezért csak 1 napig tárolja őket a böngésző.
+  <FilesMatch "\.(svg|png|jpg|webp|avif)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # A css/js neve minden változáskor új, ezért maradhat 1 évig.
+  <FilesMatch "\.(css|js|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>

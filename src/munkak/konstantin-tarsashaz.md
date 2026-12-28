@@ -14,11 +14,11 @@ kepek:
     oldal: /index.html
     hely: "#lakasok"
     felirat: Lakáslista állapottal (szabad, foglalt, eladva) és érdeklődés gombbal
+# KITÖLTENDŐ: 1–2 mondat, mit kért az ügyfél
 ---
 
 ## A feladat
 
-<!-- KITÖLTENDŐ: 1–2 mondat, mit kért az ügyfél -->
 Egy társasháznak kellett egyszerű oldal, ahol a fontos információk egy helyen elérhetők.
 
 ## A megoldás
