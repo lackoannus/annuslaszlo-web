@@ -21,7 +21,7 @@ const csoportok = tipusok
     <div class="kontener">
       <span class="cimke">Munkáim</span>
       <h1>Elkészült weboldalaim típusonként</h1>
-      <p class="bevezeto">Típusonként mutatom meg, milyen oldalakat készítettem. Minden munkánál jelzem, hogy az oldal már élő, vagy az ügyfél a végleges tartalom után indítja.</p>
+      <p class="bevezeto">Típusonként mutatom meg, milyen oldalakat készítettem. Minden munkánál jelzem, hogy az oldal már élő, indulásra vár, vagy még készül.</p>
       <nav class="ugro" aria-label="Ugrás típusra">
         {csoportok.map(({ t }) => <a href={`#${t.slug}`} style={`--szin:${tipusSzin(t.slug)}`}>{t.cim}</a>)}
       </nav>

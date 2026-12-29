@@ -1,4 +1,4 @@
-// Weboldal típusok. Az árak Lacko árlistájából (funkcio-arlista-2026.pdf), alanyi adómentesként.
+// Weboldal típusok. Az árak Lacko árlistájából (funkcio-arlista-2026.pdf).
 // Új típus = új elem ebben a listában; az aloldal magától elkészül.
 
 export interface Csomag { nev: string; leiras: string; ar: string }

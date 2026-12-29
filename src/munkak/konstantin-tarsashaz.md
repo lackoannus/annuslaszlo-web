@@ -1,9 +1,9 @@
 ---
 cim: Konstantin társasház
 iparag: Társasház
-allapot: elott
+allapot: fejlesztes
 technika: [HTML, CSS, JavaScript]
-rovid: Társasház bemutató és információs oldala.
+rovid: Új építésű szolnoki társasház oldala lakáslistával.
 sorrend: 99 # egyelőre a lista végén: az oldal még nincs kész (Lacko, 2026-12-11)
 tipus: bemutatkozo
 forras: tarsashaz-web
@@ -19,8 +19,8 @@ kepek:
 
 ## A feladat
 
-Egy társasháznak kellett egyszerű oldal, ahol a fontos információk egy helyen elérhetők.
+Egy új építésű társasháznak kell oldal, ahol az érdeklődő megnézheti a lakásokat, látja, melyik szabad, és kapcsolatba léphet az értékesítővel.
 
 ## A megoldás
 
-Kézzel kódolt, gyors betöltésű oldal, keretrendszer nélkül.
+Kézzel kódolt, gyors betöltésű oldal lesz, keretrendszer nélkül.

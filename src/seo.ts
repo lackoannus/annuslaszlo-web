@@ -10,9 +10,10 @@ export const alapSchema = () => ({
   name: `${adatok.nev} – weboldalkészítés`,
   url: site(),
   email: adatok.email,
-  ...(adatok.telefon ? { telephone: adatok.telefon } : {}),
+  ...(adatok.telefon ? { telephone: adatok.telefonLink } : {}),
+  address: { '@type': 'PostalAddress', addressLocality: adatok.varos, addressCountry: 'HU' },
   founder: { '@type': 'Person', name: adatok.nev },
-  areaServed: [{ '@type': 'City', name: adatok.varos }, { '@type': 'Country', name: 'Magyarország' }],
+  areaServed: [{ '@type': 'City', name: adatok.varos }, { '@type': 'AdministrativeArea', name: 'Jász-Nagykun-Szolnok vármegye' }, { '@type': 'Country', name: 'Magyarország' }],
   knowsLanguage: 'hu',
   serviceType: ['Weboldalkészítés', 'Webshop készítés', 'Katalógus oldal készítés', 'Időpontfoglaló oldal készítés'],
 });

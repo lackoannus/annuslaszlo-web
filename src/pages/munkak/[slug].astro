@@ -27,6 +27,9 @@ const tipus = tipusBySlug(f.tipus);
       {f.allapot === 'elott' && (
         <p class="megjegyzes">Az oldal a részemről elkészült. Az ügyfél a végleges tartalom után indítja.{f.link ? ' Addig a tesztoldalon nézheti meg.' : ' Addig képernyőképen mutatom be.'}</p>
       )}
+      {f.allapot === 'fejlesztes' && (
+        <p class="megjegyzes">Ezen az oldalon még dolgozom. A képek a jelenlegi állapotot mutatják.</p>
+      )}
       {f.allapot === 'demo' && (
         <p class="megjegyzes">Bemutató oldal: működő funkciókkal mutatja meg, hogyan néz ki és hogyan működik egy ilyen weboldal.</p>
       )}
