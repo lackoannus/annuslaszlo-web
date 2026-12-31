@@ -7,8 +7,7 @@ import { adatok } from '../adatok';
   <p>Ez a tájékoztató arról szól, hogyan kezelem az oldalon megadott személyes adatokat.</p>
 
   <h2>Adatkezelő</h2>
-  {/* KITÖLTENDŐ: cím, ugyanaz, mint az impresszumban */}
-  <p>{adatok.nev}, email: <a href={`mailto:${adatok.email}`}>{adatok.email}</a>, telefon: <a href={`tel:${adatok.telefonLink}`}>{adatok.telefon}</a></p>
+  <p>{adatok.nev}, {adatok.cim}, email: <a href={`mailto:${adatok.email}`}>{adatok.email}</a>, telefon: <a href={`tel:${adatok.telefonLink}`}>{adatok.telefon}</a></p>
 
   <h2>Milyen adatot kezelek és miért?</h2>
   <table>
@@ -29,5 +28,5 @@ import { adatok } from '../adatok';
   <h2>Az Ön jogai</h2>
   <p>Kérheti az adatai megismerését, helyesbítését, törlését vagy kezelésük korlátozását, és azt is, hogy géppel olvasható formában kiadjam őket (adathordozhatóság). Ha valamihez a hozzájárulását adta, bármikor visszavonhatja. Írjon a fenti email címre, legkésőbb egy hónapon belül válaszolok.</p>
   <p>Panasz esetén a Nemzeti Adatvédelmi és Információszabadság Hatósághoz fordulhat (1055 Budapest, Falk Miksa utca 9–11., +36 1 391 1400, <a href="https://naih.hu" rel="noopener">naih.hu</a>), vagy bírósághoz is mehet.</p>
-  <p>Hatályos: 2026. december 29-től.</p>
+  <p>Hatályos: 2026. december 31-től.</p>
 </Szoveg>

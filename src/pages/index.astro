@@ -22,7 +22,7 @@ const gyik = [
   { k: 'Mennyi idő alatt készül el egy weboldal?', v: 'Egy egyszerű oldal általában 1–2 hét, ha a szövegek és a képek rendelkezésre állnak. Nagyobb munkánál az ajánlatban szerepel a pontos idő.' },
   { k: 'Ki írja a szövegeket?', v: 'Ön adja az alapot, én segítek formába önteni, hogy érthető és jól olvasható legyen.' },
   { k: 'Kell domain és tárhely?', v: 'Igen. Segítek kiválasztani. A domain mindig az Ön nevére kerül, így az oldal az Öné marad.' },
-  { k: 'Láthatom előre, hogyan fog kinézni?', v: 'Igen. Egy rövid kérdőív alapján ingyen elkészítem a főoldala látványtervét. Ez nem kötelez semmire, csak utána dönt.' },
+  { k: 'Láthatom előre, hogyan fog kinézni?', v: 'Igen. Egy rövid kérdőív alapján ingyen elkészítem egy választott oldal látványtervét, a főoldalt ajánlom. Vállalkozásonként egy terv jár, egy javítási körrel. Nem kötelez semmire, csak utána dönt.' },
   { k: 'Mi történik átadás után?', v: `Kérhet havidíjas karbantartást ${karbKiinduloAr}, hűségidő nélkül, vagy alkalmanként, óradíjban is fordulhat hozzám.` },
   { k: 'Csak Szolnokon vállal munkát?', v: 'Nem, az ország bármely részéről megkereshet, telefonon és online mindent át tudunk beszélni. Ha Szolnokon vagy a környékén van, személyesen is találkozhatunk.' },
   { k: 'Hogyan fizetek?', v: '50% előleg a munka elején, 50% átadáskor. Webshopnál három részletben.' },
@@ -37,7 +37,7 @@ const gyik = [
     <div class="kontener hero-racs">
       <div>
       <span class="cimke">Weboldalkészítés vállalkozásoknak</span>
-      <h1>Weboldalkészítés,<br /><span class="szivarvany-szoveg">ami ügyfelet hoz.</span></h1>
+      <h1>Weboldal,<br /><span class="szivarvany-szoveg">amin megtalálják és elérik Önt.</span></h1>
       <p class="bevezeto">Modern, gyors és mobilbarát weboldalt készítek kis- és középvállalkozásoknak. Személyesen, egy kézből, előre rögzített áron.</p>
       <div class="gombok">
         <a class="gomb gomb-fo" href={u('/ajanlatkeres')}>Ajánlatot kérek</a>
@@ -73,7 +73,7 @@ const gyik = [
     <div class="kontener">
       <span class="cimke">Munkáim</span>
       <h2>Példák a munkáimból, weboldaltípusonként</h2>
-      <p class="bevezeto">Így néz ki egy-egy típus élesben. A többi munkát típusonként a Munkáim oldalon találja.</p>
+      <p class="bevezeto">Így néz ki egy-egy típus. A többi munkát típusonként a Munkáim oldalon találja.</p>
       <MunkaRacs lista={valogatas} tipusCimke />
       <p class="tovabb-link"><a href={u('/munkaim')}>Minden munkám típusonként →</a></p>
     </div>

@@ -6,9 +6,10 @@ import { adatok } from '../adatok';
   <h2>Az oldal üzemeltetője</h2>
   <table>
     <tr><td>Név</td><td>{adatok.nev}</td></tr>
+    <tr><td>Cím</td><td>{adatok.cim}</td></tr>
     <tr><td>Email</td><td><a href={`mailto:${adatok.email}`}>{adatok.email}</a></td></tr>
     {adatok.telefon && <tr><td>Telefon</td><td><a href={`tel:${adatok.telefonLink}`}>{adatok.telefon}</a></td></tr>}
-    {/* KITÖLTENDŐ: cím (lakcím, vagy a vállalkozás indulása után a székhely). KITÖLTENDŐ az egyéni vállalkozás indulása után: székhely, nyilvántartási szám, adószám */}
+    {/* KITÖLTENDŐ az egyéni vállalkozás indulása után: székhely, nyilvántartási szám, adószám */}
   </table>
   <h2>Tárhelyszolgáltató</h2>
   <table>

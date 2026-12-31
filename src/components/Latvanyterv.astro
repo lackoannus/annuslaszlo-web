@@ -1,5 +1,5 @@
 ---
-// Ingyenes látványterv ajánlat (a főoldalé). Lacko döntése: kötelezettség nélkül, rövid kérdőív után.
+// Ingyenes látványterv ajánlat (egy választott oldalé, a főoldal ajánlott). Lacko döntése: kötelezettség nélkül, rövid kérdőív után.
 import { u } from '../url';
 ---
 <aside class="latvany kartya">
@@ -21,7 +21,8 @@ import { u } from '../url';
   <div>
     <span class="cimke">Ingyenes, nem kötelez semmire</span>
     <h3>Nézze meg, hogyan nézne ki a weboldala, mielőtt döntene</h3>
-    <p class="halvany">Nehéz elképzelni egy weboldalt, amíg nem látja. Egy rövid kérdőív alapján elkészítem a főoldala látványtervét. Megnézi, és csak utána dönt. Ha nem tetszik, nem tartozik semmivel.</p>
+    <p class="halvany">Nehéz elképzelni egy weboldalt, amíg nem látja. Egy rövid kérdőív alapján elkészítem egy választott oldal látványtervét, a főoldalt ajánlom. Megnézi, és csak utána dönt. Ha nem tetszik, nem tartozik semmivel.</p>
+    <p class="halvany feltetel">Vállalkozásonként egy terv, egy javítási körrel. Ez a kinézet terve, nem működő weboldal.</p>
     <a class="gomb gomb-fo" href={u('/kapcsolat')}>Ingyenes látványtervet kérek</a>
   </div>
 </aside>
@@ -34,5 +35,6 @@ import { u } from '../url';
   .rajz svg { width: 100%; height: auto; }
   h3 { font-size: 1.4rem; }
   p { max-width: 640px; }
+  .feltetel { font-size: 0.9rem; }
   @media (max-width: 760px) { .latvany { grid-template-columns: 1fr; gap: 20px; } .rajz { max-width: 220px; } }
 </style>
