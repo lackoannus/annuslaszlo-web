@@ -18,7 +18,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // Robotcsapda: ezt a mezőt ember nem látja és nem tölti ki.
 if (!empty($_POST['weboldal'])) {
-    vissza('/koszonjuk');
+    vissza('/koszonjuk/');
 }
 
 $tisztit = static fn(string $kulcs, int $max): string =>
@@ -70,4 +70,4 @@ $fejlecek = implode("\r\n", [
 ]);
 
 $ok = mail(CIMZETT, $targy, $torzs, $fejlecek, '-f' . FELADO);
-vissza($ok ? '/koszonjuk' : $hibaCim);
+vissza($ok ? '/koszonjuk/' : $hibaCim);
