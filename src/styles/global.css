@@ -88,7 +88,7 @@ p { margin: 0 0 1em; }
   white-space: nowrap;
 }
 .allapot-elo { color: var(--kiemelo); }
-.allapot-elott { color: var(--borostyan); }
+.allapot-elott, .allapot-fejlesztes { color: var(--borostyan); }
 .allapot-demo { color: var(--halvany); }
 
 :focus-visible { outline: 2px solid var(--kiemelo); outline-offset: 3px; }

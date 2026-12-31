@@ -1,4 +1,4 @@
-// Weboldal típusok. Az árak Lacko árlistájából (funkcio-arlista-2026.pdf), alanyi adómentesként.
+// Weboldal típusok. Az árak Lacko árlistájából (funkcio-arlista-2026.pdf).
 // Új típus = új elem ebben a listában; az aloldal magától elkészül.
 
 export interface Csomag { nev: string; leiras: string; ar: string }
@@ -87,7 +87,7 @@ export const tipusok: Tipus[] = [
       'Ajánlatkérő űrlap az adatlapon, a tétel nevével kitöltve',
       'Kezelőfelület, ahol Ön viszi fel az új tételeket',
       'Legfeljebb 100 tétel felvitele vagy importja',
-      'Minden, ami a bemutatkozó oldalban benne van',
+      'Minden, ami a bemutatkozó oldalban benne van, a Google Cégprofil beállításával együtt',
     ],
     csomagok: [{ nev: 'Katalógus', leiras: 'Legfeljebb 100 tétel, 10+ aloldal', ar: '549 000 Ft-tól' }],
     felarak: [
@@ -102,7 +102,6 @@ export const tipusok: Tipus[] = [
       { nev: 'Összehasonlítás', mire: '2–3 tétel adatai egymás mellett.', ar: '40 000 Ft-tól' },
       { nev: 'Kedvencek', mire: 'A látogató elmenti, ami tetszik neki.', ar: '30 000 Ft-tól' },
       { nev: 'PDF adatlap', mire: 'Minden tételhez letölthető, nyomtatható adatlap.', ar: '30 000 Ft-tól' },
-      { nev: 'Google Cégprofil beállítása', mire: 'Ettől jelenik meg a cége a Google Térképen (a katalógus csomagban nincs benne).', ar: '15 000 Ft-tól' },
       ...onalloanKezelheto,
     ],
     gyik: [
@@ -221,7 +220,7 @@ export const kiegeszitok = [
   { nev: 'Árlista táblázat', ar: '10 000 Ft-tól' },
   { nev: 'Hírek / Aktuális rovat', ar: '20 000 Ft-tól' },
   { nev: 'Időpontkérő űrlap (nem valós idejű)', ar: '15 000 Ft-tól' },
-  { nev: 'Google Cégprofil beállítása (bemutatkozó és időpontfoglaló oldalnál benne van)', ar: '15 000 Ft-tól' },
+  { nev: 'Google Cégprofil beállítása (bemutatkozó, katalógus és időpontfoglaló oldalnál benne van)', ar: '15 000 Ft-tól' },
   { nev: 'Hírlevél-feliratkozás', ar: '15 000 Ft-tól' },
   { nev: 'Plusz nyelv', ar: 'az alapár 30–40%-a' },
 ];

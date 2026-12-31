@@ -37,7 +37,7 @@ $lista = static function (string $kulcs, int $db): array {
 $egysoros = static fn(string $kulcs, int $max): string => str_replace("\n", ' ', $tisztit($kulcs, $max));
 $tipus    = $egysoros('tipus', 100);
 $ajanlat  = $tipus !== '';
-$hibaCim  = $ajanlat ? '/ajanlatkeres/?hiba=1' : '/#kapcsolat';
+$hibaCim  = $ajanlat ? '/ajanlatkeres/?hiba=1' : '/kapcsolat/?hiba=1';
 
 $elfogadta = ($_POST['adatkezeles'] ?? '') === '1';
 

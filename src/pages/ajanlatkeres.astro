@@ -151,24 +151,24 @@ const penz = (n: number) => `${n.toLocaleString('hu-HU').replace(/\s/g, ' ')} Ft
               <div class="kartya latvany">
                 <label class="latvany-fo">
                   <input type="checkbox" name="latvanyterv" value="1" data-nyit="latvany-doboz" aria-controls="latvany-doboz" />
-                  <span><strong>Kérem az ingyenes látványtervet a főoldalról</strong>
-                  <span class="halvany">Megnézheti, hogyan nézne ki az oldala, mielőtt döntene. Nem kötelez semmire.</span></span>
+                  <span><strong>Kérem egy oldal ingyenes látványtervét</strong>
+                  <span class="halvany">Megnézheti, hogyan nézne ki, mielőtt döntene. A főoldalt ajánlom. Nem kötelez semmire.</span></span>
                 </label>
                 <button type="button" class="i" aria-expanded="false" aria-controls="latvany-mire" aria-label="Mit jelent az ingyenes látványterv, és hogyan működik?">i</button>
                 <div class="latvany-mire" id="latvany-mire" hidden>
-                  <p><strong>Mi ez?</strong> Egy terv arról, hogyan nézne ki a főoldala: színek, elrendezés, képek és szövegek helye. Ez még nem működő weboldal.</p>
+                  <p><strong>Mi ez?</strong> Egy terv arról, hogyan nézne ki egy választott oldal, általában a főoldal: színek, elrendezés, képek és szövegek helye. Ez még nem működő weboldal.</p>
                   <p><strong>Hogyan működik?</strong> Az itt megadott adatok alapján készítem el, és válasz e-mailben küldöm el Önnek.</p>
                   <p><strong>Mi van, ha kevés az adat?</strong> Akkor választhat: kap egy általánosabb tervet, vagy ír még néhány részletet, és azok alapján készítek egyet kifejezetten Önnek.</p>
-                  <p><strong>Mibe kerül?</strong> A főoldal terve ingyenes. Ha nem tetszik, nem tartozik semmivel. A többi oldal terve a megrendelés után készül el.</p>
+                  <p><strong>Mibe kerül?</strong> Vállalkozásonként egy oldal terve ingyenes, egy javítási körrel. Ha nem tetszik, nem tartozik semmivel. A többi oldal terve a megrendelés után készül el.</p>
                 </div>
                 <label class="lenyilo" id="latvany-doboz" hidden><span>Hogyan nézzen ki az oldal? <small>(nem kötelező)</small></span>
-                  <span class="sugo">Írjon le bármit, ami eszébe jut: színek, hangulat, képek, minta oldal linkje. Minél többet tudok, annál közelebb lesz a terv a végeredményhez. Amit feljebb már leírt, azt nem kell megismételnie.</span>
+                  <span class="sugo">Írjon le bármit, ami eszébe jut: színek, hangulat, képek, minta oldal linkje. Ha nem a főoldal tervét kéri, írja meg, melyik oldalét. Minél többet tudok, annál közelebb lesz a terv a végeredményhez. Amit feljebb már leírt, azt nem kell megismételnie.</span>
                   <textarea name="latvany_leiras" rows="4" maxlength="3000" placeholder="Például: világos, letisztult oldal, zöld és fehér színekkel, felül egy nagy képpel a műhelyről." disabled></textarea>
                 </label>
               </div>
               <label class="jelolo">
                 <input type="checkbox" name="adatkezeles" value="1" required />
-                <span>Elolvastam és elfogadom az <a href={u('/adatkezeles')} target="_blank">adatkezelési tájékoztatót</a>.</span>
+                <span>Megismertem az <a href={u('/adatkezeles')} target="_blank">adatkezelési tájékoztatót</a>.</span>
               </label>
               <button class="gomb gomb-fo" type="submit">Elküldöm az ajánlatkérést</button>
               <p class="halvany apro">{adatok.valaszido} válaszolok.{pagesElonezet && ' Ezen az előnézeti oldalon a gomb a levelezőprogramját nyitja meg, kitöltve.'}</p>
@@ -182,7 +182,7 @@ const penz = (n: number) => `${n.toLocaleString('hu-HU').replace(/\s/g, ' ')} Ft
             <strong id="ossz-ar" aria-live="polite">–</strong>
           </div>
           <ul id="ossz-lista"><li class="halvany">Válasszon weboldaltípust.</li></ul>
-          <p class="halvany apro">Ez tájékoztató összeg. A pontos, fix árat egyeztetés után írásban kapja meg. Alanyi adómentes vagyok, az árakra nem jön ÁFA.</p>
+          <p class="halvany apro">Ez tájékoztató összeg. A pontos, fix árat egyeztetés után írásban kapja meg.</p>
         </aside>
       </form>
     </div>
@@ -234,7 +234,7 @@ const penz = (n: number) => `${n.toLocaleString('hu-HU').replace(/\s/g, ' ')} Ft
       const o = document.createElement('span'); o.textContent = osszeg;
       li.append(n, o); lista.append(li);
     };
-    const latvanySor = () => { if ($<HTMLInputElement>('input[name="latvanyterv"]').checked) sor('Látványterv a főoldalról', 'ingyenes'); };
+    const latvanySor = () => { if ($<HTMLInputElement>('input[name="latvanyterv"]').checked) sor('Egy oldal látványterve', 'ingyenes'); };
     const blokk = tipus && urlap.querySelector<HTMLElement>(`.tipus-funkciok[data-tipus="${tipus.dataset.slug}"]`);
     if (!tipus || !blokk) {
       ar.textContent = tipus ? 'Közösen kitaláljuk' : '–';

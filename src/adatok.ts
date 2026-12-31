@@ -4,8 +4,12 @@ export const adatok = {
   marka: 'annuslaszlo-web',
   // Nethelyen létrehozott postafiók. Az űrlap címzettje és feladója: public/kapcsolat.php
   email: 'info@annuslaszlo-web.hu',
-  // KITÖLTENDŐ: telefonszám, pl. '+36 30 123 4567'. Üresen nem jelenik meg.
-  telefon: '',
+  // Ahogy az oldalon látszik. Üresen nem jelenik meg.
+  telefon: '06 70 949 1206',
+  // Ugyanez nemzetközi alakban, szóköz nélkül: a kattintható linkhez és a Google-nek.
+  telefonLink: '+36709491206',
+  // Csak az impresszumban és az adatkezelési tájékoztatóban jelenik meg.
+  cim: '5000 Szolnok, Margaréta utca 1.',
   varos: 'Szolnok',
   // KITÖLTENDŐ: laza profilfotó, pl. '/foto.webp' (a public mappába). Üresen a monogram látszik.
   foto: '',
