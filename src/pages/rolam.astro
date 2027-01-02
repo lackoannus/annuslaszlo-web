@@ -3,6 +3,7 @@ import Alap from '../layouts/Alap.astro';
 import { morzsaSchema } from '../seo';
 import { u } from '../url';
 import { velemenyek } from '../adatok';
+import VelemenyKartya from '../components/VelemenyKartya.astro';
 import Profilkep from '../components/Profilkep.astro';
 
 const elvek = [
@@ -48,12 +49,7 @@ const elvek = [
         <span class="cimke">Vélemények</span>
         <h2>Mit mondanak az ügyfeleim?</h2>
         <div class="velemeny-racs">
-          {velemenyek.map((v) => (
-            <figure class="kartya velemeny">
-              <blockquote>„{v.szoveg}”</blockquote>
-              <figcaption><strong>{v.nev}</strong>{v.ceg && <span class="halvany"> · {v.ceg}</span>}</figcaption>
-            </figure>
-          ))}
+          {velemenyek.map((v) => <VelemenyKartya velemeny={v} />)}
         </div>
       </div>
     </section>
@@ -83,8 +79,6 @@ const elvek = [
   .elvek h3 { margin-bottom: 8px; }
   .elvek p { margin: 0; }
   .velemeny-racs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 36px; }
-  .velemeny { margin: 0; display: flex; flex-direction: column; gap: 18px; }
-  .velemeny blockquote { margin: 0; font-size: 1.05rem; }
   .zaro { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
   .zaro h2 { margin-bottom: 8px; }
   .zaro p { margin: 0; }

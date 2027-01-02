@@ -1,0 +1,19 @@
+---
+// Egy ügyfélvélemény. Az adatok: src/adatok.ts → velemenyek.
+import type { Velemeny } from '../adatok';
+
+const { velemeny: v } = Astro.props as { velemeny: Velemeny };
+---
+<figure class="kartya velemeny">
+  {v.csillag && (
+    <div class="csillagok" role="img" aria-label={`${v.csillag} csillag az 5-ből`}>{'★'.repeat(v.csillag)}{'☆'.repeat(5 - v.csillag)}</div>
+  )}
+  <blockquote>„{v.szoveg}”</blockquote>
+  <figcaption><strong>{v.nev}</strong>{v.ceg && <span class="halvany"> · {v.ceg}</span>}</figcaption>
+</figure>
+
+<style>
+  .velemeny { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+  .velemeny blockquote { margin: 0; font-size: 1.05rem; }
+  .csillagok { color: var(--borostyan); font-size: 1.2rem; letter-spacing: 2px; }
+</style>

@@ -14,12 +14,11 @@ kepek:
     oldal: /index.html
     hely: "#lakasok"
     felirat: Lakáslista állapottal (szabad, foglalt, eladva) és érdeklődés gombbal
-# KITÖLTENDŐ: 1–2 mondat, mit kért az ügyfél
 ---
 
-## A feladat
+## Mit kért az ügyfél?
 
-Egy új építésű társasháznak kell oldal, ahol az érdeklődő megnézheti a lakásokat, látja, melyik szabad, és kapcsolatba léphet az értékesítővel.
+Egy építés előtt álló lakóház lakásait szeretnék hirdetni.
 
 ## A megoldás
 

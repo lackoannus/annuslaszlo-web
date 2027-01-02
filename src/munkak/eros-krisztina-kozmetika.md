@@ -18,12 +18,11 @@ kepek:
     oldal: /index.html
     hely: "#faq"
     felirat: Gyakori kérdések lenyíló válaszokkal
-# KITÖLTENDŐ: 1–2 mondat, mit kért az ügyfél
 ---
 
-## A feladat
+## Mit kért az ügyfél?
 
-Egy kozmetikusnak kellett bemutatkozó oldal, ahol a szolgáltatások és az elérhetőség jól látszik.
+Saját weboldalon szerette volna bemutatni magát és a szolgáltatásait. Az irányt közösen találtuk meg, lépésről lépésre.
 
 ## A megoldás
 
