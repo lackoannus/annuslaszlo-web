@@ -32,7 +32,6 @@ const tesztKornyezet = import.meta.env.ELES !== '1';
     <meta name="description" content={leiras} />
     <link rel="canonical" href={canonical} />
     {(noindex || tesztKornyezet) && <meta name="robots" content="noindex, nofollow" />}
-    {meres.searchConsole && <meta name="google-site-verification" content={meres.searchConsole} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={cim} />
     <meta property="og:description" content={leiras} />
