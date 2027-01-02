@@ -19,7 +19,7 @@ kepek:
 
 ## Mit kért az ügyfél?
 
-Cégismertető oldalt kértek, amely bemutatja a céget és a referenciáit a meglévő ügyfeleknek és az új érdeklődőknek. Másodlagos célként az álláshirdetéseiknek is helyet kellett adni.
+Cégismertető oldalt kértek, amely bemutatja a céget, a referenciáit, a tevékenységeit és a szolgáltatásait a meglévő ügyfeleknek és az új érdeklődőknek. Másodlagos célként az álláshirdetéseiknek is helyet kellett adni.
 
 ## A megoldás
 
