@@ -34,6 +34,7 @@ Annus László portfólió weboldala. Astro, statikus oldal, Nethely tárhelyen.
 
 - Actions → Feltöltés az élő oldalra → Run workflow. Csak kézzel indul, csak Lacko jóváhagyásával.
 - Titkok (Settings → Secrets and variables → Actions): `FTP_HOST`, `FTP_USER`, `FTP_PASS`.
+- Az első feltöltés előtt a `scripts/ftp-elokeszites.sh` egy üres listafájlt tesz fel, enélkül a Nethely megszakítja a kapcsolatot.
 - Az FTP felhasználó csak a tárhely `/portfolio` mappáját látja, ezért a webshophoz nem fér hozzá.
 - Az űrlap feladója létező nethelyes postafiók legyen (`info@`), különben a Nethely eldobja a levelet.
 

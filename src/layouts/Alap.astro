@@ -18,6 +18,8 @@ const szinStilus = szin ? `--kiemelo:${szin};--kiemelo-hover:color-mix(in srgb, 
 import { alapSchema } from '../seo';
 const osszesSchema = [alapSchema(), ...schema];
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Ez látszik, ha valaki megosztja az oldalt (Facebook, Messenger). Ha lesz logó, a képet cserélni kell.
+const megosztasKep = new URL(u('/megosztas.png'), Astro.site);
 // A teszt oldalt a keresők ne indexeljék. Élesítéskor: ELES=1 a buildnél.
 const tesztKornyezet = import.meta.env.ELES !== '1';
 ---
@@ -36,6 +38,11 @@ const tesztKornyezet = import.meta.env.ELES !== '1';
     <meta property="og:description" content={leiras} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="hu_HU" />
+    <meta property="og:image" content={megosztasKep} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Annus László, weboldalkészítés vállalkozásoknak" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0f14" />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={u('/sitemap.xml')} />

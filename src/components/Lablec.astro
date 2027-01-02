@@ -10,7 +10,7 @@ import { u } from '../url';
     </div>
     <div class="linkek">
       <a href={`mailto:${adatok.email}`}>{adatok.email}</a>
-      {adatok.telefon && <a href={`tel:${adatok.telefon.replace(/\s/g, '')}`}>{adatok.telefon}</a>}
+      {adatok.telefon && <a href={`tel:${adatok.telefonLink}`}>{adatok.telefon}</a>}
     </div>
     <div class="linkek">
       <a href={u('/weboldalak')}>Weboldaltípusok és árak</a>

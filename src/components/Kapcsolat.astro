@@ -13,9 +13,10 @@ const Cim = oldal ? 'h1' : 'h2';
       <Cim>Ajánlatkérés: beszéljünk a weboldaláról</Cim>
       <p class="halvany">Írja meg röviden, mire van szüksége. {adatok.valaszido} válaszolok, és az első egyeztetés ingyenes. Ha ingyenes látványtervet kér, írja bele, és küldöm a rövid kérdőívet.</p>
       <p><a href={u('/ajanlatkeres')}>Vagy állítsa össze a weboldalát, és nézze meg a kiinduló árat →</a></p>
+      <p class="halvany">{adatok.varos}on és környékén személyesen is találkozhatunk. Az ország többi részén telefonon vagy online egyeztetünk.</p>
       <ul class="elerhetoseg">
         <li><span>Email</span><a href={`mailto:${adatok.email}`}>{adatok.email}</a></li>
-        {adatok.telefon && <li><span>Telefon</span><a href={`tel:${adatok.telefon.replace(/\s/g, '')}`}>{adatok.telefon}</a></li>}
+        {adatok.telefon && <li><span>Telefon</span><a href={`tel:${adatok.telefonLink}`}>{adatok.telefon}</a></li>}
       </ul>
     </div>
 
@@ -26,6 +27,7 @@ const Cim = oldal ? 'h1' : 'h2';
       </div>
     ) : (
     <form class="kartya urlap" action={u('/kapcsolat.php')} method="post">
+      {oldal && <p class="hiba" id="hiba" role="alert" hidden>Az üzenetet nem sikerült elküldeni. Kérem, próbálja újra, vagy írjon ide: <a href={`mailto:${adatok.email}`}>{adatok.email}</a></p>}
       <label>Név<input name="nev" required maxlength="100" autocomplete="name" /></label>
       <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email" /></label>
       <label>Telefon <small>(nem kötelező)</small><input name="telefon" type="tel" maxlength="30" autocomplete="tel" /></label>
@@ -33,13 +35,24 @@ const Cim = oldal ? 'h1' : 'h2';
       <label class="rejtett" aria-hidden="true">Weboldal<input name="weboldal" tabindex="-1" autocomplete="off" /></label>
       <label class="jelolo">
         <input type="checkbox" name="adatkezeles" value="1" required />
-        <span>Elolvastam és elfogadom az <a href={u('/adatkezeles')} target="_blank">adatkezelési tájékoztatót</a>.</span>
+        <span>Megismertem az <a href={u('/adatkezeles')} target="_blank">adatkezelési tájékoztatót</a>.</span>
       </label>
       <button class="gomb gomb-fo" type="submit">Elküldöm</button>
     </form>
     )}
   </div>
 </section>
+
+{oldal && (
+  <script>
+    // Sikertelen küldés után a kapcsolat.php ide irányít vissza (?hiba=1).
+    const hiba = document.querySelector<HTMLElement>('#hiba');
+    if (hiba && new URLSearchParams(location.search).has('hiba')) {
+      hiba.hidden = false;
+      hiba.scrollIntoView({ block: 'center' });
+    }
+  </script>
+)}
 
 <style>
   .fej { padding-top: clamp(56px, 9vw, 96px); }
@@ -51,6 +64,7 @@ const Cim = oldal ? 'h1' : 'h2';
   .elerhetoseg span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--halvany); }
   .urlap { display: flex; flex-direction: column; gap: 16px; }
   label { display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; font-weight: 500; }
+  .hiba { margin: 0; border-left: 2px solid var(--borostyan); padding-left: 14px; }
   small { color: var(--halvany); font-weight: 400; }
   input:not([type='checkbox']), textarea {
     background: var(--hatter); border: 1px solid var(--keret); border-radius: 8px;

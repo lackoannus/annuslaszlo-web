@@ -49,6 +49,12 @@ jobs:
         run: npm run build
         env:
           ELES: '1'
+      - name: Feltöltés előkészítése
+        run: bash scripts/ftp-elokeszites.sh
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
       - name: Feltöltés FTP-n
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

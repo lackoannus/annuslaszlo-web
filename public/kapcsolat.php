@@ -18,7 +18,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // Robotcsapda: ezt a mezőt ember nem látja és nem tölti ki.
 if (!empty($_POST['weboldal'])) {
-    vissza('/koszonjuk');
+    vissza('/koszonjuk/');
 }
 
 $tisztit = static fn(string $kulcs, int $max): string =>
@@ -37,7 +37,7 @@ $lista = static function (string $kulcs, int $db): array {
 $egysoros = static fn(string $kulcs, int $max): string => str_replace("\n", ' ', $tisztit($kulcs, $max));
 $tipus    = $egysoros('tipus', 100);
 $ajanlat  = $tipus !== '';
-$hibaCim  = $ajanlat ? '/ajanlatkeres/?hiba=1' : '/#kapcsolat';
+$hibaCim  = $ajanlat ? '/ajanlatkeres/?hiba=1' : '/kapcsolat/?hiba=1';
 
 $elfogadta = ($_POST['adatkezeles'] ?? '') === '1';
 
@@ -70,4 +70,4 @@ $fejlecek = implode("\r\n", [
 ]);
 
 $ok = mail(CIMZETT, $targy, $torzs, $fejlecek, '-f' . FELADO);
-vissza($ok ? '/koszonjuk' : $hibaCim);
+vissza($ok ? '/koszonjuk/' : $hibaCim);

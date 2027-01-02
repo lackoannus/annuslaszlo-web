@@ -5,7 +5,7 @@ export interface MunkaAdat {
   cim: string;
   iparag: string;
   varos?: string;
-  allapot: 'elo' | 'elott' | 'demo';
+  allapot: 'elo' | 'elott' | 'fejlesztes' | 'demo';
   link?: string; // nyilvános élő vagy tesztoldal: link a munkánál, és erről készül a friss képernyőkép
   elokep?: 'nem'; // ha 'nem', a képet nem frissítjük automatikusan az élő oldalról
   technika: string[];
@@ -31,6 +31,6 @@ export const munkak: Munka[] = Object.entries(fajlok)
 export const elonezetSzoveg = (allapot: MunkaAdat['allapot']) =>
   allapot === 'elo' ? 'Megnézem élőben' : allapot === 'demo' ? 'Kipróbálom' : 'Megnézem a tesztoldalon';
 
-export const allapotSzoveg = { elo: 'Élő', elott: 'Bevezetés előtt', demo: 'Bemutató oldal' } as const;
+export const allapotSzoveg = { elo: 'Élő', elott: 'Bevezetés előtt', fejlesztes: 'Fejlesztés alatt', demo: 'Bemutató oldal' } as const;
 
 export const munkakTipus = (tipus: string) => munkak.filter((m) => m.frontmatter.tipus === tipus);

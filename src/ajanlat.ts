@@ -65,7 +65,7 @@ const alapok: Record<string, AlapFunkcio[]> = {
     { nev: 'Ajánlatkérő űrlap az adatlapon', mire: 'Az érdeklődő üzenetében már benne van, melyik tételről ír.' },
     { nev: 'Kezelőfelület', mire: 'Itt viheti fel Ön az új tételeket.' },
     { nev: 'Legfeljebb 100 tétel felvitele', mire: 'Ennyi terméket, autót vagy ingatlant teszek fel induláskor.' },
-    alapoldalak, urlap,
+    alapoldalak, urlap, cegprofil,
   ],
   webshop: [
     { nev: 'Legfeljebb 30 termék feltöltése', mire: 'Ennyi terméket teszek fel induláskor, kategóriákba rendezve.' },
