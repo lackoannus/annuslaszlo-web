@@ -9,6 +9,7 @@ export const alapSchema = () => ({
   '@id': site() + '#vallalkozas',
   name: `${adatok.nev} – weboldalkészítés`,
   url: site(),
+  logo: site() + 'apple-touch-icon.png',
   email: adatok.email,
   ...(adatok.telefon ? { telephone: adatok.telefonLink } : {}),
   address: { '@type': 'PostalAddress', addressLocality: adatok.varos, addressCountry: 'HU' },
