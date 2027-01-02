@@ -15,12 +15,11 @@ kepek:
     oldal: /munkaink.html
     hely: .munkak-szekcio
     felirat: Szűrhető referencialista típus, év és település szerint
-# KITÖLTENDŐ: 1–2 mondat, mit kért az ügyfél
 ---
 
-## A feladat
+## Mit kért az ügyfél?
 
-Egy építőipari generálkivitelezőnek kellett oldal, ahol a sokféle elkészült munka áttekinthetően, kategóriák szerint böngészhető.
+Cégismertető oldalt kértek, amely bemutatja a céget, a referenciáit, a tevékenységeit és a szolgáltatásait a meglévő ügyfeleknek és az új érdeklődőknek. Másodlagos célként az álláshirdetéseiknek is helyet kellett adni.
 
 ## A megoldás
 

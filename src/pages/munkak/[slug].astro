@@ -1,6 +1,8 @@
 ---
 import Alap from '../../layouts/Alap.astro';
 import MunkaKep from '../../components/MunkaKep.astro';
+import VelemenyKartya from '../../components/VelemenyKartya.astro';
+import { velemenyek } from '../../adatok';
 import { u } from '../../url';
 import { munkak, allapotSzoveg, elonezetSzoveg, type Munka } from '../../munkak';
 import { tipusBySlug, tipusSzin } from '../../tipusok';
@@ -13,6 +15,7 @@ const { munka } = Astro.props as { munka: Munka };
 const f = munka.frontmatter;
 const { Content } = munka;
 const tipus = tipusBySlug(f.tipus);
+const sajatVelemenyek = velemenyek.filter((v) => v.munka === munka.slug);
 ---
 <Alap cim={`${f.cim} – esettanulmány | Annus László`} leiras={f.rovid} szin={tipusSzin(f.tipus)}>
   <article class="szekcio">
@@ -52,6 +55,13 @@ const tipus = tipusBySlug(f.tipus);
         </section>
       )}
 
+      {sajatVelemenyek.length > 0 && (
+        <section class="velemenyek">
+          <h2>Az ügyfél véleménye</h2>
+          {sajatVelemenyek.map((v) => <VelemenyKartya velemeny={v} />)}
+        </section>
+      )}
+
       <h2>Technika</h2>
       <ul class="technika">{f.technika.map((t) => <li>{t}</li>)}</ul>
       {tipus && <p class="tipus-link">Típus: <a href={u(`/weboldalak/${tipus.slug}`)}>{tipus.cim} →</a></p>}
@@ -76,6 +86,8 @@ const tipus = tipusBySlug(f.tipus);
   .reszletek figure { margin: 24px 0 36px; }
   .reszletek img { width: 100%; border: 1px solid var(--keret); border-radius: 10px; }
   .reszletek figcaption { margin-top: 10px; color: var(--halvany); font-size: 0.95rem; }
+  .velemenyek { display: grid; gap: 20px; }
+  .velemenyek h2 { margin-bottom: 0; }
   .tartalom :global(h2), h2 { font-size: 1.5rem; margin-top: 1.6em; }
   .technika { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .technika li { font-family: var(--font-mono); font-size: 0.85rem; border: 1px solid var(--keret); border-radius: 6px; padding: 4px 10px; }

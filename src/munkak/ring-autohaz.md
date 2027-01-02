@@ -18,12 +18,11 @@ kepek:
     oldal: /uj-autok/
     kovet: a.uj-kartya-kep
     felirat: Autó adatlap galériával, árral, műszaki adatokkal és ajánlatkéréssel
-# KITÖLTENDŐ: 1–2 mondat, mit kért az ügyfél
 ---
 
-## A feladat
+## Mit kért az ügyfél?
 
-Egy autókereskedésnek olyan oldal kellett, ahol a teljes kínálat böngészhető és szűrhető.
+Az elavult régi oldaluk helyett mai igényekhez igazított, új funkciókkal bővített változatot kértek. Az oldal egyszerre cégismertető és hirdetési felület: bemutatja a márkakereskedéseket, a szervizszolgáltatásokat és a kollégákat, és itt találhatók az új, használt és bérautók is. Az álláshirdetések szintén helyet kaptak rajta.
 
 ## A megoldás
 

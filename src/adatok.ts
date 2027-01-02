@@ -25,5 +25,9 @@ export const meres = {
 export const meresBe = Boolean(meres.ga4) && import.meta.env.ELES === '1';
 
 // Ügyfélvélemények. Amíg üres, a szekció nem jelenik meg az oldalon.
-// Minta: { szoveg: '1–2 mondat az ügyféltől.', nev: 'Kovács Anna', ceg: 'Példa Kft.' },
-export const velemenyek: { szoveg: string; nev: string; ceg?: string }[] = [];
+// Csak olyan vélemény kerülhet ide, amelyet a megnevezett ügyfél a csillagokkal együtt látott és jóváhagyott.
+// munka = a src/munkak fájl neve .md nélkül: a vélemény annak a munkának az oldalán is megjelenik.
+// csillag = az ügyfél értékelése 1–5; ha nincs megadva, nem látszanak csillagok.
+// Minta: { szoveg: '1–2 mondat az ügyféltől.', nev: 'Kovács Anna', ceg: 'Példa Kft.', munka: 'pelda', csillag: 4 },
+export interface Velemeny { szoveg: string; nev: string; ceg?: string; munka?: string; csillag?: 1 | 2 | 3 | 4 | 5 }
+export const velemenyek: Velemeny[] = [];
