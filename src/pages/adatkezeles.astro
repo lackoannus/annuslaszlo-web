@@ -1,7 +1,7 @@
 ---
 // ELLENŐRIZENDŐ: alap tájékoztató a kapcsolati űrlaphoz. Élesítés előtt nézesse át, vagy vesse össze egy hivatalos mintával.
 import Szoveg from '../layouts/Szoveg.astro';
-import { adatok } from '../adatok';
+import { adatok, meresBe } from '../adatok';
 ---
 <Szoveg cim="Adatkezelési tájékoztató" leiras="Hogyan kezelem a kapcsolati űrlapon megadott adatokat.">
   <p>Ez a tájékoztató arról szól, hogyan kezelem az oldalon megadott személyes adatokat.</p>
@@ -24,8 +24,22 @@ import { adatok } from '../adatok';
   <p>A beérkező leveleket, így az űrlapon küldött üzeneteket is, a tárhelyről a Gmail-fiókomba továbbítom, és ott is kezelem. A Gmail szolgáltatója az Európai Gazdasági Térségben a Google Ireland Limited. A Google az adatokat az Európai Unión kívül, az Egyesült Államokban is kezelheti; a Google LLC az EU–USA adatvédelmi keretrendszer tanúsítványával rendelkezik. Részletek: <a href="https://policies.google.com/privacy?hl=hu" rel="noopener">a Google adatvédelmi irányelvei</a> és <a href="https://policies.google.com/privacy/frameworks?hl=hu" rel="noopener">adattovábbítási keretrendszerei</a>.</p>
   <p>Az adatokat ezen kívül másnak nem adom át, és nem használom hírlevélre.</p>
 
-  <h2>Sütik</h2>
-  <p>Az oldal nem használ követő vagy reklám sütiket, és nem méri a látogatókat külső szolgáltatással.</p>
+  <h2 id="sutik">Sütik{meresBe && ' és látogatottságmérés'}</h2>
+  {!meresBe && <p>Az oldal nem használ követő vagy reklám sütiket, és nem méri a látogatókat külső szolgáltatással.</p>}
+  {meresBe && (
+    <>
+      <p>A látogatottságot a Google Analytics szolgáltatással mérem, de csak akkor, ha Ön ezt a sütisávban elfogadja. Elfogadás nélkül a mérés nem indul el, és az oldal ugyanúgy működik. Reklám sütiket nem használok.</p>
+      <table>
+        <tr><td>Adat</td><td>A megnyitott oldalak, az érkezés módja (pl. Google-keresés), az eszköz és a böngésző típusa, a hozzávetőleges hely (város), és hogy történt-e ajánlatkérés, görgetés, külső linkre, telefonra vagy email címre kattintás. Az űrlapba írt adatokat a Google Analytics nem kapja meg.</td></tr>
+        <tr><td>Cél</td><td>Látni, melyik oldal hasznos, és honnan találnak rám</td></tr>
+        <tr><td>Jogalap</td><td>Az Ön hozzájárulása (GDPR 6. cikk (1) a))</td></tr>
+        <tr><td>Adatfeldolgozó</td><td>Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Írország). Az adatok az Egyesült Államokba is eljuthatnak, a Google az EU–USA adatvédelmi keretrendszer tagja.</td></tr>
+        <tr><td>Sütik</td><td><code>_ga</code> és <code>_ga_…</code>: megkülönböztetik a látogatókat, legfeljebb 1 évig maradnak meg. A Google a látogatóhoz köthető mérési adatokat legfeljebb 14 hónapig őrzi.</td></tr>
+        <tr><td>A döntése</td><td>A <code>suti-dontes</code> bejegyzés a böngészőjében tárolja, mit választott. Ez szükséges ahhoz, hogy ne kérdezzek újra minden oldalon. 1 év múlva újra megkérdezem.</td></tr>
+      </table>
+      <p>A hozzájárulását bármikor visszavonhatja a lap alján a „Süti-beállítások” gombbal. Ekkor a mérés leáll, és a sütijei törlődnek. <button type="button" class="gomb gomb-masod" data-suti-nyit hidden>Süti-beállítások</button></p>
+    </>
+  )}
 
   <h2>Az Ön jogai</h2>
   <p>Kérheti az adatai megismerését, helyesbítését, törlését vagy kezelésük korlátozását, és azt is, hogy géppel olvasható formában kiadjam őket (adathordozhatóság). Ha valamihez a hozzájárulását adta, bármikor visszavonhatja. Írjon a fenti email címre, legkésőbb egy hónapon belül válaszolok.</p>

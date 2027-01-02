@@ -1,0 +1,160 @@
+---
+// Sütisáv és Google Analytics. Csak akkor kerül az oldalba, ha van GA4-azonosító (src/adatok.ts → meres.ga4),
+// és ez az élő oldal buildje (ELES=1). Elfogadás előtt semmi nem töltődik le a Google-től.
+import { u } from '../url';
+interface Props { ga4: string }
+const { ga4 } = Astro.props;
+---
+<section class="suti" id="suti-sav" data-ga4={ga4} aria-label="Sütik" hidden>
+  <div class="kontener belso">
+    <p class="szoveg">Az oldal sütiket használ a látogatottság méréséhez és az oldal fejlesztéséhez. <a href={u('/adatkezeles#sutik')}>Részletek</a></p>
+    <div class="gombok">
+      <button type="button" class="gomb gomb-masod" data-dontes="igen">Mindet elfogadom</button>
+      <button type="button" class="gomb gomb-masod" data-dontes="nem">Csak a szükségesek</button>
+      <button type="button" class="beallit" data-suti-nyit>Beállítások</button>
+    </div>
+  </div>
+</section>
+
+<dialog class="suti-ablak" id="suti-ablak" aria-labelledby="suti-cim">
+  <div class="fej">
+    <h2 id="suti-cim">Süti-beállítások</h2>
+    <button type="button" class="bezar" data-suti-zar aria-label="Bezárás">×</button>
+  </div>
+  <div class="sor">
+    <div>
+      <strong>Feltétlenül szükséges</strong>
+      <p>Megjegyzi, mit választott, hogy ne kérdezzek újra.</p>
+    </div>
+    <span class="mindig">Mindig aktív</span>
+  </div>
+  <label class="sor">
+    <span>
+      <strong>Statisztika</strong>
+      <span class="leiras">Google Analytics: megmutatja, hányan járnak az oldalon és honnan érkeznek.</span>
+    </span>
+    <input type="checkbox" role="switch" id="suti-statisztika" />
+  </label>
+  <div class="gombok">
+    <button type="button" class="gomb gomb-masod" data-dontes="igen">Mindet elfogadom</button>
+    <button type="button" class="gomb gomb-masod" data-dontes="valasztott">Választás mentése</button>
+  </div>
+</dialog>
+
+<script>
+  const KULCS = 'suti-dontes';
+  const EV = 365 * 24 * 60 * 60; // másodpercben: ennyi idő után újra kérdez, és eddig élnek a mérés sütijei
+
+  const sav = document.getElementById('suti-sav');
+  const ablak = document.getElementById('suti-ablak') as HTMLDialogElement | null;
+  const kapcsolo = document.getElementById('suti-statisztika') as HTMLInputElement | null;
+  const azonosito = sav?.dataset.ga4;
+
+  type Ablak = Window & { dataLayer?: unknown[] } & Record<string, unknown>;
+  const w = window as unknown as Ablak;
+  let fut = false;
+
+  // A Google kódja az "arguments" objektumot várja, sima tömböt nem fogad el.
+  function gtag(..._adat: unknown[]) {
+    (w.dataLayer ||= []).push(arguments);
+  }
+
+  function mentettDontes(): string | null {
+    try {
+      const d = JSON.parse(localStorage.getItem(KULCS) || 'null');
+      return d && Date.now() - d.ido < EV * 1000 ? d.valasz : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function meresIndul() {
+    if (fut || !azonosito) return;
+    fut = true;
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', azonosito, { cookie_expires: EV, cookie_update: false, allow_google_signals: false });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${azonosito}`;
+    document.head.append(s);
+
+    // Elküldött ajánlatkérés: a köszönőoldal megnyitása (frissítéskor nem számol újra).
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (/\/koszonjuk\/?$/.test(location.pathname) && nav?.type === 'navigate') gtag('event', 'generate_lead');
+  }
+
+  function meresLeall() {
+    if (!azonosito) return;
+    w[`ga-disable-${azonosito}`] = true;
+    const domain = location.hostname.replace(/^www\./, '');
+    document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => n === '_ga' || n.startsWith('_ga_')).forEach((n) => {
+      ['', `; domain=${domain}`, `; domain=.${domain}`].forEach((d) => { document.cookie = `${n}=; max-age=0; path=/${d}`; });
+    });
+  }
+
+  if (sav && ablak && kapcsolo && azonosito) {
+    if (mentettDontes() === 'igen') meresIndul();
+    else if (mentettDontes() === null) sav.hidden = false;
+
+    document.querySelectorAll<HTMLButtonElement>('[data-dontes]').forEach((g) => g.addEventListener('click', () => {
+      const valasz = g.dataset.dontes === 'valasztott' ? (kapcsolo.checked ? 'igen' : 'nem') : g.dataset.dontes;
+      try { localStorage.setItem(KULCS, JSON.stringify({ valasz, ido: Date.now() })); } catch { /* tiltott tároló: a döntés csak erre az oldalra szól */ }
+      sav.hidden = true;
+      ablak.close();
+      if (valasz === 'igen') {
+        w[`ga-disable-${azonosito}`] = false;
+        meresIndul();
+      } else {
+        meresLeall();
+      }
+    }));
+
+    // „Süti-beállítások” gombok: a döntés bármikor módosítható.
+    document.querySelectorAll<HTMLElement>('[data-suti-nyit]').forEach((g) => {
+      g.hidden = false;
+      g.addEventListener('click', () => { kapcsolo.checked = mentettDontes() === 'igen'; ablak.showModal(); });
+    });
+    ablak.querySelector('[data-suti-zar]')?.addEventListener('click', () => ablak.close());
+
+    // Telefon- és e-mail-kattintás: szintén érdeklődés. A számot vagy a címet nem küldjük el.
+    document.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest?.('a[href^="tel:"], a[href^="mailto:"]');
+      if (link && fut) gtag('event', 'kapcsolat_kattintas', { modja: link.getAttribute('href')!.startsWith('tel:') ? 'telefon' : 'email' });
+    });
+  }
+</script>
+
+<style>
+  .suti { position: fixed; inset: auto 0 0; z-index: 90; background: var(--kartya); border-top: 1px solid var(--keret); padding: 12px 0; }
+  .suti[hidden] { display: none; }
+  .belso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+  .szoveg { margin: 0; color: var(--halvany); font-size: 0.9rem; line-height: 1.45; }
+  .gombok { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .gombok .gomb { justify-content: center; background: transparent; font-family: inherit; font-size: 0.9rem; padding: 10px 16px; min-height: 44px; border-color: var(--halvany); }
+  .gombok .gomb:hover { border-color: var(--szoveg); }
+  .beallit { background: none; border: 0; color: var(--halvany); font: inherit; font-size: 0.9rem; min-height: 44px; padding: 0 6px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .beallit:hover { color: var(--szoveg); }
+
+  .suti-ablak { width: min(480px, calc(100% - 32px)); background: var(--kartya); color: var(--szoveg); border: 1px solid var(--keret); border-radius: var(--kerekites); padding: 22px; }
+  .suti-ablak::backdrop { background: rgb(0 0 0 / 0.6); }
+  .fej { display: flex; align-items: center; justify-content: space-between; }
+  .fej h2 { font-size: 1.25rem; margin: 0; }
+  .bezar { width: 44px; height: 44px; margin: -8px -10px -8px 0; background: none; border: 0; color: var(--halvany); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .suti-ablak .sor { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--keret); }
+  label.sor { cursor: pointer; }
+  .sor p, .leiras { display: block; margin: 2px 0 0; color: var(--halvany); font-size: 0.9rem; line-height: 1.45; }
+  .mindig { color: var(--halvany); font-size: 0.85rem; white-space: nowrap; }
+  #suti-statisztika { appearance: none; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 999px; background: var(--keret); border: 1px solid var(--halvany); position: relative; cursor: pointer; }
+  #suti-statisztika::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--szoveg); transition: transform .15s; }
+  #suti-statisztika:checked { background: var(--kiemelo-hover); border-color: var(--kiemelo-hover); }
+  #suti-statisztika:checked::after { transform: translateX(20px); }
+  .suti-ablak .gombok { margin-top: 18px; }
+  .suti-ablak .gombok .gomb { flex: 1 1 180px; }
+
+  @media (max-width: 640px) {
+    .gombok { width: 100%; gap: 8px; }
+    .suti .gomb { flex: 1 1 0; padding-inline: 8px; white-space: nowrap; font-size: 0.85rem; }
+    .suti .beallit { flex: 1 1 100%; min-height: 32px; }
+  }
+</style>
