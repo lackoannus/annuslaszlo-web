@@ -20,6 +20,8 @@ const osszesSchema = [alapSchema(), ...schema];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Ez látszik, ha valaki megosztja az oldalt (Facebook, Messenger).
 const megosztasKep = new URL(u('/megosztas-logo.png'), Astro.site);
+// A böngészők sokáig megjegyzik az ikont. Ha az ikonfájl változik, ezt a számot emelni kell.
+const ikonVerzio = '?v=2';
 // A teszt oldalt a keresők ne indexeljék. Élesítéskor: ELES=1 a buildnél.
 const tesztKornyezet = import.meta.env.ELES !== '1';
 ---
@@ -43,9 +45,9 @@ const tesztKornyezet = import.meta.env.ELES !== '1';
     <meta property="og:image:alt" content="Annus László, weboldalkészítés vállalkozásoknak" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0f14" />
-    <link rel="icon" href={u('/favicon.ico')} sizes="32x32" />
-    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
-    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <link rel="icon" href={u('/favicon.ico') + ikonVerzio} sizes="32x32" />
+    <link rel="icon" href={u('/favicon.svg') + ikonVerzio} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png') + ikonVerzio} />
     <link rel="sitemap" href={u('/sitemap.xml')} />
     {osszesSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
