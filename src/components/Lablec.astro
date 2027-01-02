@@ -5,7 +5,7 @@ import { u } from '../url';
 <footer class="lablec">
   <div class="kontener sor">
     <div>
-      <p class="nev">{adatok.nev}</p>
+      <img class="logo" src={u('/logo.svg')} width="171" height="36" alt={adatok.nev} loading="lazy" />
       <p class="halvany">Weboldalkészítés vállalkozásoknak · {adatok.varos}</p>
     </div>
     <div class="linkek">
@@ -28,7 +28,7 @@ import { u } from '../url';
 <style>
   .lablec { border-top: 1px solid var(--keret); padding: 48px 0 28px; font-size: 0.95rem; }
   .sor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
-  .nev { font-family: var(--font-cim); font-weight: 600; margin: 0; }
+  .logo { margin-bottom: 12px; }
   .halvany { color: var(--halvany); margin: 0; }
   .linkek { display: flex; flex-direction: column; gap: 6px; }
   .linkek a, .linkek button { color: var(--halvany); }
