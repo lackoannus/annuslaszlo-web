@@ -1,5 +1,5 @@
 ---
-import { adatok } from '../adatok';
+import { adatok, meresBe } from '../adatok';
 import { u } from '../url';
 ---
 <footer class="lablec">
@@ -19,6 +19,7 @@ import { u } from '../url';
     <div class="linkek">
       <a href={u('/adatkezeles')}>Adatkezelési tájékoztató</a>
       <a href={u('/impresszum')}>Impresszum</a>
+      {meresBe && <button type="button" data-suti-nyit hidden>Süti-beállítások</button>}
     </div>
   </div>
   <div class="kontener also">© {adatok.ev} {adatok.nev}</div>
@@ -30,7 +31,8 @@ import { u } from '../url';
   .nev { font-family: var(--font-cim); font-weight: 600; margin: 0; }
   .halvany { color: var(--halvany); margin: 0; }
   .linkek { display: flex; flex-direction: column; gap: 6px; }
-  .linkek a { color: var(--halvany); }
-  .linkek a:hover { color: var(--szoveg); }
+  .linkek a, .linkek button { color: var(--halvany); }
+  .linkek a:hover, .linkek button:hover { color: var(--szoveg); }
+  .linkek button { background: none; border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; }
   .also { margin-top: 36px; color: var(--halvany); font-size: 0.85rem; font-family: var(--font-mono); }
 </style>
